@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-asset-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Tax Refund, Sizes &amp; Discount Calculator — K-Shop Pass</title>
+<meta name="description" content="Korea tax refund, Korean shoe and clothing sizes, and discount and split calculators for shopping in Korea — free, in 7 languages.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://sgersg-cmd.github.io/k-shop-pass/">
+<link rel="alternate" hreflang="en" href="https://sgersg-cmd.github.io/k-shop-pass/">
+<link rel="alternate" hreflang="ja" href="https://sgersg-cmd.github.io/k-shop-pass/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sgersg-cmd.github.io/k-shop-pass/zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://sgersg-cmd.github.io/k-shop-pass/zh-tw/">
+<link rel="alternate" hreflang="vi" href="https://sgersg-cmd.github.io/k-shop-pass/vi/">
+<link rel="alternate" hreflang="id" href="https://sgersg-cmd.github.io/k-shop-pass/id/">
+<link rel="alternate" hreflang="th" href="https://sgersg-cmd.github.io/k-shop-pass/th/">
+<link rel="alternate" hreflang="x-default" href="https://sgersg-cmd.github.io/k-shop-pass/">
+<!-- Replace the canonical and og:url below with the real domain once it is registered. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Korea Tax Refund, Sizes &amp; Discount Calculator — K-Shop Pass">
+<meta property="og:description" content="Korea tax refund, Korean shoe and clothing sizes, and discount and split calculators for shopping in Korea — free, in 7 languages.">
+<meta property="og:url" content="https://sgersg-cmd.github.io/k-shop-pass/">
+<meta property="og:site_name" content="K-Shop Pass">
+<meta property="og:image" content="https://sgersg-cmd.github.io/k-shop-pass/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Korea Tax Refund, Sizes &amp; Discount Calculator — K-Shop Pass">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Korea Tax Refund, Sizes &amp; Discount Calculator — K-Shop Pass">
+<meta name="twitter:description" content="Korea tax refund, Korean shoe and clothing sizes, and discount and split calculators for shopping in Korea — free, in 7 languages.">
+<meta name="twitter:image" content="https://sgersg-cmd.github.io/k-shop-pass/assets/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<!-- Google AdSense: after approval, uncomment and replace ca-pub-XXXXXXXXXXXXXXXX.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "K-Shop Pass",
+  "url": "https://sgersg-cmd.github.io/k-shop-pass/en/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "All",
+  "inLanguage": "en",
+  "description": "Korea tax refund, Korean shoe and clothing sizes, and discount and split calculators for shopping in Korea — free, in 7 languages.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="K-Shop Pass">
+      <span class="mk" aria-hidden="true">KS</span>
+      <span class="nm"><b>K-SHOP PASS</b><small data-i18n="brand.sub">KOREA</small></span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="#refund" class="on" data-goto="refund" data-i18n="nav.refund">Refund</a>
+      <a href="#sizes" data-goto="sizes" data-i18n="nav.sizes">Sizes</a>
+      <a href="#discount" data-goto="discount" data-i18n="nav.discount">Discount &amp; split</a>
+      <a href="../guides/index.html#en" data-lang-link="../guides/index.html#{lang}" data-i18n="nav.guides">Guides</a>
+      <a href="../about.html" data-i18n="nav.about">About</a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" aria-label="Language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 3.8 5.5 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3z"/></svg>
+          <span class="lb" id="langLabel">English</span>
+          <span class="car" aria-hidden="true">▼</span>
+        </button>
+        <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden>
+          <li class="mh" role="presentation" data-i18n="lang.menu">Choose your language</li>
+          <li role="option" data-lang="en" aria-selected="true"><span class="t">English</span><em>EN</em><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+          <li role="option" data-lang="ja" aria-selected="false" lang="ja"><span class="t">日本語</span><em>JA</em><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+          <li role="option" data-lang="zh-cn" aria-selected="false" lang="zh-Hans"><span class="t">简体中文</span><em>ZH-CN</em><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+          <li role="option" data-lang="zh-tw" aria-selected="false" lang="zh-Hant"><span class="t">繁體中文</span><em>ZH-TW</em><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+          <li role="option" data-lang="vi" aria-selected="false" lang="vi"><span class="t">Tiếng Việt</span><em>VI</em><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+          <li role="option" data-lang="id" aria-selected="false" lang="id"><span class="t">Bahasa Indonesia</span><em>ID</em><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+          <li role="option" data-lang="th" aria-selected="false" lang="th"><span class="t">ภาษาไทย</span><em>TH</em><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="hero-l">
+        <p class="kick"><i aria-hidden="true"></i><span data-i18n="hero.kick">Seoul · December 2026</span></p>
+        <h1 data-i18n="hero.h1">What that price tag <em>really</em> means in Korea.</h1>
+        <p class="lede" data-i18n="hero.lede">Korean prices already include 10% VAT. Work out what comes back at the tax-free counter, which size to try on, and what the bill is after a discount split between friends.</p>
+        <div class="meta">
+          <span data-i18n="hero.m1">Prices include 10% VAT</span>
+          <span data-i18n="hero.m2">Nothing you type leaves this page</span>
+          <span data-i18n="hero.m3">7 languages</span>
+        </div>
+      </div>
+
+      <aside class="pass" aria-label="K-Shop Pass">
+        <div class="p-top"><b>K-SHOP PASS</b><span>NO. 2026 1224</span></div>
+        <p class="p-h" data-i18n="pass.h">Bring this<br>to the till.</p>
+        <hr class="p-rule">
+        <dl>
+          <div><dt data-i18n="pass.dt1">VAT inside the price</dt><dd>10%</dd></div>
+          <div><dt data-i18n="pass.dt2">Refund at the counter</dt><dd class="hl" data-i18n="pass.dd2">up to 8%</dd></div>
+          <div><dt data-i18n="pass.dt3">Shoes, in millimetres</dt><dd>200 – 320</dd></div>
+          <div><dt data-i18n="pass.dt4">Languages on this pass</dt><dd>7</dd></div>
+        </dl>
+        <div class="p-dash"></div>
+        <div class="p-bar" aria-hidden="true"></div>
+        <p class="p-foot" data-i18n="pass.foot">VALID TO 31 DEC 2026 · SEOUL</p>
+      </aside>
+    </section>
+
+    <section aria-label="Calculators">
+      <div class="tabs" role="tablist" aria-label="Calculator">
+        <button class="tab" role="tab" id="tab-refund" aria-controls="panel-refund" aria-selected="true" data-tab="refund"><span class="no">01</span><span data-i18n="tab.refund">Tax refund</span></button>
+        <button class="tab" role="tab" id="tab-sizes" aria-controls="panel-sizes" aria-selected="false" data-tab="sizes" tabindex="-1"><span class="no">02</span><span data-i18n="tab.sizes">Sizes</span></button>
+        <button class="tab" role="tab" id="tab-discount" aria-controls="panel-discount" aria-selected="false" data-tab="discount" tabindex="-1"><span class="no">03</span><span data-i18n="tab.discount">Discount &amp; split</span></button>
+      </div>
+
+      <div class="card">
+        <!-- ===== 1. Tax refund ===== -->
+        <div class="tab-panel" id="panel-refund" role="tabpanel" aria-labelledby="tab-refund">
+          <div class="card-top">
+            <div class="ct-l">
+              <span class="ct-no" data-i18n="c1.no">01 — TAX REFUND</span>
+              <h2 data-i18n="c1.title">What a tax-free receipt hands back</h2>
+              <p data-i18n="c1.desc">after the operator's fee</p>
+            </div>
+            <div class="ct-r"><span data-i18n="c1.meta1">Rules checked 17 Dec 2026</span><span data-i18n="c1.meta2">Calculator 1 of 3</span></div>
+          </div>
+
+          <div class="body">
+            <form class="form" autocomplete="off" onsubmit="return false">
+              <div>
+                <div class="lbl"><label for="r-price" data-i18n="t1.amount">One receipt total</label><span class="h" data-i18n="t1.amountHint">VAT included, as printed</span></div>
+                <div class="amt">
+                  <span class="cur">₩</span>
+                  <input id="r-price" type="text" inputmode="numeric" value="100,000" data-money aria-label="One receipt total">
+                  <span class="u">KRW</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-for="r-price" data-add="10000">+10,000</button>
+                  <button type="button" class="chip" data-for="r-price" data-add="50000">+50,000</button>
+                  <button type="button" class="chip" data-for="r-price" data-add="100000">+100,000</button>
+                  <button type="button" class="chip" data-for="r-price" data-set="" data-i18n="ui.clear">Clear</button>
+                </div>
+                <p class="foot" data-i18n="t1.amountFoot">The ₩15,000 minimum is per receipt. Two receipts from the same shop do not add up.</p>
+              </div>
+
+              <div class="fld">
+                <div class="lbl"><span class="kt" data-i18n="t1.method">How you claim it</span><span class="h" data-i18n="t1.methodHint">changes the limit, not the amount</span></div>
+                <div class="choice" role="radiogroup" aria-label="How you claim it">
+                  <label class="ch"><input type="radio" name="r-method" value="instant" checked><b data-i18n="t1.instant">At the till</b><span data-i18n="t1.instantSub">Under ₩1,000,000 per purchase. Show your passport.</span></label>
+                  <label class="ch"><input type="radio" name="r-method" value="airport"><b data-i18n="t1.airport">Airport or downtown</b><span data-i18n="t1.airportSub">Up to ₩5,000,000 a trip. Queue at the counter.</span></label>
+                </div>
+                <p class="foot" id="r-method-foot">Under ₩1,000,000 per purchase, ₩5,000,000 in total for your trip. Show your passport at the till.</p>
+              </div>
+
+              <div class="fld">
+                <div class="lbl"><span class="kt" data-i18n="t1.currency">Show it in your currency</span><span class="h" id="r-rate-hint">KRW per 1 USD</span></div>
+                <div class="cur-row">
+                  <div class="seg" role="radiogroup" aria-label="Currency">
+                    <label><input type="radio" name="r-cur" value="USD" checked><span>USD</span></label>
+                    <label><input type="radio" name="r-cur" value="JPY"><span>JPY</span></label>
+                    <label><input type="radio" name="r-cur" value="CNY"><span>CNY</span></label>
+                  </div>
+                  <div class="rate"><input id="r-rate" type="text" inputmode="decimal" value="1353" data-rate aria-label="Exchange rate"><span class="u">KRW</span></div>
+                </div>
+                <p class="foot" data-i18n="t1.rateFoot">Reference rate on 17 Dec 2026. Type the rate your bank or card app shows today.</p>
+              </div>
+
+              <div class="form-foot"><button type="button" class="reset" data-reset="refund" data-i18n="ui.reset">Reset</button></div>
+            </form>
+
+            <aside class="res" aria-label="Tax refund estimate">
+              <div class="res-top"><span class="lb" data-i18n="t1.resLabel">Estimated refund</span><span class="tag" data-i18n="t1.tag">TAX-FREE</span></div>
+              <div class="refund" data-result="refund" aria-live="polite"><span class="n" id="r-refund">7,000</span><span class="w">KRW</span></div>
+              <p class="res-sub" id="r-sub"><b>$5.17</b> · 7.0% of what you paid</p>
+
+              <div class="rows">
+                <div class="rw"><span class="k" data-i18n="t1.rowReceipt">Receipt total</span><span class="v" id="r-row-price">₩100,000</span></div>
+                <div class="rw"><span class="k" data-i18n="t1.rowVat">VAT inside the price</span><span class="v" id="r-row-vat">₩9,091</span></div>
+                <div class="rw"><span class="k" data-i18n="t1.rowFee">Operator fee kept</span><span class="v minus" id="r-row-fee">−₩2,091</span></div>
+                <div class="rw sum"><span class="k" data-i18n="t1.rowRefund">You get back</span><span class="v" id="r-row-refund">₩7,000</span></div>
+                <div class="rw"><span class="k" data-i18n="t1.rowBand">Table band</span><span class="v" id="r-band">₩100,000 – ₩124,999</span></div>
+              </div>
+
+              <div class="stat2">
+                <div><div class="k" data-i18n="t1.statRate">Share of the price</div><div class="v" id="r-eff">7.0%</div></div>
+                <div><div class="k" data-i18n="t1.statVat">Share of the VAT</div><div class="v" id="r-share">77%</div></div>
+              </div>
+
+              <div class="insight" id="r-insight">Spend ₩25,000 more and the refund rises to ₩8,000 (+₩1,000).</div>
+              <p class="note" data-i18n="t1.note">Estimated from the Global Tax Free table of 80 bands. Other operators' tables can differ by a few thousand won. <a href="#guide-refund">How the table works</a></p>
+              <div class="res-more">
+                <p class="res-more-k" data-i18n="related.k">Read the full guide</p>
+                <a class="rm-main" href="../guides/en/tax-refund.html" data-lang-link="../guides/{lang}/tax-refund.html" data-i18n="related.refund">Tax refund: instant vs airport, limits and passport rules</a>
+                <a class="rm-all" href="../guides/index.html#en" data-lang-link="../guides/index.html#{lang}" data-i18n="related.all">All shopping guides</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ===== 2. Sizes ===== -->
+        <div class="tab-panel" id="panel-sizes" role="tabpanel" aria-labelledby="tab-sizes" hidden>
+          <div class="card-top">
+            <div class="ct-l">
+              <span class="ct-no" data-i18n="c2.no">02 — SIZES</span>
+              <h2 data-i18n="c2.title">Korean shoe and top sizes</h2>
+              <p data-i18n="c2.desc">foot length in millimetres, chest in centimetres</p>
+            </div>
+            <div class="ct-r"><span data-i18n="c2.meta1">Charts checked 17 Dec 2026</span><span data-i18n="c2.meta2">Calculator 2 of 3</span></div>
+          </div>
+
+          <div class="body">
+            <form class="form" autocomplete="off" onsubmit="return false">
+              <div>
+                <div class="lbl"><span class="kt" data-i18n="t2.category">What are you buying</span></div>
+                <div class="seg seg-wrap" role="radiogroup" aria-label="What are you buying">
+                  <label><input type="radio" name="s-cat" value="shoes" checked><span class="ko" data-i18n="t2.shoes">Shoes</span></label>
+                  <label><input type="radio" name="s-cat" value="women"><span class="ko" data-i18n="t2.women">Women's tops</span></label>
+                  <label><input type="radio" name="s-cat" value="men"><span class="ko" data-i18n="t2.men">Men's tops</span></label>
+                </div>
+              </div>
+
+              <div class="fld">
+                <div class="lbl">
+                  <label for="s-size" id="s-size-label">Foot length</label>
+                  <span class="h" id="s-size-hint">inside length in mm</span>
+                </div>
+                <div class="amt">
+                  <input id="s-size" type="text" inputmode="numeric" value="250" data-money aria-label="Foot length">
+                  <span class="u" id="s-size-unit">mm</span>
+                </div>
+                <div class="chips" id="s-chips">
+                  <button type="button" class="chip" data-for="s-size" data-set="240">240</button>
+                  <button type="button" class="chip" data-for="s-size" data-set="250">250</button>
+                  <button type="button" class="chip" data-for="s-size" data-set="260">260</button>
+                  <button type="button" class="chip" data-for="s-size" data-set="270">270</button>
+                </div>
+                <p class="foot" id="s-size-foot">Add 10–15 mm to your foot for a comfortable fit. US and EU numbers differ by up to half a size between brands.</p>
+              </div>
+
+              <div class="subbox">
+                <h3 class="subbox-title" id="s-table-title">Full conversion table</h3>
+                <p class="subbox-desc" id="s-table-desc">Converted from foot length with the straight-line formula used above.</p>
+                <div class="table-wrap" id="s-table">
+                  <table class="tbl-size">
+                    <thead><tr><th scope="col">KR</th><th scope="col" class="num">US W</th><th scope="col" class="num">US M</th><th scope="col" class="num">EU</th><th scope="col" class="num">JP</th></tr></thead>
+                    <tbody>
+                      <tr><td>220</td><td class="num">5</td><td class="num">4</td><td class="num">35</td><td class="num">22.0</td></tr>
+                      <tr><td>230</td><td class="num">6</td><td class="num">5</td><td class="num">36.5</td><td class="num">23.0</td></tr>
+                      <tr><td>240</td><td class="num">7</td><td class="num">6</td><td class="num">38</td><td class="num">24.0</td></tr>
+                      <tr class="on"><td>250</td><td class="num">8</td><td class="num">7</td><td class="num">39.5</td><td class="num">25.0</td></tr>
+                      <tr><td>260</td><td class="num">9</td><td class="num">8</td><td class="num">41</td><td class="num">26.0</td></tr>
+                      <tr><td>270</td><td class="num">10</td><td class="num">9</td><td class="num">42.5</td><td class="num">27.0</td></tr>
+                      <tr><td>280</td><td class="num">11</td><td class="num">10</td><td class="num">44</td><td class="num">28.0</td></tr>
+                      <tr><td>290</td><td class="num">12</td><td class="num">11</td><td class="num">45.5</td><td class="num">29.0</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="form-foot"><button type="button" class="reset" data-reset="sizes" data-i18n="ui.reset">Reset</button></div>
+            </form>
+
+            <aside class="res" aria-label="Converted size">
+              <div class="res-top"><span class="lb" id="s-res-label">250 mm Korean size</span><span class="tag" data-i18n="t2.resCap">APPROXIMATE</span></div>
+
+              <div class="conv" id="s-conv">
+                <div><div class="k">US women</div><div class="v">8</div></div>
+                <div><div class="k">US men</div><div class="v">7</div></div>
+                <div><div class="k">EU</div><div class="v">39.5</div></div>
+                <div><div class="k">Japan</div><div class="v">25.0</div></div>
+              </div>
+              <p class="conv-note" id="s-conv-note" hidden></p>
+
+              <div class="insight" id="s-insight">A 250 mm Korean shoe is a 25.0 cm Japanese shoe — both are foot length. The US and EU numbers are conversions, not what the maker printed on the box.</div>
+              <p class="note" data-i18n="t2.note">Fitting allowance is the buyer's call: a running shoe usually wants 10–15 mm over your foot, a boot 5–10 mm. <a href="#guide-sizes">How Korean sizes work</a></p>
+              <div class="res-more">
+                <p class="res-more-k" data-i18n="related.k">Read the full guide</p>
+                <a class="rm-main" href="../guides/en/sizes.html" data-lang-link="../guides/{lang}/sizes.html" data-i18n="related.sizes">Korean sizes at a glance: shoes in mm, 55/66 and 90/95/100</a>
+                <a class="rm-all" href="../guides/index.html#en" data-lang-link="../guides/index.html#{lang}" data-i18n="related.all">All shopping guides</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ===== 3. Discount & split ===== -->
+        <div class="tab-panel" id="panel-discount" role="tabpanel" aria-labelledby="tab-discount" hidden>
+          <div class="card-top">
+            <div class="ct-l">
+              <span class="ct-no" data-i18n="c3.no">03 — DISCOUNT &amp; SPLIT</span>
+              <h2 data-i18n="c3.title">What you pay after the sale</h2>
+              <p data-i18n="c3.desc">tag price, discount, VAT and the split</p>
+            </div>
+            <div class="ct-r"><span data-i18n="c3.meta1">Rules checked 17 Dec 2026</span><span data-i18n="c3.meta2">Calculator 3 of 3</span></div>
+          </div>
+
+          <div class="body">
+            <form class="form" autocomplete="off" onsubmit="return false">
+              <div>
+                <div class="lbl"><label for="d-price" data-i18n="t3.price">Price on the tag</label><span class="h" data-i18n="t3.priceHint">VAT included</span></div>
+                <div class="amt">
+                  <span class="cur">₩</span>
+                  <input id="d-price" type="text" inputmode="numeric" value="30,000" data-money aria-label="Price on the tag">
+                  <span class="u">KRW</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-for="d-price" data-add="10000">+10,000</button>
+                  <button type="button" class="chip" data-for="d-price" data-add="50000">+50,000</button>
+                  <button type="button" class="chip" data-for="d-price" data-set="" data-i18n="ui.clear">Clear</button>
+                </div>
+              </div>
+
+              <div class="fld">
+                <div class="lbl"><label for="d-disc" data-i18n="t3.discount">Discount</label><span class="h" data-i18n="t3.discountHint">off the tag price</span></div>
+                <div class="amt">
+                  <input id="d-disc" type="text" inputmode="decimal" value="10" data-percent aria-label="Discount percent">
+                  <span class="u">%</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-for="d-disc" data-set="10">10%</button>
+                  <button type="button" class="chip" data-for="d-disc" data-set="20">20%</button>
+                  <button type="button" class="chip" data-for="d-disc" data-set="30">30%</button>
+                  <button type="button" class="chip" data-for="d-disc" data-set="50">50%</button>
+                </div>
+              </div>
+
+              <div class="fld">
+                <div class="lbl"><span class="kt" id="d-vat-label" data-i18n="t3.vat">Remove VAT</span></div>
+                <label class="switch">
+                  <input type="checkbox" id="d-vat" aria-labelledby="d-vat-label">
+                  <span class="track" aria-hidden="true"></span>
+                  <span class="switch-text" data-i18n="t3.vatText">Take off the 10% VAT inside the price — the tax-free price, like at a duty-free shop</span>
+                </label>
+              </div>
+
+              <div class="fld">
+                <div class="lbl"><span class="kt" id="d-cur-label" data-i18n="t3.currency">Currency</span><span class="h" id="d-rate-hint">KRW per 1 USD</span></div>
+                <div class="seg-and-rate">
+                  <div class="seg" role="radiogroup" aria-labelledby="d-cur-label">
+                    <label><input type="radio" name="d-cur" value="USD" checked><span>USD</span></label>
+                    <label><input type="radio" name="d-cur" value="JPY"><span>JPY</span></label>
+                    <label><input type="radio" name="d-cur" value="CNY"><span>CNY</span></label>
+                  </div>
+                  <div class="rate"><input id="d-rate" type="text" inputmode="decimal" value="1353" data-rate aria-label="Exchange rate"><span class="u">KRW</span></div>
+                </div>
+              </div>
+
+              <div class="fld">
+                <div class="lbl"><label for="d-split" data-i18n="t3.split">Split between</label><span class="h" data-i18n="t3.people">people</span></div>
+                <div class="amt">
+                  <input id="d-split" type="text" inputmode="numeric" value="2" data-count aria-label="Split between">
+                  <span class="u" data-i18n="t3.people">people</span>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-for="d-split" data-set="1">1</button>
+                  <button type="button" class="chip" data-for="d-split" data-set="2">2</button>
+                  <button type="button" class="chip" data-for="d-split" data-set="3">3</button>
+                  <button type="button" class="chip" data-for="d-split" data-set="4">4</button>
+                </div>
+              </div>
+
+              <div class="form-foot"><button type="button" class="reset" data-reset="discount" data-i18n="ui.reset">Reset</button></div>
+            </form>
+
+            <aside class="res" aria-label="Discounted total">
+              <div class="res-top"><span class="lb" data-i18n="t3.resLabel">You pay</span><span class="tag" id="d-res-cap">after 10% off</span></div>
+              <div class="refund" data-result="discount" aria-live="polite"><span class="n" id="d-total">27,000</span><span class="w">KRW</span></div>
+              <p class="res-sub" id="d-sub">$19.96 · you save ₩3,000</p>
+
+              <div class="rows">
+                <div class="rw"><span class="k" data-i18n="t3.rowTag">Tag price</span><span class="v" id="d-row-price">₩30,000</span></div>
+                <div class="rw"><span class="k" id="d-row-disc-k">Discount (10%)</span><span class="v minus" id="d-row-disc">−₩3,000</span></div>
+                <div class="rw" id="d-row-vat-row" hidden><span class="k" data-i18n="t3.rowVat">VAT inside</span><span class="v minus" id="d-row-vat">−₩2,455</span></div>
+                <div class="rw sum"><span class="k" data-i18n="t3.rowTotal">Total</span><span class="v" id="d-row-total">₩27,000</span></div>
+              </div>
+
+              <div class="stat2">
+                <div><div class="k" data-i18n="t3.statEach">Each person pays</div><div class="v" id="d-each">₩13,500</div></div>
+                <div><div class="k" data-i18n="t3.statEachHome">Each in your currency</div><div class="v" id="d-each-home">$9.98</div></div>
+              </div>
+
+              <div class="insight" id="d-insight">Split 2 ways: ₩13,500 each, about $9.98.</div>
+              <p class="note" data-i18n="t3.note">No service charge and no tipping in Korea: the tag price is the bill. <a href="#guide-money">How paying works</a></p>
+              <div class="res-more">
+                <p class="res-more-k" data-i18n="related.k">Read the full guide</p>
+                <a class="rm-main" href="../guides/en/shopping-tips.html" data-lang-link="../guides/{lang}/shopping-tips.html" data-i18n="related.shopping">Olive Young, duty-free and Myeongdong: discount and payment tips</a>
+                <a class="rm-all" href="../guides/index.html#en" data-lang-link="../guides/index.html#{lang}" data-i18n="related.all">All shopping guides</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip">
+        <span data-i18n="strip.text"><b>Minimum</b> ₩15,000 per receipt · <b>Instant cap</b> ₩1,000,000 per purchase</span>
+        <div class="links">
+          <a href="#guide-refund" data-i18n="strip.l1">How the table works</a>
+          <a href="#guide-sizes" data-i18n="strip.l2">Size charts</a>
+          <a href="#guide-money" data-i18n="strip.l3">Paying in Korea</a>
+          <a href="../guides/index.html#en" data-lang-link="../guides/index.html#{lang}" data-i18n="related.all">All shopping guides</a>
+        </div>
+      </div>
+
+      <!-- ===== Guides ===== -->
+      <section class="guides" id="guides">
+        <div class="guides-head">
+          <div>
+            <p class="kick"><i aria-hidden="true"></i><span data-i18n="guides.kick">The fine print</span></p>
+            <h2 data-i18n="guides.h2">How it works, and what the numbers assume</h2>
+          </div>
+          <nav class="toc" aria-label="Guide contents">
+            <a href="#guide-refund"><span class="n">01</span><span data-i18n="guides.toc1">Tax refund</span></a>
+            <a href="#guide-sizes"><span class="n">02</span><span data-i18n="guides.toc2">Sizes</span></a>
+            <a href="#guide-money"><span class="n">03</span><span data-i18n="guides.toc3">Paying</span></a>
+          </nav>
+        </div>
+
+        <article class="guide" id="guide-refund">
+          <h2>How Korea's tax refund actually works</h2>
+          <p>Every price on a Korean shelf already includes 10% VAT, so the tax is not added at the counter — it is one eleventh of what you pay, about 9.09%. A ₩110,000 coat holds ₩10,000 of VAT; a ₩100,000 receipt holds ₩9,091. The shop does not hand that back itself: a refund operator processes the paperwork and keeps a fee, and the fee is set in bands. That is why the money comes back in steps instead of a percentage, and why a ₩100,000 haul at Olive Young returns about ₩7,000 rather than ₩10,000.</p>
+
+          <h3>What a receipt actually returns</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Receipt total</th><th scope="col" class="num">VAT inside</th><th scope="col" class="num">Refund</th><th scope="col" class="num">Of the price</th></tr></thead>
+              <tbody>
+                <tr><td>₩15,000</td><td class="num">₩1,364</td><td class="num">₩1,000</td><td class="num">6.7%</td></tr>
+                <tr><td>₩30,000</td><td class="num">₩2,727</td><td class="num">₩2,000</td><td class="num">6.7%</td></tr>
+                <tr><td>₩50,000</td><td class="num">₩4,545</td><td class="num">₩3,000</td><td class="num">6.0%</td></tr>
+                <tr><td>₩75,000</td><td class="num">₩6,818</td><td class="num">₩5,000</td><td class="num">6.7%</td></tr>
+                <tr><td>₩100,000</td><td class="num">₩9,091</td><td class="num">₩7,000</td><td class="num">7.0%</td></tr>
+                <tr><td>₩200,000</td><td class="num">₩18,182</td><td class="num">₩12,000</td><td class="num">6.0%</td></tr>
+                <tr><td>₩300,000</td><td class="num">₩27,273</td><td class="num">₩19,000</td><td class="num">6.3%</td></tr>
+                <tr><td>₩500,000</td><td class="num">₩45,455</td><td class="num">₩35,000</td><td class="num">7.0%</td></tr>
+                <tr><td>₩1,000,000</td><td class="num">₩90,909</td><td class="num">₩75,000</td><td class="num">7.5%</td></tr>
+                <tr><td>₩3,000,000</td><td class="num">₩272,727</td><td class="num">₩225,000</td><td class="num">7.5%</td></tr>
+                <tr><td>₩6,000,000 and up</td><td class="num">₩545,455</td><td class="num">₩490,900</td><td class="num">8.2%</td></tr>
+              </tbody>
+              <caption>Global Tax Free's published table, 80 bands, checked December 2026. Global Blue, NICE, Easy Tax Refund and CubeRefund file their own tables, so the desk at your gate may pay a few thousand won more or less for the same receipt.</caption>
+            </table>
+          </div>
+
+          <h3>The cliffs worth knowing</h3>
+          <p>Because each band pays a fixed amount, the worst place to land is just under a step. A receipt of ₩74,999 returns ₩3,000; one won more, ₩75,000, returns ₩5,000. The jumps that matter are at ₩30,000, ₩50,000, ₩75,000 and ₩100,000. If you are a few thousand won short of a step and were going to buy something anyway, the step pays for it.</p>
+          <p>Two things not to do: do not ask staff to split one item across two receipts to stay under a cap — shops can lose their tax-free licence for it — and do not assume two small receipts from the same shop add up. One receipt, one claim.</p>
+
+          <h3>Three ways to collect</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Route</th><th scope="col">When you get it</th><th scope="col">Limits</th></tr></thead>
+              <tbody>
+                <tr><td>At the till</td><td>Immediately — you pay the tax-free price</td><td>₩15,000 or more, under ₩1,000,000 per purchase, ₩5,000,000 in total for the trip</td></tr>
+                <tr><td>Downtown counter</td><td>Same day, in Seoul or Busan before you fly</td><td>Up to ₩6,000,000 per receipt; the refund is held against your card</td></tr>
+                <tr><td>Airport kiosk or desk</td><td>On departure, after customs confirm the goods</td><td>No upper limit</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The till is the easy route. Say “tax refund” and hand over your passport before they ring it up: the shop checks the passport, takes the tax off the bill and files the record electronically, so there is usually nothing left to do at the airport. Above ₩1,000,000 in one purchase, or once your instant refunds pass ₩5,000,000 for the trip, the till cannot do it — you claim at the airport or a downtown counter instead, for the same amount.</p>
+          <p>A downtown counter pays you on the spot but puts a hold of about 110% of the refund on your credit card until Korean customs confirms the goods left the country. Show the goods and your passport at the airport, usually within 25 days, or the hold is charged.</p>
+
+          <h3>Where it works</h3>
+          <p>Look for a Tax Free sign at the door or the till, or a Global Blue, Global Tax Free or Easy Tax Refund sticker — or just ask. Olive Young, Daiso, Musinsa and the big department stores (Lotte, Shinsegae, Hyundai) offer it branch by branch, so the same chain can refund in Myeongdong and not in a small neighbourhood store. Bring the physical passport; most tills will not accept a photo of it.</p>
+
+          <h3>What is not refundable</h3>
+          <ul>
+            <li>Anything under ₩15,000 on one receipt — the minimum is per receipt, not per day.</li>
+            <li>Purchases at duty-free shops, where the tax never entered the price.</li>
+            <li>Services: meals, hotel nights, spa treatments, tickets, transport.</li>
+            <li>Tobacco, weapons and ammunition, cultural property, habit-forming medicine.</li>
+            <li>Goods you open, use or eat before you leave Korea.</li>
+            <li>Purchases in a company name or through an agent, and anyone staying six months or more.</li>
+          </ul>
+
+          <h3>At Incheon, in order</h3>
+          <ol>
+            <li>Keep the goods unopened in your carry-on until you are past security. Customs may ask to see them.</li>
+            <li>Very large refunds are checked before you check in — the refund desk will point to the counter, and the queue there is the reason to arrive early.</li>
+            <li>Kiosks in the departure hall scan the receipt or refund slip and print a claim; the money comes at a staffed counter or back to your card.</li>
+            <li>Payouts are in won, or in your own currency at a rate the operator sets — usually a couple of percent worse than your bank's.</li>
+          </ol>
+
+          <div class="faq">
+            <h4>Common questions</h4>
+            <details>
+              <summary>Do receipts from the same shop add up?</summary>
+              <p>No. The ₩15,000 minimum and the refund table both apply per receipt. Two ₩10,000 receipts from the same shop refund nothing; one ₩20,000 receipt refunds ₩1,000.</p>
+            </details>
+            <details>
+              <summary>Can I claim after I get home?</summary>
+              <p>Generally no — the goods have to be shown to Korean customs on departure, within three months of purchase. A few operators accept a mailed claim with customs confirmation, but you have to arrange the confirmation before you leave.</p>
+            </details>
+            <details>
+              <summary>Is duty-free the same as tax-free?</summary>
+              <p>No. At a duty-free shop (Lotte, Shilla, Shinsegae) the tax never enters the price, so there is nothing to claim. Tax-free, or 텍스리펀, is the refund scheme for ordinary shops.</p>
+            </details>
+            <details>
+              <summary>Why is my airport refund smaller than this page says?</summary>
+              <p>A different operator's table, a payout in your own currency, or a claim the counter processed by hand. The table is the ceiling, not a promise — the slip you are given at the till states the exact amount.</p>
+            </details>
+          </div>
+
+          <div class="assume">
+            <h4>What this calculator assumes</h4>
+            <ul>
+              <li>The refund table is Global Tax Free's published 80 bands, checked December 2026. Other operators differ slightly.</li>
+              <li>VAT is 10% included in the price, so VAT = total × 10 ÷ 110.</li>
+              <li>One receipt per calculation. Your trip total is not tracked.</li>
+              <li>Rules applied: ₩15,000 minimum per receipt, under ₩1,000,000 per instant refund, ₩5,000,000 per entry, three months to export the goods.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="guide" id="guide-sizes">
+          <h2>Korean sizes, and why the label confuses everyone</h2>
+          <p>Korea measures shoes in millimetres of foot length, so a 250 is a 25.0 cm foot. Japan uses the same basis, which is why a Korean 250 and a Japanese 25.0 are the same size. The US and EU numbers on the box are conversions, and each brand converts a little differently — treat them as a starting point, not a promise.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">KR (mm)</th><th scope="col" class="num">US women</th><th scope="col" class="num">US men</th><th scope="col" class="num">EU</th><th scope="col" class="num">Japan (cm)</th></tr></thead>
+              <tbody>
+                <tr><td>220</td><td class="num">5</td><td class="num">4</td><td class="num">35</td><td class="num">22.0</td></tr>
+                <tr><td>230</td><td class="num">6</td><td class="num">5</td><td class="num">36.5</td><td class="num">23.0</td></tr>
+                <tr><td>240</td><td class="num">7</td><td class="num">6</td><td class="num">38</td><td class="num">24.0</td></tr>
+                <tr><td>250</td><td class="num">8</td><td class="num">7</td><td class="num">39.5</td><td class="num">25.0</td></tr>
+                <tr><td>260</td><td class="num">9</td><td class="num">8</td><td class="num">41</td><td class="num">26.0</td></tr>
+                <tr><td>270</td><td class="num">10</td><td class="num">9</td><td class="num">42.5</td><td class="num">27.0</td></tr>
+                <tr><td>280</td><td class="num">11</td><td class="num">10</td><td class="num">44</td><td class="num">28.0</td></tr>
+                <tr><td>290</td><td class="num">12</td><td class="num">11</td><td class="num">45.5</td><td class="num">29.0</td></tr>
+              </tbody>
+              <caption>Converted with a straight line from foot length: US men = 7 + (mm − 250) ÷ 10, US women = 8 + (mm − 250) ÷ 10, EU = 1.5 × cm + 2. Brands run up to half a size either way.</caption>
+            </table>
+          </div>
+
+          <h3>Tops are numbered by chest, not by S and M</h3>
+          <p>A Korean 95 top is cut for a 95 cm chest — roughly a medium — and the number is the garment's chest measurement, not yours. Women's labels also carry the old 44 / 55 / 66 / 77 / 88 numbers, which map onto 85 / 90 / 95 / 100 / 105: 44 is an extra small, 66 a medium.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Women</th><th scope="col" class="num">KR</th><th scope="col" class="num">Old label</th><th scope="col">Int'l</th><th scope="col">JP</th><th scope="col">US</th><th scope="col" class="num">EU</th></tr></thead>
+              <tbody>
+                <tr><td>Extra small</td><td class="num">85</td><td class="num">44</td><td>XS</td><td>S</td><td>XS</td><td class="num">34</td></tr>
+                <tr><td>Small</td><td class="num">90</td><td class="num">55</td><td>S</td><td>M</td><td>S</td><td class="num">36</td></tr>
+                <tr><td>Medium</td><td class="num">95</td><td class="num">66</td><td>M</td><td>L</td><td>M</td><td class="num">38</td></tr>
+                <tr><td>Large</td><td class="num">100</td><td class="num">77</td><td>L</td><td>XL</td><td>L</td><td class="num">40</td></tr>
+                <tr><td>Extra large</td><td class="num">105</td><td class="num">88</td><td>XL</td><td>3L</td><td>XL</td><td class="num">42</td></tr>
+              </tbody>
+              <caption>Common equivalences, not a standard. A Korean 95 is a tighter cut than a US medium.</caption>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Men</th><th scope="col" class="num">KR</th><th scope="col" class="num">Chest (cm)</th><th scope="col">Int'l</th><th scope="col">JP</th><th scope="col">US</th><th scope="col" class="num">EU</th></tr></thead>
+              <tbody>
+                <tr><td>Extra small</td><td class="num">90</td><td class="num">90</td><td>XS</td><td>S</td><td>XS</td><td class="num">44</td></tr>
+                <tr><td>Small</td><td class="num">95</td><td class="num">95</td><td>S</td><td>M</td><td>S</td><td class="num">46</td></tr>
+                <tr><td>Medium</td><td class="num">100</td><td class="num">100</td><td>M</td><td>L</td><td>M</td><td class="num">48</td></tr>
+                <tr><td>Large</td><td class="num">105</td><td class="num">105</td><td>L</td><td>XL</td><td>L</td><td class="num">50</td></tr>
+                <tr><td>Extra large</td><td class="num">110</td><td class="num">110</td><td>XL</td><td>3L</td><td>XL</td><td class="num">52</td></tr>
+              </tbody>
+              <caption>Korean men's tops are numbered by chest circumference in centimetres.</caption>
+            </table>
+          </div>
+
+          <h3>Free size is not a size</h3>
+          <p>One size (FREE, 원사이즈) is a garment cut loose enough to cover a range, usually a 90–100 cm chest or women's 55–77. The tag tells you nothing; the shop's measurement chart does. Measure a top you already own — shoulder seam to shoulder seam, armpit to armpit doubled, and length — and compare those three numbers. It is the only reliable way to buy one-size clothing, online or in a market stall.</p>
+
+          <div class="faq">
+            <h4>Common questions</h4>
+            <details>
+              <summary>I'm a US 8 in women's shoes. What do I ask for?</summary>
+              <p>250 mm. Try that first; if the brand runs narrow, ask for 255. Sizing in Korean shops is spoken in millimetres, so “250” is all you need to say.</p>
+            </details>
+            <details>
+              <summary>Does a Korean 95 mean I have a 95 cm chest?</summary>
+              <p>The garment is cut for a 95 cm chest, which leaves a few centimetres of ease over the body. Measure around the fullest part with the tape level and pick the number above it, not below.</p>
+            </details>
+            <details>
+              <summary>Why does the same 100 fit differently in two shops?</summary>
+              <p>Korean sizing is not standardised between brands. A 100 at a street market can measure like a 105 at a department store. The measurement chart beats the number every time.</p>
+            </details>
+            <details>
+              <summary>Are children's sizes in centimetres too?</summary>
+              <p>Children's shoes are in millimetres (150–220, foot length) and children's clothes in centimetres of height — 90, 100, 110, 120. A “110” child is about four years old.</p>
+            </details>
+          </div>
+
+          <div class="assume">
+            <h4>What this converter assumes</h4>
+            <ul>
+              <li>Shoe conversions are straight-line formulas from foot length; brands differ by up to half a size.</li>
+              <li>Clothing equivalences are the common Korean, Japanese, US and EU pairings, not an industry standard.</li>
+              <li>Nothing here replaces trying the item on, or the shop's own measurement chart.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="guide" id="guide-money">
+          <h2>Paying in Korea: prices, discounts and splitting the bill</h2>
+          <p>Prices are final. VAT is inside the tag, there is no service charge and no tipping — a ₩40,000 restaurant bill is ₩40,000. Cards work almost everywhere, including market stalls and taxis, and a card with no foreign transaction fee is usually cheaper than changing cash at the airport.</p>
+
+          <h3>What a discount really takes off</h3>
+          <p>A 10% sale applies to the VAT-inclusive price, so ₩30,000 becomes ₩27,000: you save ₩3,000, not ₩3,300. Discounts also stack in sequence rather than adding up — 30% off and then a 10% coupon is 37% off in total, not 40%, because the coupon applies to the reduced price.</p>
+          <p>The words on the sign: 세일 (sale), 할인 (discount), 반값 (half price), 마감 (last pieces), 1+1 or 원플러스원 (buy one, get one). A 1+1 on a ₩12,000 item means you pay ₩12,000 for two — half price per item only if you wanted two.</p>
+
+          <h3>Tax-free and duty-free are different</h3>
+          <p>Tax-free (텍스리펀) is the refund on ordinary shop purchases: the tax is in the price and comes back to you. Duty-free (면세점) means the tax never went in — the Lotte, Shilla and Shinsegae duty-free stores in Seoul and at the airport. You cannot claim a refund at a duty-free shop, and those are the shops where the big brand discounts live.</p>
+
+          <h3>Splitting the bill</h3>
+          <p>Koreans split bills without ceremony: one person pays and the rest send their share by KakaoPay or bank transfer. Those apps need a Korean account, so visitors usually hand over cash, or ask staff to split the card payment — most places will. Four people at ₩120,000 is ₩30,000 each, about $22.</p>
+
+          <h3>The one question at the card terminal</h3>
+          <p>At an ATM or a card terminal you may be offered the choice to pay in your home currency. Answer no and pay in KRW. The machine's own rate is typically 3–7% worse than the interbank rate, while your bank's conversion is 0–2%. The same logic applies at the airport currency desk: it is the most expensive place in Korea to change money.</p>
+
+          <div class="faq">
+            <h4>Common questions</h4>
+            <details>
+              <summary>Should I tip?</summary>
+              <p>No. Tipping is not expected in restaurants, taxis or hotels, and leaving money can cause confusion. A few upscale places add 10% service to the bill — that is on the receipt, not your decision.</p>
+            </details>
+            <details>
+              <summary>Is cash still needed?</summary>
+              <p>Rarely. Markets and some small restaurants prefer it; everything else takes cards. ₩50,000 in notes covers a day of small purchases.</p>
+            </details>
+            <details>
+              <summary>Do quoted prices include tax?</summary>
+              <p>Shop prices do — the tag is what you pay. Hotels sometimes quote a room rate before 10% VAT, so check the total at booking.</p>
+            </details>
+            <details>
+              <summary>Can I get a tax refund on a meal or a hotel?</summary>
+              <p>No. Services are outside the refund scheme; only goods you take out of the country qualify.</p>
+            </details>
+          </div>
+
+          <div class="assume">
+            <h4>What this calculator assumes</h4>
+            <ul>
+              <li>Discounts apply to the VAT-inclusive price, one after another if there are several.</li>
+              <li>Removing VAT divides by 1.1, which takes out exactly the 10% inside the price.</li>
+              <li>Splitting divides the total evenly; it does not round to the nearest hundred won.</li>
+              <li>Exchange rates default to a reference rate on 17 Dec 2026 and are meant to be edited.</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand"><span class="mk" aria-hidden="true">KS</span>K-SHOP PASS</div>
+        <p data-i18n="footer.desc">Three calculators for shopping in Korea: what the tax refund pays, what size to try, what the bill comes to. No sign-up, and nothing you type is sent anywhere.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <a href="#refund" data-goto="refund" data-i18n="tab.refund">Tax refund</a>
+        <a href="#sizes" data-goto="sizes" data-i18n="tab.sizes">Sizes</a>
+        <a href="#discount" data-goto="discount" data-i18n="tab.discount">Discount &amp; split</a>
+        <a href="../guides/index.html#en" data-lang-link="../guides/index.html#{lang}" data-i18n="nav.guides">Guides</a>
+        <a href="../about.html" data-i18n="nav.about">About</a>
+        <a href="../privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a href="../contact.html" data-i18n="nav.contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      <p data-i18n="footer.note1">Estimates only. The refund table, limits and exchange rates change; the receipt you are given at the counter is the one that counts.</p>
+      <p data-i18n="footer.note2">© 2026 K-Shop Pass · Rules checked 17 December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/i18n/en.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

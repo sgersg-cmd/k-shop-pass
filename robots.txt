@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sgersg-cmd.github.io/k-shop-pass/sitemap.xml
