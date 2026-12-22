@@ -227,6 +227,7 @@ h1 em{font-style:normal;color:var(--teal)}
 .seg input:checked + span{background:var(--ink);color:#fff}
 .seg input:focus-visible + span{outline:2px solid var(--teal);outline-offset:-2px}
 .seg .ko{font-family:var(--sans);letter-spacing:-.01em}
+.seg.seg-5 span{padding:7px 8px}
 .seg-wrap{margin-top:2px}
 .rate{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line2);padding:0 2px 4px;flex:1 1 120px;min-width:0}
 .rate input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:none;text-align:right;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);padding:0;font-family:var(--sans)}
@@ -441,6 +442,7 @@ caption{caption-side:bottom;text-align:left;font-size:10px;line-height:1.6;color
   .page{padding-top:24px}
   .prose{padding:18px 16px 14px}
   .footer-links{font-size:11px;gap:12px}
+  .seg.seg-5 span{padding:7px 6px;font-size:10.5px}
 }
 @media (max-width:380px){
   .nm b{font-size:12.5px}

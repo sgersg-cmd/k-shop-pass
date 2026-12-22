@@ -145,19 +145,23 @@
                   <label class="ch"><input type="radio" name="r-method" value="instant" checked><b data-i18n="t1.instant">At checkout</b></label>
                   <label class="ch"><input type="radio" name="r-method" value="airport"><b data-i18n="t1.airport">Airport or downtown</b></label>
                 </div>
-                <p class="foot" id="r-method-foot">Under ₩1,000,000 per purchase, ₩5,000,000 in total for your trip. Show your passport at checkout.</p>
+                <p class="foot" id="r-method-foot">Under ₩1,000,000 per purchase. Show your passport at checkout.</p>
+                <p class="foot" id="r-cond" data-i18n="t1.cond">Refund conditions: ₩15,000 or more in one purchase at one store · goods out within 3 months of purchase · refund-partner stores only.</p>
               </div>
 
               <div class="fld">
                 <div class="lbl"><span class="kt" data-i18n="t1.currency">Show it in your currency</span><span class="h" id="r-rate-hint">KRW per 1 USD</span></div>
                 <div class="cur-row">
-                  <div class="seg" role="radiogroup" aria-label="Currency">
+                  <div class="seg seg-5" role="radiogroup" aria-label="Currency">
                     <label><input type="radio" name="r-cur" value="USD" checked><span>USD</span></label>
                     <label><input type="radio" name="r-cur" value="JPY"><span>JPY</span></label>
                     <label><input type="radio" name="r-cur" value="CNY"><span>CNY</span></label>
+                    <label><input type="radio" name="r-cur" value="TWD"><span>TWD</span></label>
+                    <label><input type="radio" name="r-cur" value="HKD"><span>HKD</span></label>
                   </div>
                   <div class="rate"><input id="r-rate" type="text" inputmode="decimal" value="1353" data-rate aria-label="Exchange rate"><span class="u">KRW</span></div>
                 </div>
+                <p class="foot" id="r-rate-foot" data-i18n="t1.rateFoot">Reference rate as of 17 December 2026. Type today's rate from your bank or card app.</p>
               </div>
 
               <div class="form-foot"><button type="button" class="reset" data-reset="refund" data-i18n="ui.reset">Reset</button></div>
@@ -315,13 +319,16 @@
               <div class="fld">
                 <div class="lbl"><span class="kt" id="d-cur-label" data-i18n="t3.currency">Currency</span><span class="h" id="d-rate-hint">KRW per 1 USD</span></div>
                 <div class="seg-and-rate">
-                  <div class="seg" role="radiogroup" aria-labelledby="d-cur-label">
+                  <div class="seg seg-5" role="radiogroup" aria-labelledby="d-cur-label">
                     <label><input type="radio" name="d-cur" value="USD" checked><span>USD</span></label>
                     <label><input type="radio" name="d-cur" value="JPY"><span>JPY</span></label>
                     <label><input type="radio" name="d-cur" value="CNY"><span>CNY</span></label>
+                    <label><input type="radio" name="d-cur" value="TWD"><span>TWD</span></label>
+                    <label><input type="radio" name="d-cur" value="HKD"><span>HKD</span></label>
                   </div>
                   <div class="rate"><input id="d-rate" type="text" inputmode="decimal" value="1353" data-rate aria-label="Exchange rate"><span class="u">KRW</span></div>
                 </div>
+                <p class="foot" id="d-rate-foot" data-i18n="t1.rateFoot">Reference rate as of 17 December 2026. Type today's rate from your bank or card app.</p>
               </div>
 
               <div class="fld">
@@ -426,13 +433,14 @@
             <table>
               <thead><tr><th scope="col">Route</th><th scope="col">When you get it</th><th scope="col">Limits</th></tr></thead>
               <tbody>
-                <tr><td>At checkout</td><td>Immediately — you pay the tax-free price</td><td>₩15,000 or more, under ₩1,000,000 per purchase, ₩5,000,000 in total for the trip</td></tr>
+                <tr><td>At checkout</td><td>Immediately — you pay the tax-free price</td><td>₩15,000 or more, under ₩1,000,000 per purchase; refund-partner store</td></tr>
                 <tr><td>Downtown counter</td><td>Same day, in Seoul or Busan before you fly</td><td>Up to ₩6,000,000 per receipt; the refund is held against your card</td></tr>
                 <tr><td>Airport kiosk or desk</td><td>On departure, after customs confirm the goods</td><td>No upper limit</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Checkout is the easy route. Say “tax refund” and hand over your passport before they ring it up: the shop checks the passport, takes the tax off the bill and files the record electronically, so there is usually nothing left to do at the airport. Above ₩1,000,000 in one purchase, or once your instant refunds pass ₩5,000,000 for the trip, checkout cannot do it — you claim at the airport or a downtown counter instead, for the same amount.</p>
+          <p>Whichever way you collect, the conditions are the same: spend <strong>₩15,000 or more in one purchase at one store</strong>, take the goods out of Korea <strong>within 3 months of purchase</strong>, and shop at a <strong>refund-partner store</strong> (look for the Tax Free sign).</p>
+          <p>Checkout is the easy route. Say “tax refund” and hand over your passport before they ring it up: the shop checks the passport, takes the tax off the bill and files the record electronically, so there is usually nothing left to do at the airport. Above ₩1,000,000 in one purchase, checkout cannot do it — you claim at the airport or a downtown counter instead, for the same amount.</p>
           <p>A downtown counter pays you on the spot but puts a hold of about 110% of the refund on your credit card until Korean customs confirms the goods left the country. Show the goods and your passport at the airport, usually within 25 days, or the hold is charged.</p>
 
           <h3>Where it works</h3>
@@ -482,7 +490,7 @@
               <li>The refund table is Global Tax Free's published 80 bands, checked December 2026. Other operators differ slightly.</li>
               <li>VAT is 10% included in the price, so VAT = total × 10 ÷ 110.</li>
               <li>One receipt per calculation. Your trip total is not tracked.</li>
-              <li>Rules applied: ₩15,000 minimum per receipt, under ₩1,000,000 per instant refund, ₩5,000,000 per entry, three months to export the goods.</li>
+              <li>Rules applied: ₩15,000 or more in one purchase at one store, under ₩1,000,000 per instant refund, goods taken out within three months of purchase, refund-partner stores only.</li>
             </ul>
           </div>
         </article>
@@ -636,7 +644,7 @@
 
       <!-- ===== PickScan (sister service) ===== -->
       <section class="promo" aria-label="PickScan">
-        <a class="promo-card" href="https://pickscanqr.com/about?lang=ko" target="_blank" rel="noopener">
+        <a class="promo-card" href="https://pickscanqr.com/about?lang=ko&amp;view=staff" target="_blank" rel="noopener noreferrer">
           <span class="promo-qr" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>
           </span>

@@ -8,7 +8,7 @@
   },
   msg: {
     rateHint: 'KRW per 1 {cur}',
-    footInstant: 'Under ₩1,000,000 per purchase, ₩5,000,000 in total for your trip. Show your passport at checkout.',
+    footInstant: 'Under ₩1,000,000 per purchase. Show your passport at checkout.',
     footAirport: 'No cap at the airport. A downtown counter refunds up to ₩6,000,000 per receipt and holds about 110% of the refund on your card until you leave.',
     sub: '{home} · {pct} of what you paid',
     subNone: 'Under the ₩15,000 minimum — nothing to claim',

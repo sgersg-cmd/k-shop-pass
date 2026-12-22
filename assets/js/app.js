@@ -42,7 +42,9 @@
   var CURINFO = {
     USD: { prefix: '$', dec: 2, ref: 1353 },
     JPY: { prefix: '¥', dec: 0, ref: 8.35 },
-    CNY: { prefix: 'CN¥', dec: 2, ref: 200.56 }
+    CNY: { prefix: 'CN¥', dec: 2, ref: 200.56 },
+    TWD: { prefix: 'NT$', dec: 0, ref: 40.51 },
+    HKD: { prefix: 'HK$', dec: 0, ref: 171.28 }
   };
 
   function money(cur, amountKRW, rate) {

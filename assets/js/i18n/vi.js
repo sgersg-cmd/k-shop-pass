@@ -56,7 +56,8 @@
     't1.instant': 'Tại quầy',
     't1.instantSub': 'Dưới ₩1,000,000 mỗi lần mua. Xuất trình hộ chiếu.',
     't1.airport': 'Sân bay hoặc trung tâm',
-    't1.airportSub': 'Tối đa ₩5,000,000 mỗi chuyến. Xếp hàng tại quầy.',
+    't1.airportSub': 'Xếp hàng tại quầy hoàn thuế ở sân bay hoặc trung tâm.',
+    't1.cond': 'Điều kiện hoàn thuế: từ ₩15,000 trở lên cho một lần mua tại một cửa hàng · mang hàng ra nước ngoài trong vòng 3 tháng sau khi mua · chỉ cửa hàng có tham gia hoàn thuế.',
     't1.currency': 'Xem bằng tiền của bạn',
     't1.rateFoot': 'Tỷ giá tham khảo ngày 17/12/2026. Hãy nhập tỷ giá mà ngân hàng hoặc ứng dụng thẻ của bạn hiển thị hôm nay.',
     't1.resLabel': 'Tiền hoàn ước tính',
@@ -134,7 +135,7 @@
 
   msg: {
     rateHint: 'KRW cho 1 {cur}',
-    footInstant: 'Dưới ₩1,000,000 mỗi lần mua, tổng ₩5,000,000 cho cả chuyến đi. Xuất trình hộ chiếu tại quầy.',
+    footInstant: 'Dưới ₩1,000,000 mỗi lần mua. Xuất trình hộ chiếu tại quầy.',
     footAirport: 'Sân bay không có hạn mức. Quầy trung tâm hoàn tối đa ₩6,000,000 mỗi hóa đơn và giữ khoảng 110% tiền hoàn trên thẻ của bạn cho đến khi bạn rời đi.',
     sub: '{home} · {pct} trên số bạn đã trả',
     subNone: 'Dưới mức tối thiểu ₩15,000 — không được hoàn',
@@ -194,13 +195,13 @@
 <h3>Những bậc đáng để ý</h3>
 <p>Vì mỗi bậc trả một số cố định, chỗ thiệt nhất là ngay dưới một bậc. Hóa đơn ₩74,999 được ₩3,000; thêm một won, ₩75,000, được ₩5,000. Những bậc đáng quan tâm là ₩30,000, ₩50,000, ₩75,000 và ₩100,000. Nếu bạn thiếu vài nghìn won để qua bậc và dù sao cũng định mua thêm gì đó, thì bậc đó trả tiền cho món đó.</p>
 <p>Hai điều không nên làm: đừng nhờ nhân viên tách một món thành hai hóa đơn để nằm dưới hạn mức — cửa hàng có thể mất giấy phép miễn thuế — và đừng nghĩ hai hóa đơn nhỏ ở cùng cửa hàng cộng lại được. Một hóa đơn, một lần yêu cầu.</p>
-<h3>Ba cách nhận tiền</h3>
+<p>Dù nhận theo cách nào, điều kiện cũng giống nhau: <strong>từ ₩15,000 trở lên cho một lần mua tại một cửa hàng</strong>, <strong>mang hàng ra nước ngoài trong vòng 3 tháng sau khi mua</strong>, và chỉ tại <strong>cửa hàng có tham gia hoàn thuế</strong> (có biển Tax Free).</p><h3>Ba cách nhận tiền</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col">Cách</th><th scope="col">Khi nào nhận</th><th scope="col">Hạn mức</th></tr></thead><tbody>
-<tr><td>Tại quầy</td><td>Ngay lập tức — bạn trả giá chưa thuế</td><td>Từ ₩15,000, dưới ₩1,000,000 mỗi lần mua, tổng ₩5,000,000 cho cả chuyến</td></tr>
+<tr><td>Tại quầy</td><td>Ngay lập tức — bạn trả giá chưa thuế</td><td>Từ ₩15,000 cho một lần mua tại một cửa hàng, dưới ₩1,000,000 mỗi lần mua; chỉ cửa hàng có tham gia hoàn thuế</td></tr>
 <tr><td>Quầy ở trung tâm</td><td>Trong ngày, ở Seoul hoặc Busan trước khi bay</td><td>Tối đa ₩6,000,000 mỗi hóa đơn; tiền hoàn được giữ trên thẻ của bạn</td></tr>
 <tr><td>Kiosk hoặc quầy sân bay</td><td>Khi khởi hành, sau khi hải quan kiểm hàng</td><td>Không có hạn mức trên</td></tr>
 </tbody></table></div>
-<p>Quầy là cách dễ nhất. Nói “tax refund” và đưa hộ chiếu trước khi họ bấm máy: cửa hàng kiểm tra hộ chiếu, trừ thuế trên hóa đơn và gửi hồ sơ điện tử, nên thường không còn gì phải làm ở sân bay. Trên ₩1,000,000 trong một lần mua, hoặc khi tiền hoàn ngay đã vượt ₩5,000,000 cho cả chuyến, quầy không làm được — bạn nhận ở sân bay hoặc quầy trung tâm, với cùng số tiền.</p>
+<p>Quầy là cách dễ nhất. Nói “tax refund” và đưa hộ chiếu trước khi họ bấm máy: cửa hàng kiểm tra hộ chiếu, trừ thuế trên hóa đơn và gửi hồ sơ điện tử, nên thường không còn gì phải làm ở sân bay. Trên ₩1,000,000 trong một lần mua, quầy không làm được — bạn nhận ở sân bay hoặc quầy trung tâm, với cùng số tiền.</p>
 <p>Quầy trung tâm trả tiền ngay nhưng giữ khoảng 110% tiền hoàn trên thẻ tín dụng của bạn cho đến khi hải quan Hàn Quốc xác nhận hàng đã rời khỏi nước. Hãy cho xem hàng và hộ chiếu ở sân bay, thường trong 25 ngày, nếu không khoản giữ sẽ bị trừ.</p>
 <h3>Ở đâu có hoàn thuế</h3>
 <p>Tìm biển Tax Free ở cửa hoặc ở quầy, hay nhãn Global Blue, Global Tax Free hoặc Easy Tax Refund — hoặc cứ hỏi. Olive Young, Daiso, Musinsa và các bách hóa lớn (Lotte, Shinsegae, Hyundai) làm theo từng chi nhánh, nên cùng một chuỗi có thể hoàn ở Myeongdong mà không hoàn ở một cửa hàng nhỏ trong khu dân cư. Mang hộ chiếu bản gốc; phần lớn quầy không nhận ảnh chụp.</p>
@@ -230,7 +231,7 @@
 <li>Bảng hoàn thuế là 80 bậc công bố của Global Tax Free, kiểm tra tháng 12/2026. Các đại lý khác lệch chút ít.</li>
 <li>VAT 10% nằm trong giá, nên VAT = tổng × 10 ÷ 110.</li>
 <li>Mỗi lần tính một hóa đơn. Tổng của cả chuyến đi không được theo dõi.</li>
-<li>Quy định áp dụng: tối thiểu ₩15,000 mỗi hóa đơn, dưới ₩1,000,000 mỗi lần hoàn ngay, ₩5,000,000 mỗi lần nhập cảnh, ba tháng để mang hàng ra.</li>
+<li>Quy định áp dụng: từ ₩15,000 cho một lần mua tại một cửa hàng, dưới ₩1,000,000 mỗi lần hoàn ngay, mang hàng ra nước ngoài trong vòng 3 tháng sau khi mua, chỉ cửa hàng có tham gia hoàn thuế.</li>
 </ul></div>`,
 
     `<h2>Size Hàn Quốc, và vì sao nhãn làm mọi người bối rối</h2>

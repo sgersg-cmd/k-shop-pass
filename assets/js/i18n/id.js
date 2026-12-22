@@ -56,7 +56,8 @@
     't1.instant': 'Di kasir',
     't1.instantSub': 'Di bawah ₩1,000,000 per pembelian. Tunjukkan paspor.',
     't1.airport': 'Bandara atau pusat kota',
-    't1.airportSub': 'Hingga ₩5,000,000 per perjalanan. Antre di konter.',
+    't1.airportSub': 'Antre di konter bandara atau pusat kota.',
+    't1.cond': 'Syarat refund: minimal ₩15,000 untuk satu kali pembelian di satu toko · bawa barang keluar negeri dalam 3 bulan setelah pembelian · hanya toko mitra refund.',
     't1.currency': 'Tampilkan dalam mata uang Anda',
     't1.rateFoot': 'Kurs referensi 17 Des 2026. Ketik kurs yang ditampilkan bank atau aplikasi kartu Anda hari ini.',
     't1.resLabel': 'Perkiraan refund',
@@ -132,7 +133,7 @@
 
   msg: {
     rateHint: 'KRW per 1 {cur}',
-    footInstant: 'Di bawah ₩1,000,000 per pembelian, ₩5,000,000 total per perjalanan. Tunjukkan paspor di kasir.',
+    footInstant: 'Di bawah ₩1,000,000 per pembelian. Tunjukkan paspor di kasir.',
     footAirport: 'Bandara tanpa batas atas. Konter pusat kota mengembalikan hingga ₩6,000,000 per struk dan menahan sekitar 110% refund di kartu Anda sampai Anda keluar dari Korea.',
     sub: '{home} · {pct} dari yang Anda bayar',
     subNone: 'Di bawah minimum ₩15,000 — tidak bisa diklaim',
@@ -192,13 +193,13 @@
 <h3>Tanjakan yang perlu diketahui</h3>
 <p>Karena tiap kelompok membayar jumlah tetap, posisi paling merugikan adalah tepat di bawah satu tanjakan. Struk ₩74,999 mengembalikan ₩3,000; satu won lebih, ₩75,000, mengembalikan ₩5,000. Tanjakan penting ada di ₩30,000, ₩50,000, ₩75,000 dan ₩100,000. Kalau Anda kurang beberapa ribu won untuk melewati tanjakan dan memang mau beli sesuatu, tanjakan itu yang membayar.</p>
 <p>Dua hal yang jangan dilakukan: jangan minta staf memecah satu barang menjadi dua struk agar di bawah batas — toko bisa kehilangan izin bebas pajaknya — dan jangan menganggap dua struk kecil dari toko yang sama bisa digabung. Satu struk, satu klaim.</p>
-<h3>Tiga cara menerima uangnya</h3>
+<p>Apa pun jalurnya, syaratnya sama: <strong>minimal ₩15,000 untuk satu kali pembelian di satu toko</strong>, <strong>bawa barang keluar negeri dalam 3 bulan setelah pembelian</strong>, dan hanya di <strong>toko mitra refund</strong> (cari tanda Tax Free).</p><h3>Tiga cara menerima uangnya</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col">Jalur</th><th scope="col">Kapan diterima</th><th scope="col">Batas</th></tr></thead><tbody>
-<tr><td>Di kasir</td><td>Langsung — Anda membayar harga bebas pajak</td><td>₩15,000 ke atas, di bawah ₩1,000,000 per pembelian, ₩5,000,000 total per perjalanan</td></tr>
+<tr><td>Di kasir</td><td>Langsung — Anda membayar harga bebas pajak</td><td>₩15,000 ke atas untuk satu kali pembelian di satu toko, di bawah ₩1,000,000 per pembelian; hanya toko mitra refund</td></tr>
 <tr><td>Konter pusat kota</td><td>Hari yang sama, di Seoul atau Busan sebelum terbang</td><td>Hingga ₩6,000,000 per struk; refund ditahan di kartu Anda</td></tr>
 <tr><td>Kios atau konter bandara</td><td>Saat keberangkatan, setelah bea cukai memeriksa barang</td><td>Tanpa batas atas</td></tr>
 </tbody></table></div>
-<p>Kasir adalah jalur termudah. Katakan “tax refund” dan serahkan paspor sebelum mereka menekan tombol: toko memeriksa paspor, memotong pajak dari tagihan dan mengirim catatannya secara elektronik, jadi biasanya tidak ada lagi yang harus dilakukan di bandara. Di atas ₩1,000,000 dalam satu pembelian, atau setelah refund langsung Anda melewati ₩5,000,000 untuk perjalanan itu, kasir tidak bisa — Anda klaim di bandara atau konter pusat kota, dengan jumlah yang sama.</p>
+<p>Kasir adalah jalur termudah. Katakan “tax refund” dan serahkan paspor sebelum mereka menekan tombol: toko memeriksa paspor, memotong pajak dari tagihan dan mengirim catatannya secara elektronik, jadi biasanya tidak ada lagi yang harus dilakukan di bandara. Di atas ₩1,000,000 dalam satu pembelian, kasir tidak bisa — Anda klaim di bandara atau konter pusat kota, dengan jumlah yang sama.</p>
 <p>Konter pusat kota membayar di tempat tetapi menahan sekitar 110% dari refund di kartu kredit Anda sampai bea cukai Korea memastikan barangnya keluar dari negara. Tunjukkan barang dan paspor di bandara, biasanya dalam 25 hari, atau tanggungan itu ditagihkan.</p>
 <h3>Di mana bisa dipakai</h3>
 <p>Cari papan Tax Free di pintu atau kasir, atau stiker Global Blue, Global Tax Free, atau Easy Tax Refund — atau tanya saja. Olive Young, Daiso, Musinsa dan department store besar (Lotte, Shinsegae, Hyundai) melakukannya per cabang, jadi jaringan yang sama bisa melayani refund di Myeongdong tetapi tidak di toko kecil di permukiman. Bawa paspor aslinya; sebagian besar kasir tidak menerima foto.</p>
@@ -228,7 +229,7 @@
 <li>Tabel refund adalah 80 kelompok terbitan Global Tax Free, diperiksa Desember 2026. Operator lain sedikit berbeda.</li>
 <li>PPN 10% termasuk dalam harga, jadi PPN = total × 10 ÷ 110.</li>
 <li>Satu struk per perhitungan. Total perjalanan Anda tidak dilacak.</li>
-<li>Aturan yang dipakai: minimum ₩15,000 per struk, di bawah ₩1,000,000 per refund langsung, ₩5,000,000 per kedatangan, tiga bulan untuk membawa barang keluar.</li>
+<li>Aturan yang dipakai: minimal ₩15,000 untuk satu kali pembelian di satu toko, di bawah ₩1,000,000 per refund langsung, bawa barang keluar negeri dalam 3 bulan setelah pembelian, hanya toko mitra refund.</li>
 </ul></div>`,
 
     `<h2>Ukuran Korea, dan mengapa labelnya membingungkan</h2>
