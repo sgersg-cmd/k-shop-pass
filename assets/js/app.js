@@ -693,6 +693,18 @@
   window.addEventListener('hashchange', function () {
     var h = (window.location.hash || '').replace('#', '');
     if (TAB_NAMES.indexOf(h) !== -1) selectTab(h, false);
+    openFold(h);
+  });
+
+  /* guide folds: <details id="guide-..."> — open when a link or the URL points at one */
+  function openFold(id) {
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#guide-"]') : null;
+    if (a) openFold((a.getAttribute('href') || '').slice(1));
   });
 
   /* ================================================================
@@ -946,7 +958,8 @@
 
     var h = (window.location.hash || '').replace('#', '');
     if (TAB_NAMES.indexOf(h) !== -1) selectTab(h, false);
-    else if ($('#panel-refund')) selectTab('refund', true);
+    else if ($('#panel-refund')) selectTab('refund', !h);
+    openFold(h);
 
     applyLang(initialLang, false);
     if (initialLang !== 'en') selectLang(initialLang, false);

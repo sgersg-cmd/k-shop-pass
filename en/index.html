@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Korea Tax Refund, Sizes &amp; Discount Calculator — K-Shop Pass</title>
 <meta name="description" content="Korea tax refund, Korean shoe and clothing sizes, and discount and split calculators for shopping in Korea — free, in 7 languages.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="https://sgersg-cmd.github.io/k-shop-pass/">
 <link rel="alternate" hreflang="en" href="https://sgersg-cmd.github.io/k-shop-pass/">
 <link rel="alternate" hreflang="ja" href="https://sgersg-cmd.github.io/k-shop-pass/ja/">
@@ -54,7 +54,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home" data-page="index">
 <a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
 
 <header class="hdr">
@@ -96,38 +96,33 @@
   <div class="wrap">
 
     <section class="hero">
-      <div class="hero-l">
-        <p class="kick"><i aria-hidden="true"></i><span data-i18n="hero.kick">Seoul · December 2026</span></p>
-        <h1 data-i18n="hero.h1">What that price tag <em>really</em> means in Korea.</h1>
-        <p class="lede" data-i18n="hero.lede">Korean prices already include 10% VAT. Work out what comes back at the tax-free counter, which size to try on, and what the bill is after a discount split between friends.</p>
-        <div class="meta">
-          <span data-i18n="hero.m1">Prices include 10% VAT</span>
-          <span data-i18n="hero.m2">Nothing you type leaves this page</span>
-          <span data-i18n="hero.m3">7 languages</span>
-        </div>
+      <p class="kick"><i aria-hidden="true"></i><span data-i18n="hero.kick">Seoul · December 2026</span></p>
+      <h1 data-i18n="hero.h1">What that price tag <em>really</em> means in Korea.</h1>
+      <p class="lede" data-i18n="hero.lede">Korean prices already include 10% VAT. Work out what comes back at the tax-free counter, which size to try on, and what the bill is after a discount split between friends.</p>
+      <div class="meta">
+        <span data-i18n="hero.m1">Prices include 10% VAT</span>
+        <span data-i18n="hero.m2">Nothing you type leaves this page</span>
+        <span data-i18n="hero.m3">7 languages</span>
       </div>
-
-      <aside class="pass" aria-label="K-Shop Pass">
-        <div class="p-top"><b>K-SHOP PASS</b><span>NO. 2026 1224</span></div>
-        <p class="p-h" data-i18n="pass.h">Bring this<br>to the till.</p>
-        <hr class="p-rule">
-        <dl>
-          <div><dt data-i18n="pass.dt1">VAT inside the price</dt><dd>10%</dd></div>
-          <div><dt data-i18n="pass.dt2">Refund at the counter</dt><dd class="hl" data-i18n="pass.dd2">up to 8%</dd></div>
-          <div><dt data-i18n="pass.dt3">Shoes, in millimetres</dt><dd>200 – 320</dd></div>
-          <div><dt data-i18n="pass.dt4">Languages on this pass</dt><dd>7</dd></div>
-        </dl>
-        <div class="p-dash"></div>
-        <div class="p-bar" aria-hidden="true"></div>
-        <p class="p-foot" data-i18n="pass.foot">VALID TO 31 DEC 2026 · SEOUL</p>
-      </aside>
     </section>
 
-    <section aria-label="Calculators">
+    <aside class="pass" aria-label="K-Shop Pass">
+      <div class="p-top"><b>K-SHOP PASS</b><span>NO. 2026 1224</span></div>
+      <dl>
+        <div><dt data-i18n="pass.dt1">VAT inside the price</dt><dd>10%</dd></div>
+        <div><dt data-i18n="pass.dt2">Refund at the counter</dt><dd class="hl" data-i18n="pass.dd2">up to 8%</dd></div>
+        <div><dt data-i18n="pass.dt3">Shoes, in millimetres</dt><dd>200 – 320</dd></div>
+        <div><dt data-i18n="pass.dt4">Languages on this pass</dt><dd>7</dd></div>
+      </dl>
+      <p class="p-foot" data-i18n="pass.foot">VALID TO 31 DEC 2026 · SEOUL</p>
+    </aside>
+
+    <section class="calc" aria-label="Calculators">
+      <div class="report">
       <div class="tabs" role="tablist" aria-label="Calculator">
-        <button class="tab" role="tab" id="tab-refund" aria-controls="panel-refund" aria-selected="true" data-tab="refund"><span class="no">01</span><span data-i18n="tab.refund">Tax refund</span></button>
-        <button class="tab" role="tab" id="tab-sizes" aria-controls="panel-sizes" aria-selected="false" data-tab="sizes" tabindex="-1"><span class="no">02</span><span data-i18n="tab.sizes">Sizes</span></button>
-        <button class="tab" role="tab" id="tab-discount" aria-controls="panel-discount" aria-selected="false" data-tab="discount" tabindex="-1"><span class="no">03</span><span data-i18n="tab.discount">Discount &amp; split</span></button>
+        <button class="tab" role="tab" id="tab-refund" aria-controls="panel-refund" aria-selected="true" data-tab="refund"><span data-i18n="tab.refund">Tax refund</span></button>
+        <button class="tab" role="tab" id="tab-sizes" aria-controls="panel-sizes" aria-selected="false" data-tab="sizes" tabindex="-1"><span data-i18n="tab.sizes">Sizes</span></button>
+        <button class="tab" role="tab" id="tab-discount" aria-controls="panel-discount" aria-selected="false" data-tab="discount" tabindex="-1"><span data-i18n="tab.discount">Discount &amp; split</span></button>
       </div>
 
       <div class="card">
@@ -139,7 +134,7 @@
               <h2 data-i18n="c1.title">What a tax-free receipt hands back</h2>
               <p data-i18n="c1.desc">after the operator's fee</p>
             </div>
-            <div class="ct-r"><span data-i18n="c1.meta1">Rules checked 17 Dec 2026</span><span data-i18n="c1.meta2">Calculator 1 of 3</span></div>
+            <div class="ct-r"><span data-i18n="c1.meta1">Rules checked 17 Dec 2026</span></div>
           </div>
 
           <div class="body">
@@ -222,7 +217,7 @@
               <h2 data-i18n="c2.title">Korean shoe and top sizes</h2>
               <p data-i18n="c2.desc">foot length in millimetres, chest in centimetres</p>
             </div>
-            <div class="ct-r"><span data-i18n="c2.meta1">Charts checked 17 Dec 2026</span><span data-i18n="c2.meta2">Calculator 2 of 3</span></div>
+            <div class="ct-r"><span data-i18n="c2.meta1">Charts checked 17 Dec 2026</span></div>
           </div>
 
           <div class="body">
@@ -307,7 +302,7 @@
               <h2 data-i18n="c3.title">What you pay after the sale</h2>
               <p data-i18n="c3.desc">tag price, discount, VAT and the split</p>
             </div>
-            <div class="ct-r"><span data-i18n="c3.meta1">Rules checked 17 Dec 2026</span><span data-i18n="c3.meta2">Calculator 3 of 3</span></div>
+            <div class="ct-r"><span data-i18n="c3.meta1">Rules checked 17 Dec 2026</span></div>
           </div>
 
           <div class="body">
@@ -406,6 +401,7 @@
           </div>
         </div>
       </div>
+      </div>
 
       <div class="strip">
         <span data-i18n="strip.text"><b>Minimum</b> ₩15,000 per receipt · <b>Instant cap</b> ₩1,000,000 per purchase</span>
@@ -416,6 +412,7 @@
           <a href="../guides/index.html#en" data-lang-link="../guides/index.html#{lang}" data-i18n="related.all">All shopping guides</a>
         </div>
       </div>
+    </section>
 
       <!-- ===== Guides ===== -->
       <section class="guides" id="guides">
@@ -431,7 +428,13 @@
           </nav>
         </div>
 
-        <article class="guide" id="guide-refund">
+        <details class="fold" id="guide-refund">
+          <summary>
+            <span class="fold-no">01</span>
+            <span class="fold-t" data-i18n="guides.t1">How Korea's tax refund actually works</span>
+            <span class="fold-ic" aria-hidden="true"></span>
+          </summary>
+          <article class="guide">
           <h2>How Korea's tax refund actually works</h2>
           <p>Every price on a Korean shelf already includes 10% VAT, so the tax is not added at the counter — it is one eleventh of what you pay, about 9.09%. A ₩110,000 coat holds ₩10,000 of VAT; a ₩100,000 receipt holds ₩9,091. The shop does not hand that back itself: a refund operator processes the paperwork and keeps a fee, and the fee is set in bands. That is why the money comes back in steps instead of a percentage, and why a ₩100,000 haul at Olive Young returns about ₩7,000 rather than ₩10,000.</p>
 
@@ -525,8 +528,15 @@
             </ul>
           </div>
         </article>
+        </details>
 
-        <article class="guide" id="guide-sizes">
+        <details class="fold" id="guide-sizes">
+          <summary>
+            <span class="fold-no">02</span>
+            <span class="fold-t" data-i18n="guides.t2">Korean sizes, and why the label confuses everyone</span>
+            <span class="fold-ic" aria-hidden="true"></span>
+          </summary>
+          <article class="guide">
           <h2>Korean sizes, and why the label confuses everyone</h2>
           <p>Korea measures shoes in millimetres of foot length, so a 250 is a 25.0 cm foot. Japan uses the same basis, which is why a Korean 250 and a Japanese 25.0 are the same size. The US and EU numbers on the box are conversions, and each brand converts a little differently — treat them as a starting point, not a promise.</p>
 
@@ -608,8 +618,15 @@
             </ul>
           </div>
         </article>
+        </details>
 
-        <article class="guide" id="guide-money">
+        <details class="fold" id="guide-money">
+          <summary>
+            <span class="fold-no">03</span>
+            <span class="fold-t" data-i18n="guides.t3">Paying in Korea: prices, discounts and splitting the bill</span>
+            <span class="fold-ic" aria-hidden="true"></span>
+          </summary>
+          <article class="guide">
           <h2>Paying in Korea: prices, discounts and splitting the bill</h2>
           <p>Prices are final. VAT is inside the tag, there is no service charge and no tipping — a ₩40,000 restaurant bill is ₩40,000. Cards work almost everywhere, including market stalls and taxis, and a card with no foreign transaction fee is usually cheaper than changing cash at the airport.</p>
 
@@ -656,9 +673,27 @@
             </ul>
           </div>
         </article>
+        </details>
       </section>
 
-    </section>
+      <!-- ===== PickScan (sister service) ===== -->
+      <section class="promo" aria-label="PickScan">
+        <a class="promo-card" href="https://pickscanqr.com/about" target="_blank" rel="noopener">
+          <span class="promo-qr" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>
+          </span>
+          <span class="promo-body">
+            <span class="promo-k" data-i18n="promo.k">For store owners in Korea</span>
+            <strong data-i18n="promo.t">Run a store in Korea?</strong>
+            <span class="promo-d" data-i18n="promo.d">Show your products in 6 languages with one free QR. No sign-up, no app — customers just scan and read in their own language.</span>
+          </span>
+          <span class="promo-side">
+            <span class="ps-logo" aria-hidden="true"><b>Pick</b><i>Scan</i></span>
+            <span class="promo-go" data-i18n="promo.cta">See how PickScan works →</span>
+          </span>
+        </a>
+      </section>
+
   </div>
 </main>
 

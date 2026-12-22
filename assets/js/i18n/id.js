@@ -117,6 +117,13 @@
     'guides.toc1': 'Refund pajak',
     'guides.toc2': 'Ukuran',
     'guides.toc3': 'Membayar',
+    'guides.t1': 'Cara refund pajak Korea sebenarnya bekerja',
+    'guides.t2': 'Ukuran Korea, dan mengapa labelnya membingungkan',
+    'guides.t3': 'Membayar di Korea: harga, diskon dan patungan',
+    'promo.k': 'Untuk pemilik toko di Korea',
+    'promo.t': 'Punya toko di Korea Selatan?',
+    'promo.d': 'Tampilkan produk dalam 6 bahasa dengan satu QR gratis. Tanpa daftar, tanpa aplikasi — pelanggan cukup memindai QR untuk membaca dalam bahasanya sendiri.',
+    'promo.cta': 'Lihat cara kerja PickScan →',
 
     'footer.desc': 'Tiga kalkulator untuk belanja di Korea: berapa refund pajaknya, ukuran mana yang dicoba, berapa tagihannya. Tanpa pendaftaran, dan yang Anda ketik tidak dikirim ke mana pun.',
     'footer.note1': 'Hanya perkiraan. Tabel refund, batas, dan kurs berubah; struk yang Anda terima di konter yang menentukan.',

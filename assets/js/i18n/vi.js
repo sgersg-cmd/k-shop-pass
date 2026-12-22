@@ -119,6 +119,13 @@
     'guides.toc1': 'Hoàn thuế',
     'guides.toc2': 'Kích cỡ',
     'guides.toc3': 'Thanh toán',
+    'guides.t1': 'Cách hoàn thuế ở Hàn Quốc thật sự hoạt động',
+    'guides.t2': 'Size Hàn Quốc, và vì sao nhãn làm mọi người bối rối',
+    'guides.t3': 'Thanh toán ở Hàn Quốc: giá, giảm giá và chia hóa đơn',
+    'promo.k': 'Dành cho chủ cửa hàng tại Hàn Quốc',
+    'promo.t': 'Bạn đang mở cửa hàng tại Hàn Quốc?',
+    'promo.d': 'Hiển thị sản phẩm bằng 6 ngôn ngữ chỉ với một mã QR miễn phí. Không cần đăng ký, không cần cài ứng dụng — khách chỉ quét mã là đọc được bằng ngôn ngữ của mình.',
+    'promo.cta': 'Xem PickScan hoạt động thế nào →',
 
     'footer.desc': 'Ba máy tính cho việc mua sắm ở Hàn Quốc: hoàn thuế bao nhiêu, thử size nào, hóa đơn còn bao nhiêu. Không cần đăng ký, và không có gì bạn nhập được gửi đi.',
     'footer.note1': 'Chỉ là ước tính. Bảng hoàn thuế, hạn mức và tỷ giá đều thay đổi; hóa đơn bạn nhận ở quầy mới là con số quyết định.',
