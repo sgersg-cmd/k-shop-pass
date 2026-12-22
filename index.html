@@ -102,7 +102,7 @@
           "name": "Why is my airport refund smaller than this page says?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A different operator's table, a payout in your own currency, or a claim the counter processed by hand. The table is the ceiling, not a promise — the slip you are given at the till states the exact amount."
+            "text": "A different operator's table, a payout in your own currency, or a claim the counter processed by hand. The table is the ceiling, not a promise — the slip you are given at checkout states the exact amount."
           }
         },
         {
@@ -222,8 +222,8 @@
 
     <aside class="pass" aria-label="K-Shop Pass">
       <dl>
-        <div><dt data-i18n="pass.dt1">VAT inside the price</dt><dd>10%</dd></div>
-        <div><dt data-i18n="pass.dt2">Refund at the counter</dt><dd class="hl" data-i18n="pass.dd2">up to 8%</dd></div>
+        <div><dt data-i18n="pass.dt1">VAT included in the price</dt><dd>10%</dd></div>
+        <div><dt data-i18n="pass.dt2">Refund at checkout</dt><dd class="hl" data-i18n="pass.dd2">up to 8%</dd></div>
         <div><dt data-i18n="pass.dt3">Shoes, in millimetres</dt><dd>200 – 320</dd></div>
         <div><dt data-i18n="pass.dt4">Languages on this pass</dt><dd>7</dd></div>
       </dl>
@@ -240,7 +240,7 @@
         <!-- ===== 1. Tax refund ===== -->
         <div class="tab-panel" id="panel-refund" role="tabpanel" aria-labelledby="tab-refund">
           <div class="card-top">
-            <h2 data-i18n="c1.title">What a tax-free receipt hands back</h2>
+            <h2 data-i18n="c1.title">How much you get back on a receipt</h2>
           </div>
 
           <div class="body">
@@ -263,10 +263,10 @@
               <div class="fld">
                 <div class="lbl"><span class="kt" data-i18n="t1.method">How you claim it</span></div>
                 <div class="choice" role="radiogroup" aria-label="How you claim it">
-                  <label class="ch"><input type="radio" name="r-method" value="instant" checked><b data-i18n="t1.instant">At the till</b></label>
+                  <label class="ch"><input type="radio" name="r-method" value="instant" checked><b data-i18n="t1.instant">At checkout</b></label>
                   <label class="ch"><input type="radio" name="r-method" value="airport"><b data-i18n="t1.airport">Airport or downtown</b></label>
                 </div>
-                <p class="foot" id="r-method-foot">Under ₩1,000,000 per purchase, ₩5,000,000 in total for your trip. Show your passport at the till.</p>
+                <p class="foot" id="r-method-foot">Under ₩1,000,000 per purchase, ₩5,000,000 in total for your trip. Show your passport at checkout.</p>
               </div>
 
               <div class="fld">
@@ -285,16 +285,16 @@
             </form>
 
             <aside class="res" aria-label="Tax refund estimate">
-              <div class="res-top"><span class="lb" data-i18n="t1.resLabel">Estimated refund</span><span class="tag" data-i18n="t1.tag">TAX-FREE</span></div>
+              <div class="res-top"><span class="lb" data-i18n="t1.resLabel">Estimated refund</span><span class="tag" data-i18n="t1.tag">VAT REFUND</span></div>
               <div class="refund" data-result="refund" aria-live="polite"><span class="n" id="r-refund">7,000</span><span class="w">KRW</span></div>
               <p class="res-sub" id="r-sub"><b>$5.17</b> · 7.0% of what you paid</p>
 
               <div class="rows">
                 <div class="rw"><span class="k" data-i18n="t1.rowReceipt">Receipt total</span><span class="v" id="r-row-price">₩100,000</span></div>
-                <div class="rw"><span class="k" data-i18n="t1.rowVat">VAT inside the price</span><span class="v" id="r-row-vat">₩9,091</span></div>
-                <div class="rw"><span class="k" data-i18n="t1.rowFee">Operator fee kept</span><span class="v minus" id="r-row-fee">−₩2,091</span></div>
+                <div class="rw"><span class="k" data-i18n="t1.rowVat">VAT included in the price</span><span class="v" id="r-row-vat">₩9,091</span></div>
+                <div class="rw"><span class="k" data-i18n="t1.rowFee">Refund company fee</span><span class="v minus" id="r-row-fee">−₩2,091</span></div>
                 <div class="rw sum"><span class="k" data-i18n="t1.rowRefund">You get back</span><span class="v" id="r-row-refund">₩7,000</span></div>
-                <div class="rw"><span class="k" data-i18n="t1.rowBand">Table band</span><span class="v" id="r-band">₩100,000 – ₩124,999</span></div>
+                <div class="rw"><span class="k" data-i18n="t1.rowBand">Refund bracket</span><span class="v" id="r-band">₩100,000 – ₩124,999</span></div>
               </div>
 
               <div class="stat2">
@@ -332,6 +332,7 @@
               <div class="fld">
                 <div class="lbl">
                   <label for="s-size" id="s-size-label">Foot length</label>
+                  <span class="h" id="s-size-hint">US or EU size? Match it in the table below.</span>
                 </div>
                 <div class="amt">
                   <input id="s-size" type="text" inputmode="numeric" value="250" data-money aria-label="Foot length">
@@ -378,7 +379,7 @@
               </div>
               <p class="conv-note" id="s-conv-note" hidden></p>
 
-              <div class="insight" id="s-insight">A 250 mm Korean shoe is a 25.0 cm Japanese shoe — both are foot length. The US and EU numbers are conversions, not what the maker printed on the box.</div>
+              <div class="insight" id="s-insight">A 250 mm Korean shoe is a 25.0 cm Japanese shoe — both are foot length. The US and EU numbers are estimates — brands can differ by half a size.</div>
               <div class="res-more">
                 <p class="res-more-k" data-i18n="related.k">Read the full guide</p>
                 <a class="rm-main" href="guides/en/sizes.html" data-lang-link="guides/{lang}/sizes.html" data-i18n="related.sizes">Korean sizes at a glance: shoes in mm, 55/66 and 90/95/100</a>
@@ -428,7 +429,7 @@
                 <label class="switch">
                   <input type="checkbox" id="d-vat">
                   <span class="track" aria-hidden="true"></span>
-                  <span class="kt" data-i18n="t3.vat">Remove VAT</span>
+                  <span class="kt" data-i18n="t3.vat">Remove VAT (duty-free price)</span>
                 </label>
               </div>
 
@@ -469,7 +470,7 @@
               <div class="rows">
                 <div class="rw"><span class="k" data-i18n="t3.rowTag">Tag price</span><span class="v" id="d-row-price">₩30,000</span></div>
                 <div class="rw"><span class="k" id="d-row-disc-k">Discount (10%)</span><span class="v minus" id="d-row-disc">−₩3,000</span></div>
-                <div class="rw" id="d-row-vat-row" hidden><span class="k" data-i18n="t3.rowVat">VAT inside</span><span class="v minus" id="d-row-vat">−₩2,455</span></div>
+                <div class="rw" id="d-row-vat-row" hidden><span class="k" data-i18n="t3.rowVat">VAT included</span><span class="v minus" id="d-row-vat">−₩2,455</span></div>
                 <div class="rw sum"><span class="k" data-i18n="t3.rowTotal">Total</span><span class="v" id="d-row-total">₩27,000</span></div>
               </div>
 
@@ -490,9 +491,9 @@
       </div>
 
       <div class="strip">
-        <span data-i18n="strip.text"><b>Minimum</b> ₩15,000 per receipt · <b>Instant cap</b> ₩1,000,000 per purchase</span>
+        <span data-i18n="strip.text"><b>Tax refund minimum</b> ₩15,000 per receipt · <b>Instant refund cap</b> ₩1,000,000 per purchase</span>
         <div class="links">
-          <a href="#guide-refund" data-i18n="strip.l1">How the table works</a>
+          <a href="#guide-refund" data-i18n="strip.l1">How tax refunds work</a>
           <a href="#guide-sizes" data-i18n="strip.l2">Size charts</a>
           <a href="#guide-money" data-i18n="strip.l3">Paying in Korea</a>
           <a href="guides/index.html#en" data-lang-link="guides/index.html#{lang}" data-i18n="related.all">All shopping guides</a>
@@ -503,7 +504,7 @@
       <!-- ===== Guides ===== -->
       <section class="guides" id="guides">
         <div class="guides-head">
-          <h2 data-i18n="guides.h2">How it works, and what the numbers assume</h2>
+          <h2 data-i18n="guides.h2">How it works, and where the numbers come from</h2>
         </div>
 
         <details class="fold" id="guide-refund">
@@ -546,17 +547,17 @@
             <table>
               <thead><tr><th scope="col">Route</th><th scope="col">When you get it</th><th scope="col">Limits</th></tr></thead>
               <tbody>
-                <tr><td>At the till</td><td>Immediately — you pay the tax-free price</td><td>₩15,000 or more, under ₩1,000,000 per purchase, ₩5,000,000 in total for the trip</td></tr>
+                <tr><td>At checkout</td><td>Immediately — you pay the tax-free price</td><td>₩15,000 or more, under ₩1,000,000 per purchase, ₩5,000,000 in total for the trip</td></tr>
                 <tr><td>Downtown counter</td><td>Same day, in Seoul or Busan before you fly</td><td>Up to ₩6,000,000 per receipt; the refund is held against your card</td></tr>
                 <tr><td>Airport kiosk or desk</td><td>On departure, after customs confirm the goods</td><td>No upper limit</td></tr>
               </tbody>
             </table>
           </div>
-          <p>The till is the easy route. Say “tax refund” and hand over your passport before they ring it up: the shop checks the passport, takes the tax off the bill and files the record electronically, so there is usually nothing left to do at the airport. Above ₩1,000,000 in one purchase, or once your instant refunds pass ₩5,000,000 for the trip, the till cannot do it — you claim at the airport or a downtown counter instead, for the same amount.</p>
+          <p>Checkout is the easy route. Say “tax refund” and hand over your passport before they ring it up: the shop checks the passport, takes the tax off the bill and files the record electronically, so there is usually nothing left to do at the airport. Above ₩1,000,000 in one purchase, or once your instant refunds pass ₩5,000,000 for the trip, checkout cannot do it — you claim at the airport or a downtown counter instead, for the same amount.</p>
           <p>A downtown counter pays you on the spot but puts a hold of about 110% of the refund on your credit card until Korean customs confirms the goods left the country. Show the goods and your passport at the airport, usually within 25 days, or the hold is charged.</p>
 
           <h3>Where it works</h3>
-          <p>Look for a Tax Free sign at the door or the till, or a Global Blue, Global Tax Free or Easy Tax Refund sticker — or just ask. Olive Young, Daiso, Musinsa and the big department stores (Lotte, Shinsegae, Hyundai) offer it branch by branch, so the same chain can refund in Myeongdong and not in a small neighbourhood store. Bring the physical passport; most tills will not accept a photo of it.</p>
+          <p>Look for a Tax Free sign at the door or at the checkout, or a Global Blue, Global Tax Free or Easy Tax Refund sticker — or just ask. Olive Young, Daiso, Musinsa and the big department stores (Lotte, Shinsegae, Hyundai) offer it branch by branch, so the same chain can refund in Myeongdong and not in a small neighbourhood store. Bring the physical passport; most checkouts will not accept a photo of it.</p>
 
           <h3>What is not refundable</h3>
           <ul>
@@ -592,7 +593,7 @@
             </details>
             <details>
               <summary>Why is my airport refund smaller than this page says?</summary>
-              <p>A different operator's table, a payout in your own currency, or a claim the counter processed by hand. The table is the ceiling, not a promise — the slip you are given at the till states the exact amount.</p>
+              <p>A different operator's table, a payout in your own currency, or a claim the counter processed by hand. The table is the ceiling, not a promise — the slip you are given at checkout states the exact amount.</p>
             </details>
           </div>
 

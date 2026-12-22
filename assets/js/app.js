@@ -443,14 +443,14 @@
           sizeLabel(c.usM) + '</td><td class="num">' + sizeLabel(c.eu) + '</td><td class="num">' + c.jp.toFixed(1) + '</td></tr>';
       }
     } else if (cat === 'women') {
-      head = th(msg('thKR'), 1) + th(msg('thLegacy'), 1) + th(msg('thIntl')) + th(msg('thJP')) +
+      head = th(msg('thKR'), 1) + th(msg('thLegacy'), 1) + th(msg('thIntl')) + th(msg('thJPtop')) +
         th(msg('thUS')) + th(msg('thEU'), 1);
       WOMEN.forEach(function (r) {
         body += '<tr' + (marker === r.kr ? ' class="on"' : '') + '><td>' + r.kr + '</td><td class="num">' + r.legacy +
           '</td><td>' + r.intl + '</td><td>' + r.jp + '</td><td>' + r.us + '</td><td class="num">' + r.eu + '</td></tr>';
       });
     } else {
-      head = th(msg('thKR'), 1) + th(msg('thIntl')) + th(msg('thJP')) + th(msg('thUS')) + th(msg('thEU'), 1);
+      head = th(msg('thKR'), 1) + th(msg('thIntl')) + th(msg('thJPtop')) + th(msg('thUS')) + th(msg('thEU'), 1);
       MEN.forEach(function (r) {
         body += '<tr' + (marker === r.kr ? ' class="on"' : '') + '><td>' + r.kr + '</td><td>' + r.intl +
           '</td><td>' + r.jp + '</td><td>' + r.us + '</td><td class="num">' + r.eu + '</td></tr>';
