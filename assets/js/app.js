@@ -72,6 +72,10 @@
     en: 'English', ja: '日本語', 'zh-cn': '简体中文', 'zh-tw': '繁體中文',
     vi: 'Tiếng Việt', id: 'Bahasa Indonesia', th: 'ภาษาไทย'
   };
+  /* Shorter button labels for the narrow header (≤560px). "Bahasa Indonesia"
+     does not fit a 390px phone header, so the button says Indonesia there;
+     the language menu keeps the full name. */
+  var LANG_SHORT = { id: 'Indonesia' };
 
   var PAGE = document.body.getAttribute('data-page') || 'index';
   /* Static language entry pages (/ja/, /vi/ …) live one folder below the
@@ -118,6 +122,9 @@
     $$('[data-i18n]').forEach(function (el) {
       EN.ui[el.getAttribute('data-i18n')] = el.innerHTML;
     });
+    $$('[data-i18n-placeholder]').forEach(function (el) {
+      EN.ui[el.getAttribute('data-i18n-placeholder')] = el.getAttribute('placeholder') || '';
+    });
     EN.guides = $$('.guide').map(function (el) { return el.innerHTML; });
     EN.title = document.title;
     var d = $('meta[name="description"]');
@@ -142,6 +149,15 @@
       if (value != null) el.innerHTML = value;
     });
 
+    $$('[data-i18n-placeholder]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      var value;
+      if (pack.ui && pack.ui[key] != null) value = pack.ui[key];
+      else if (pagePack && pagePack[key] != null) value = pagePack[key];
+      else value = EN.ui[key];
+      if (value != null) el.setAttribute('placeholder', value);
+    });
+
     var guides = $$('.guide');
     guides.forEach(function (el, i) {
       var html = (pack.guides && pack.guides[i]) ? pack.guides[i] : EN.guides[i];
@@ -163,8 +179,7 @@
       if (metaEn) metaEn.setAttribute('content', EN.desc);
     }
 
-    var label = $('#langLabel');
-    if (label) label.textContent = LANG_NAME[LANG];
+    setLangButton();
 
     $$('#langMenu li[role="option"]').forEach(function (li) {
       li.setAttribute('aria-selected', li.getAttribute('data-lang') === LANG ? 'true' : 'false');
@@ -190,9 +205,56 @@
     renderAll();
   }
 
+  function setLangButton() {
+    var label = $('#langLabel');
+    if (!label) return;
+    var narrow = false;
+    try { narrow = window.matchMedia('(max-width:560px)').matches; } catch (e) { /* no matchMedia */ }
+    label.textContent = (narrow && LANG_SHORT[LANG]) ? LANG_SHORT[LANG] : LANG_NAME[LANG];
+  }
+
+  /* The region entry pages (/ja/, /vi/ …) take their language from the path,
+     so the dropdown on those pages moves to the matching entry page. Reloading
+     or sharing the address then keeps the language that is on screen. */
+  function langEntryHref(lang) {
+    var dir = (lang === 'en') ? '../' : '../' + lang + '/';
+    return dir + (window.location.hash || '');
+  }
+
   function selectLang(lang, persist) {
     if (LANGS.indexOf(lang) === -1) lang = 'en';
-    loadPack(lang).then(function () { applyLang(lang, persist); });
+    if (PAGE_LANG) {
+      var queryLang = null;
+      try { queryLang = new URLSearchParams(window.location.search).get('lang'); } catch (e) { /* ignore */ }
+      if (lang !== PAGE_LANG || queryLang) {
+        if (persist) {
+          try { localStorage.setItem('ksp_lang', lang); } catch (e) { /* storage blocked */ }
+        }
+        window.location.href = langEntryHref(lang);
+        return;
+      }
+    }
+    loadPack(lang).then(function () {
+      applyLang(lang, persist);
+      if (persist) syncLangQuery();
+    });
+  }
+
+  /* about.html / privacy.html / contact.html are one file per page opened with
+     ?lang=xx, and the root page can be opened with ?lang=xx too (guide links do
+     this). After a dropdown switch, put the chosen language back into the
+     address so a reload (or a shared link) stays in that language. */
+  function syncLangQuery() {
+    if (PAGE_LANG) return;
+    try {
+      var url = new URL(window.location.href);
+      var hasQ = url.searchParams.has('lang');
+      var isSub = (PAGE === 'about' || PAGE === 'privacy' || PAGE === 'contact');
+      if (!hasQ && !isSub) return;
+      if (url.searchParams.get('lang') === LANG) return;
+      url.searchParams.set('lang', LANG);
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) { /* old browser */ }
   }
 
   /* Internal links written in the page or in a translated pack (index,
@@ -939,6 +1001,120 @@
   }
 
   /* ================================================================
+     Contact form (contact.html) — posts to the PickScan Worker's shared
+     /api/feedback endpoint. No third-party service, no database of our own.
+     ================================================================ */
+
+  var FEEDBACK_URL = 'https://pickscanqr.com/api/feedback';
+
+  function initContactForm() {
+    var form = $('#contactForm');
+    if (!form) return;
+
+    var openedAt = Date.now();
+    var catEl = $('#cf-cat');
+    var msgEl = $('#cf-msg');
+    var contactEl = $('#cf-contact');
+    var hpEl = $('#cf-hp');
+    var btn = $('#cf-send');
+    var statusEl = $('#cf-status');
+    var doneEl = $('#cf-done');
+    var againBtn = $('#cf-again');
+    var busy = false;
+
+    /* dynamic messages live as hidden [data-i18n] templates so they follow
+       the language on screen the same way the rest of the page does */
+    function tpl(key) {
+      var el = $('#cf-tpl [data-i18n="' + key + '"]');
+      return el ? el.textContent : '';
+    }
+
+    function setStatus(kind, key) {
+      statusEl.className = 'cstatus is-' + kind;
+      statusEl.textContent = tpl(key);
+      statusEl.setAttribute('data-i18n', key);
+      statusEl.hidden = false;
+    }
+
+    function clearStatus() {
+      statusEl.hidden = true;
+      statusEl.textContent = '';
+      statusEl.removeAttribute('data-i18n');
+    }
+
+    function setBusy(on) {
+      busy = on;
+      btn.disabled = on;
+      btn.textContent = on ? tpl('contact.sending') : tpl('contact.submit');
+    }
+
+    msgEl.addEventListener('input', clearStatus);
+    contactEl.addEventListener('input', clearStatus);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+
+      var message = (msgEl.value || '').trim();
+      var contact = (contactEl.value || '').trim();
+
+      if (!message) {
+        setStatus('err', 'contact.errEmpty');
+        msgEl.focus();
+        return;
+      }
+      if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
+        setStatus('err', 'contact.errEmail');
+        contactEl.focus();
+        return;
+      }
+
+      var payload = {
+        source: 'kshop-pass',
+        category: catEl ? catEl.value : 'other',
+        message: message,
+        page: window.location.href,
+        locale: LANG,
+        hp: hpEl ? hpEl.value : '',
+        elapsed_ms: Date.now() - openedAt
+      };
+      if (contact) payload.contact = contact;
+
+      clearStatus();
+      setBusy(true);
+
+      fetch(FEEDBACK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (res.status === 201) {
+          form.hidden = true;
+          doneEl.hidden = false;
+          if (againBtn) againBtn.focus();
+        } else {
+          setBusy(false);
+          setStatus('err', 'contact.errBody');
+        }
+      }).catch(function () {
+        setBusy(false);
+        setStatus('err', 'contact.errBody');
+      });
+    });
+
+    if (againBtn) {
+      againBtn.addEventListener('click', function () {
+        form.reset();
+        clearStatus();
+        setBusy(false);
+        form.hidden = false;
+        doneEl.hidden = true;
+        msgEl.focus();
+      });
+    }
+  }
+
+  /* ================================================================
      Boot
      ================================================================ */
 
@@ -1002,6 +1178,16 @@
 
     applyLang(initialLang, false);
     if (initialLang !== 'en') selectLang(initialLang, false);
+
+    if (window.matchMedia) {
+      try {
+        var narrowMq = window.matchMedia('(max-width:560px)');
+        if (narrowMq.addEventListener) narrowMq.addEventListener('change', setLangButton);
+        else if (narrowMq.addListener) narrowMq.addListener(setLangButton);
+      } catch (e) { /* ignore */ }
+    }
+
+    initContactForm();
   }
 
   if (document.readyState === 'loading') {

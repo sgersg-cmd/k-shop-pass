@@ -45,7 +45,7 @@
     'c1.no': '01 — REFUND PAJAK',
     'c1.title': 'Berapa yang dikembalikan satu struk',
     'c1.desc': 'setelah dipotong biaya operator',
-    'c1.meta1': 'Aturan diperiksa 17 Des 2026',
+    'c1.meta1': 'Aturan diperiksa 23 Des 2026',
     'c1.meta2': 'Kalkulator 1 / 3',
 
     't1.amount': 'Total satu struk',
@@ -74,7 +74,7 @@
     'c2.no': '02 — UKURAN',
     'c2.title': 'Ukuran sepatu dan atasan Korea',
     'c2.desc': 'panjang kaki dalam mm, lingkar dada dalam cm',
-    'c2.meta1': 'Tabel diperiksa 17 Des 2026',
+    'c2.meta1': 'Tabel diperiksa 23 Des 2026',
     'c2.meta2': 'Kalkulator 2 / 3',
 
     't2.category': 'Apa yang Anda beli',
@@ -87,7 +87,7 @@
     'c3.no': '03 — DISKON & PATUNGAN',
     'c3.title': 'Yang Anda bayar setelah diskon',
     'c3.desc': 'harga label, diskon, PPN, dan patungan',
-    'c3.meta1': 'Aturan diperiksa 17 Des 2026',
+    'c3.meta1': 'Aturan diperiksa 23 Des 2026',
     'c3.meta2': 'Kalkulator 3 / 3',
 
     't3.price': 'Harga di label',
@@ -128,7 +128,7 @@
 
     'footer.desc': 'Tiga kalkulator untuk belanja di Korea: berapa refund pajaknya, ukuran mana yang dicoba, berapa tagihannya. Tanpa pendaftaran, dan yang Anda ketik tidak dikirim ke mana pun.',
     'footer.note1': 'Hanya perkiraan. Tabel refund, batas, dan kurs berubah; struk yang Anda terima di konter yang menentukan.',
-    'footer.note2': '© 2026 K-Shop Pass · Aturan diperiksa 17 Desember 2026'
+    'footer.note2': '© 2026 K-Shop Pass · Aturan diperiksa 23 Desember 2026'
   },
 
   msg: {

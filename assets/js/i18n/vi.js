@@ -45,7 +45,7 @@
     'c1.no': '01 — HOÀN THUẾ',
     'c1.title': 'Một hóa đơn trả lại bao nhiêu',
     'c1.desc': 'sau khi trừ phí đại lý',
-    'c1.meta1': 'Quy định kiểm tra 17/12/2026',
+    'c1.meta1': 'Quy định kiểm tra 23/12/2026',
     'c1.meta2': 'Máy tính 1 / 3',
 
     't1.amount': 'Tổng một hóa đơn',
@@ -74,7 +74,7 @@
     'c2.no': '02 — KÍCH CỠ',
     'c2.title': 'Size giày và áo Hàn Quốc',
     'c2.desc': 'giày theo chiều dài bàn chân (mm), áo theo vòng ngực (cm)',
-    'c2.meta1': 'Bảng kiểm tra 17/12/2026',
+    'c2.meta1': 'Bảng kiểm tra 23/12/2026',
     'c2.meta2': 'Máy tính 2 / 3',
 
     't2.category': 'Bạn đang mua gì',
@@ -87,7 +87,7 @@
     'c3.no': '03 — GIẢM GIÁ & CHIA TIỀN',
     'c3.title': 'Bạn trả bao nhiêu sau khi giảm',
     'c3.desc': 'giá trên kệ, giảm giá, VAT và chia tiền',
-    'c3.meta1': 'Quy định kiểm tra 17/12/2026',
+    'c3.meta1': 'Quy định kiểm tra 23/12/2026',
     'c3.meta2': 'Máy tính 3 / 3',
 
     't3.title': 'Giảm giá, chia hóa đơn và tiền tệ',
@@ -130,7 +130,7 @@
 
     'footer.desc': 'Ba máy tính cho việc mua sắm ở Hàn Quốc: hoàn thuế bao nhiêu, thử size nào, hóa đơn còn bao nhiêu. Không cần đăng ký, và không có gì bạn nhập được gửi đi.',
     'footer.note1': 'Chỉ là ước tính. Bảng hoàn thuế, hạn mức và tỷ giá đều thay đổi; hóa đơn bạn nhận ở quầy mới là con số quyết định.',
-    'footer.note2': '© 2026 K-Shop Pass · Quy định kiểm tra 17/12/2026'
+    'footer.note2': '© 2026 K-Shop Pass · Quy định kiểm tra 23/12/2026'
   },
 
   msg: {
