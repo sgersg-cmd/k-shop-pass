@@ -55,6 +55,42 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/ja/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-cn/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-tw/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/vi/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/id/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/en/tax-refund.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -123,6 +159,60 @@
   <url>
     <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-tw/shopping-tips.html</loc>
     <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/vi/tax-refund.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/vi/sizes.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/vi/shopping-tips.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/id/tax-refund.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/id/sizes.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/id/shopping-tips.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/tax-refund.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/sizes.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/shopping-tips.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

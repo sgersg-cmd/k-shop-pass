@@ -170,11 +170,13 @@
       li.setAttribute('aria-selected', li.getAttribute('data-lang') === LANG ? 'true' : 'false');
     });
     $$('[data-lang-link]').forEach(function (a) {
-      /* guides exist in en, ja, zh-cn and zh-tw for now; other languages
-         land on the English guide until theirs is published */
-      var guideLang = ['en', 'ja', 'zh-cn', 'zh-tw'].indexOf(LANG) !== -1 ? LANG : 'en';
-      a.setAttribute('href', a.getAttribute('data-lang-link').replace('{lang}', guideLang));
+      /* All seven languages now have their own guides and hub. English uses
+         guides/index.html; every other language has guides/<lang>/index.html. */
+      var href = a.getAttribute('data-lang-link').replace('{lang}', LANG);
+      if (LANG === 'en') href = href.replace('guides/en/index.html', 'guides/index.html');
+      a.setAttribute('href', href);
     });
+    localizeLinks();
 
     if (persist) {
       try { localStorage.setItem('ksp_lang', LANG); } catch (e) { /* storage blocked */ }
@@ -191,6 +193,26 @@
   function selectLang(lang, persist) {
     if (LANGS.indexOf(lang) === -1) lang = 'en';
     loadPack(lang).then(function () { applyLang(lang, persist); });
+  }
+
+  /* Internal links written in the page or in a translated pack (index,
+     about, privacy, contact) keep the language the visitor is reading. */
+  function localizeLinks() {
+    $$('a[href]').forEach(function (a) {
+      if (a.hasAttribute('data-lang-link')) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || /^(https?:|mailto:|tel:|#|javascript:)/i.test(href)) return;
+      var m = href.match(/^((?:\.\.\/)*)([^?#]+)(\?[^#]*)?(#.*)?$/);
+      if (!m) return;
+      var base = m[1], path = m[2], hash = m[4] || '';
+      var slash = path.lastIndexOf('/');
+      var dir = slash === -1 ? '' : path.slice(0, slash + 1);
+      var name = path.slice(slash + 1);
+      if (dir.indexOf('guides/') !== -1) return;
+      if (name === 'about.html' || name === 'privacy.html' || name === 'contact.html' || name === 'index.html') {
+        a.setAttribute('href', base + dir + name + '?lang=' + LANG + hash);
+      }
+    });
   }
 
   /* ================================================================
@@ -652,9 +674,24 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;
     });
+    syncNav(name);
     if (updateHash !== false && window.history && window.history.replaceState) {
       window.history.replaceState(null, '', '#' + name);
     }
+  }
+
+  /* Header menu: the active underline follows the calculator now on screen. */
+  function syncNav(name) {
+    $$('.nav a[data-goto]').forEach(function (a) {
+      var on = a.getAttribute('data-goto') === name;
+      if (on) {
+        a.classList.add('on');
+        a.setAttribute('aria-current', 'page');
+      } else {
+        a.classList.remove('on');
+        a.removeAttribute('aria-current');
+      }
+    });
   }
 
   function goToTab(name) {
@@ -955,7 +992,7 @@
       var q = qs.get('lang');
       var saved = localStorage.getItem('ksp_lang');
       if (q && LANGS.indexOf(q) !== -1) initialLang = q;
-      else if (saved && LANGS.indexOf(saved) !== -1) initialLang = saved;
+      else if (!PAGE_LANG && saved && LANGS.indexOf(saved) !== -1) initialLang = saved;
     } catch (e) { /* storage or URLSearchParams unavailable */ }
 
     var h = (window.location.hash || '').replace('#', '');

@@ -18,12 +18,15 @@ korea-travel-calc/
 ├── contact.html             문의 (메일 주소는 임시값)
 ├── favicon.svg              KS 마크 (잉크 사각형)
 ├── robots.txt · sitemap.xml
-├── guides/                  정보 글 허브 + 영·일·중(간/번) 정보 글 12편
-│   ├── index.html           허브 (4개 언어 섹션 · 12편 카드)
-│   ├── en/{tax-refund,sizes,shopping-tips}.html
-│   ├── ja/{tax-refund,sizes,shopping-tips}.html
-│   ├── zh-cn/{tax-refund,sizes,shopping-tips}.html
-│   └── zh-tw/{tax-refund,sizes,shopping-tips}.html
+├── guides/                  언어별 정보 글 허브 + 7개 언어 35편(기본 3편×7 + 새 글)
+│   ├── index.html           영어 허브 (guides/en/*.html 카드만)
+│   ├── {en,ja,zh-cn,zh-tw,vi,id,th}/{tax-refund,sizes,shopping-tips}.html   (기본 21편 = 7언어×3)
+│   ├── {ja,zh-cn,zh-tw,vi,id,th}/index.html   언어별 허브 — 그 언어 글만 표시
+│   └── {en,ja,zh-cn,zh-tw,vi,id,th}/<새 슬러그>.html   (drafts 대기 5편이 날짜마다 추가)
+├── drafts/                  예약 공개 대기열 (사전 제작 5편 × 7개 언어)
+│   ├── apply_guide.py       --list / next --date YYYY-MM-DD → guides·허브·sitemap 반영
+│   ├── guides-metadata.json 대기 글 순서·권장 게시일·계산기 탭·언어별 제목
+│   └── src/{en,ja,zh-cn,zh-tw,vi,id,th}/   초안 원본 (META + 본문 HTML)
 ├── assets/
 │   ├── css/style.css        디자인 시스템 (틸·코랄·패스 티켓·반응형 + 가이드 기사 스타일)
 │   ├── js/i18n.js           언어 팩 레지스트리(window.I18N)
@@ -35,9 +38,10 @@ korea-travel-calc/
 │   └── og-image.png         1200×630 (work/og-source.html 렌더)
 └── work/
     ├── verify.py            계산기 검증 스크립트 (218개 항목)
-    ├── verify_guides.py     가이드 12편·허브·연결 검증 스크립트 (466개 항목)
-    ├── verify_lang_pages.py 언어별 진입 페이지·hreflang·FAQPage·sitemap 검증 (506개 항목)
+    ├── verify_guides.py     게시된 가이드 전체·허브·연결 검증 스크립트 (게시 글 수에 따라 자동 확장, 기존 12편 기준 480개 항목)
+    ├── verify_lang_pages.py 언어별 진입 페이지·hreflang·FAQPage·sitemap 검증 (동적, 기존 12편 기준 518개 항목)
     ├── verify_numbers.py    수치 정합성 정적 검수 — 환급표·한도·게시 표·예시 금액 (16개 항목, 브라우저 불필요)
+    ├── verify_drafts.py     drafts 5편 구조 검사 + 임시 복사본에서 날짜별 순차 반영 시뮬레이션 (--with-existing로 기존 검증 4종까지)
     ├── build_guides.py      guides/ 빌드 (guides-src → guides)
     ├── build_lang_pages.py  index.html → {lang}/index.html 언어별 진입 페이지 빌드
     ├── guides-src/{en,ja,zh-cn,zh-tw}/   기사 원문(META + 본문 HTML)과 ui.json
@@ -85,7 +89,26 @@ korea-travel-calc/
 - 메인 페이지 연결: 상단 메뉴·바닥글 `Guides`, 결과 패널 아래 `res-more` 상자(환급→tax-refund, 사이즈→sizes, 할인→shopping-tips), 스트립 링크. 언어를 바꾸면 `data-lang-link`로 해당 언어 글 주소가 따라 바뀌고, 아직 글을 만들지 않은 **베트남어·인도네시아어·태국어는 영어 글로 폴백**(`app.js`의 `guideLang`).
 - 서브페이지(about/privacy/contact) 상단 메뉴·바닥글에도 Guides 링크를 추가했습니다.
 - 글 본문은 `work/guides-src/<언어>/<슬러그>.html`(META 주석 + HTML)에서 고치고 `python3 work/build_guides.py`로 `guides/`를 다시 생성합니다.
-- `sitemap.xml`: 허브 + 12편(13개 URL) 추가, lastmod 2026-12-18.
+- `sitemap.xml`: 허브 7개(`/guides/` + `/guides/{ja,zh-cn,zh-tw,vi,id,th}/`) + 기본 21편 + 새 글 + 언어 페이지·서브페이지, 현재 53개 URL.
+
+## 예약 공개 대기 글 5편 (`drafts/`) — 2026-12-22~26 하루 1편
+
+`drafts/`에 7개 언어(en·ja·zh-cn·zh-tw·vi·id·th)로 미리 만들어 둔 정보 글 5편이 있습니다. `guides/`에는 아직 올리지 않았고, 정해진 날짜가 되면 `drafts/apply_guide.py`가 그날의 글 1편을 반영합니다.
+
+| 순서 | 게시일 | 슬러그 | 주제 | 계산기 탭 |
+|---|---|---|---|---|
+| 4 | 2026-12-22 | `pharmacy-shopping-guide` | 한국 약국 인기 쇼핑템·복용·보관 주의 가이드 | 할인 (`#discount`) |
+| 5 | 2026-12-23 | `tax-refund-city-vs-airport` | 시내 즉시환급 vs 공항 택스리펀드 한도·미개봉 규정 | 환급 (`#refund`) |
+| 6 | 2026-12-24 | `tmoney-climate-card-payments` | 티머니·기후동행카드·해외카드 결제·환전 수수료 팁 | 할인 (`#discount`) |
+| 7 | 2026-12-25 | `seongsu-myeongdong-hongdae-shopping` | 성수·명동·홍대 팝업/편집샵 쇼핑·면세·결제 실전 팁 | 할인 (`#discount`) |
+| 8 | 2026-12-26 | `convenience-store-mart-oliveyoung-deals` | 편의점·마트·올리브영 1+1·증정품·할인 택스리펀드 | 할인 (`#discount`) |
+
+- **원본**: `drafts/src/<언어>/<슬러그>.html` (META 주석 + HTML). 5편 모두 7개 언어 35개 파일.
+- **반영 명령**: `python3 drafts/apply_guide.py --list` (상태·다음 차례) / `python3 drafts/apply_guide.py next --date YYYY-MM-DD` (그날까지 중 가장 먼저 대기 중인 글 1편 반영, 같은 날짜 재실행 시 건너뜀).
+  반영하면 `work/guides-src/<언어>/<슬러그>.html`로 복사하고 `work/guides-src/order.json`에 추가한 뒤 `work/build_guides.build_all()`로 7개 언어 페이지와 `guides/index.html`을 다시 빌드하고, `sitemap.xml`에 7개 URL을 추가하며 `/guides/` lastmod를 갱신합니다. 초안 META의 `date`(apply 시 게시일로 기록)가 기사 JSON-LD `datePublished/dateModified`와 화면 “Updated” 문구, sitemap lastmod가 됩니다.
+- **허브**: 언어별로 따로 있습니다. 영어는 `guides/index.html`, 나머지 6개 언어는 `guides/<lang>/index.html`이며 각 허브는 **그 언어의 글만** 카드로 보여 줍니다(다른 언어 글 0건). 허브 머리글·제목·설명·내비·푸터는 `work/guides-src/<lang>/ui.json`의 언어별 문안으로 빌드됩니다. 글마다 hreflang은 7개 언어 + x-default(8개)입니다.
+- **검증**: `python3 work/verify_drafts.py` (구조 35파일 + 임시 복사본 5단계 시뮬레이션, 70항목), `python3 work/verify_drafts.py --with-existing` (같은 임시 복사본에서 `verify_numbers`·`verify_lang_pages`·`verify_guides`·`verify`까지 전원 통과 확인, 73항목).
+- 기존 게시 글의 `hreflang`·언어 칩은 그 글이 실제로 존재하는 언어만 가리키고, 관련 글 카드는 같은 언어의 다른 글로 자동 갱신됩니다.
 
 ## 언어 처리 방식
 
@@ -113,16 +136,20 @@ korea-travel-calc/
 
 ```bash
 python3 work/verify.py             # 계산기·7개 언어 218개 항목 (127.0.0.1:8772)
-python3 work/verify_guides.py      # 가이드 12편·허브·메인 연결 466개 항목 (127.0.0.1:8773)
-python3 work/verify_lang_pages.py  # 언어별 진입 페이지·hreflang·FAQPage·sitemap 506개 항목 (127.0.0.1:8774)
+python3 work/verify_guides.py      # 게시된 가이드 전체·허브·메인 연결 (동적, 기존 12편 기준 480개 항목, 127.0.0.1:8773)
+python3 work/verify_lang_pages.py  # 언어별 진입 페이지·hreflang·FAQPage·sitemap (동적, 기존 12편 기준 518개 항목, 127.0.0.1:8774)
 python3 work/verify_numbers.py     # 2026 환급 기준·게시 표·예시 숫자 정합성 16개 항목 (정적 검수)
+python3 work/verify_drafts.py      # drafts 5편 구조 + 임시 복사본에서 5단계 반영 시뮬레이션 70개 항목
+python3 work/verify_drafts.py --with-existing   # 위 임시 복사본에서 기존 검증 4종까지 전원 통과 (73개 항목)
+python3 drafts/apply_guide.py --list            # 대기·반영 상태와 다음 차례
+python3 drafts/apply_guide.py next --date 2026-12-22   # 그날의 글 1편 반영 (guides/·허브·sitemap)
 python3 work/build_guides.py       # guides/ 재빌드
 python3 work/build_lang_pages.py   # {lang}/index.html 재빌드 (index.html 수정 후)
 python3 work/build_og.py           # OG 카드 다시 렌더
 ```
 
 - `verify.py` — 218개 항목: 공개 환급표 18개 금액 대조, 구간 경계, 한도, 600만 원 이상 90%, 통화 환산, 신발·상의 변환, 할인·분담·VAT 토글, 7개 언어 전환, 데스크톱 1280·모바일 390 × 3탭 × 7언어 가로 넘침 0, 서브페이지, 내부 링크 200, 콘솔·JS 오류 0. **2026-12-18 가이드 보강 후 218/218 통과.**
-- `verify_guides.py` — 466개 항목: 허브와 12편 200, `<html lang>`·제목·설명·h1·본문 분량(≥1,500자)·h2/FAQ 수·JSON-LD·canonical·hreflang, 상단 내비·언어 전환·CTA·관련 글 카드, 내부 링크 전부 200, 데스크톱 1280·모바일 390에서 12편+허브 넘침 0, index의 Guides 메뉴와 결과 아래 관련 글 상자가 **7개 언어**에서 올바른 언어의 글(미지원 3개 언어는 영어 폴백)을 가리키는지, 7개 언어 데스크톱 헤더 내비·언어 버튼 비겹침, 모바일 390 × 7개 언어 × 3탭 넘침 0. **466/466 통과.**
+- `verify_guides.py` — 게시된 글 전부(현재 기존 12편 → 0편 추가 상태 480개 항목, 5편 추가 후 1285개): 허브와 모든 글 200, `<html lang>`·제목·설명·h1·본문 분량(≥1,500자)·h2/FAQ 수·JSON-LD·canonical·hreflang(존재하는 언어 + x-default, 주소 일치)·언어 전환 링크(존재하는 언어만), 상단 내비·CTA·관련 글 카드, 내부 링크 전부 200, 데스크톱 1280·모바일 390에서 모든 글+허브 넘침 0, index의 Guides 메뉴와 결과 아래 관련 글 상자가 **7개 언어**에서 올바른 언어의 글(기존 3편이 없는 3개 언어는 영어 폴백)을 가리키는지, 7개 언어 데스크톱 헤더 내비·언어 버튼 비겹침, 모바일 390 × 7개 언어 × 3탭 넘침 0. **0편 추가 480/480 · 1편 641/641 · 5편 1285/1285 통과.**
 - `verify_numbers.py` — 16개 항목: app.js 80구간 환급표 = Global Tax Free 공표표, 기준 상수(15,000 / 100만 미만 / 500만 / 600만 / 90%), index·언어별 진입 페이지 7개·정보 글 12편·언어 팩 6종의 환급 표 118행·신발 표 96행·상의 표 110행이 계산기 출력과 일치하는지, 할인·분담 예시와 기본 상태 숫자, 패스 티켓 최대 8% 7개 언어 일치, 홈·언어 페이지 canonical·hreflang. **2026-12-20 수치 정합성 검수 후 16/16 통과.**
 - 스크린샷: `work/guides-shots/` (`desktop-hub.png`, `desktop-en-tax-refund.png`, `desktop-ja-sizes.png`, `desktop-zh-cn-shopping-tips.png`, `desktop-zh-tw-tax-refund.png`, `mobile-*`, `desktop-index-related.png`, `mobile-index-related.png`).
 - 결과 요약: `work/verify-report.json` · `work/verify-guides-report.json`, 한국어 요약은 `work/검증_리포트.md`.
@@ -133,6 +160,11 @@ python3 work/build_og.py           # OG 카드 다시 렌더
 - 첫 배포 때 canonical·hreflang·og:url·og:image·JSON-LD·`robots.txt`·`sitemap.xml`의 주소를 `https://sgersg-cmd.github.io/k-shop-pass` 기준으로 바꿨습니다.
 - `guides/`의 모든 내부 링크는 상대 경로라 하위 폴더(`/guides/ja/...`)에서도 그대로 동작합니다.
 
+## 예약 공개 일정
+
+- `scheduled-actions/📝-웹툴-3종-정보-글-하루-1편-공개/`(매일 09:30)이 이 프로젝트에서는 `python3 drafts/apply_guide.py --list` → `next --date {오늘}` → 검증 4종 → `git add`(guides·sitemap)·commit·push 순으로 실행합니다.
+- 12/22~12/26 하루 1편(위 표 순서)이 반영되며, 남은 대기 글이 없으면 `--list`가 “다음 차례: 없음”을 출력해 아무 일도 하지 않습니다.
+
 ## 아직 남은 일 (실서비스 전)
 
 1. **도메인 확정** 후 `https://sgersg-cmd.github.io/k-shop-pass` 주소를 실제 도메인으로 교체(canonical·hreflang·og:url·robots·sitemap). 브랜드가 K-Shop Pass로 바뀌었으니 `kshoppass.com` 같은 도메인을 쓰면 canonical·OG·hreflang 주소도 함께 바꿔야 합니다.
@@ -140,4 +172,4 @@ python3 work/build_og.py           # OG 카드 다시 렌더
 3. **문의 메일**: `contact.html`을 2026-12-18에 `sgersg@naver.com`으로 바꿨습니다.
 4. 번역 문안은 사람 검수 전입니다. 특히 태국어·베트남어·인도네시아어는 원어민 확인을 한 번 거치는 편이 좋습니다.
 5. 사업자 정보·책임자 표기, 개인정보처리방침의 광고 쿠키 문구는 실제 운영 형태에 맞춰 보완 필요.
-6. **정보 글 확장**: 승인 후 베트남어·인도네시아어·태국어 3개 언어로 같은 3주제 글을 추가하면 됩니다. 추가할 때는 `work/guides-src/<언어>/`에 3편과 `ui.json`을 넣고 `build_guides.py`의 `LANGS`에 언어를 더한 뒤, `app.js`의 `guideLang` 폴백에서 그 언어를 빼면 됩니다.
+6. **정보 글 확장**: 2026-12-22~26 대기 5편이 7개 언어로 공개됩니다(위 “예약 공개 대기 글 5편”). 기본 3주제(tax-refund·sizes·shopping-tips)의 vi·id·th 번역을 2026-12-23에 추가해 기본 21편(7언어×3)이 모두 7개 언어가 됐고, `app.js`의 `guideLang` 폴백은 없앴습니다.
