@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -339,6 +339,48 @@
   <url>
     <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/tmoney-climate-card-payments.html</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/en/seongsu-myeongdong-hongdae-shopping.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/ja/seongsu-myeongdong-hongdae-shopping.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-cn/seongsu-myeongdong-hongdae-shopping.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-tw/seongsu-myeongdong-hongdae-shopping.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/vi/seongsu-myeongdong-hongdae-shopping.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/id/seongsu-myeongdong-hongdae-shopping.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/seongsu-myeongdong-hongdae-shopping.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
