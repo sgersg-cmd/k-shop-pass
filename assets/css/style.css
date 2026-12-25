@@ -340,6 +340,8 @@ caption{caption-side:bottom;text-align:left;font-size:10px;line-height:1.6;color
 .guide ul,.guide ol{margin:0 0 14px;padding-left:18px}
 .guide li{font-size:14px;line-height:1.78;color:var(--ink2);margin:0 0 6px}
 .guide li::marker{color:var(--teal)}
+.guide li > ul{margin:6px 0 0;padding-left:16px}
+.guide li > ul > li{font-size:13px;line-height:1.7;margin:0 0 3px}
 .guide .table-wrap{margin:4px 0 18px}
 .guide table{border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .guide th{background:var(--stone);padding:8px 10px}
