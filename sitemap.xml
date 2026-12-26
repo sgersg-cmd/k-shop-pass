@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -381,6 +381,48 @@
   <url>
     <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/seongsu-myeongdong-hongdae-shopping.html</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/en/convenience-store-mart-oliveyoung-deals.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/ja/convenience-store-mart-oliveyoung-deals.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-cn/convenience-store-mart-oliveyoung-deals.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-tw/convenience-store-mart-oliveyoung-deals.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/vi/convenience-store-mart-oliveyoung-deals.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/id/convenience-store-mart-oliveyoung-deals.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/convenience-store-mart-oliveyoung-deals.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
