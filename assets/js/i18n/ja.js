@@ -80,6 +80,8 @@
     "footer.desc": "韓国での買い物のための3つの計算機。税金はいくら戻るか、どのサイズか、請求はいくらか。会員登録なし、入力内容はどこにも送信しません。",
     "footer.note1": "あくまで目安です。還付表・上限・為替レートは変わります。最終的な金額はカウンターで受け取るレシートがすべてです。",
     "footer.note2": "© 2026 K-Shop Pass · ルールは2026年12月23日時点",
+    "footer.offline": "オフライン対応",
+    "footer.install": "ホーム画面に追加",
     "footer.unofficial": "韓国政府・VisitKorea・還付代行業者とは関係のない非公式のガイドです · 公式情報：<a href=\"https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765\" target=\"_blank\" rel=\"noopener noreferrer\">VisitKorea 免税還付ガイド</a> · ルールは2026年12月23日時点",
     "ui.skip": "本文へスキップ",
     "nav.refund": "免税還付",

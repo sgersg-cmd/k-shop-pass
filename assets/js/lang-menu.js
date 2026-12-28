@@ -59,3 +59,55 @@
     }
   });
 })();
+
+/* K-Shop Pass — offline (PWA) on the static guide pages.
+   Same small footer badge and optional add-to-home-screen button as app.js. */
+(function () {
+  'use strict';
+  var area = document.querySelector('[data-sw-area]');
+  var badge = document.querySelector('[data-sw-badge]');
+  var installBtns = Array.prototype.slice.call(document.querySelectorAll('[data-sw-install]'));
+  var installEvt = null;
+
+  function showBadge() {
+    if (!badge) return;
+    if (area) area.hidden = false;
+    badge.hidden = false;
+  }
+
+  function start() {
+    if (!('serviceWorker' in navigator)) return;
+    var link = document.querySelector('link[rel="manifest"]');
+    if (!link) return;
+    try {
+      var swUrl = new URL('sw.js', link.href).href;
+      var scope = new URL('./', link.href).pathname;
+      var reg = navigator.serviceWorker.register(swUrl, { scope: scope });
+      if (reg && reg.catch) reg.catch(function () {});
+      navigator.serviceWorker.ready.then(showBadge).catch(function () {});
+    } catch (e) { /* older browser — the page keeps working online */ }
+  }
+
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installEvt = e;
+    if (area) area.hidden = false;
+    installBtns.forEach(function (b) { b.hidden = false; });
+  });
+  window.addEventListener('appinstalled', function () {
+    installEvt = null;
+    installBtns.forEach(function (b) { b.hidden = true; });
+  });
+  installBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!installEvt) return;
+      var evt = installEvt;
+      installEvt = null;
+      b.hidden = true;
+      try { evt.prompt(); } catch (e) { /* prompt unavailable */ }
+    });
+  });
+})();

@@ -80,6 +80,8 @@
     "footer.desc": "在韓國購物用的三個計算器：稅能退多少、該試哪個碼、賬單是多少。不用註冊，輸入的東西不會發到任何地方。",
     "footer.note1": "僅供參考。退稅表、限額和匯率都會變，最終以櫃檯給你的收據為準。",
     "footer.note2": "© 2026 K-Shop Pass · 規則核對於 2026年12月23日",
+    "footer.offline": "可離線使用",
+    "footer.install": "加到主畫面",
     "footer.unofficial": "本頁為非官方指南，與韓國政府、VisitKorea 及退稅代辦機構無關 · 官方來源：<a href=\"https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765\" target=\"_blank\" rel=\"noopener noreferrer\">VisitKorea 退稅指南</a> · 規則截至2026年12月23日",
     "ui.skip": "跳到正文",
     "nav.refund": "退稅",

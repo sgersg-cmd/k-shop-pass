@@ -140,6 +140,8 @@
     'footer.desc': 'Ba máy tính cho việc mua sắm ở Hàn Quốc: hoàn thuế bao nhiêu, thử size nào, hóa đơn còn bao nhiêu. Không cần đăng ký, và không có gì bạn nhập được gửi đi.',
     'footer.note1': 'Chỉ là ước tính. Bảng hoàn thuế, hạn mức và tỷ giá đều thay đổi; hóa đơn bạn nhận ở quầy mới là con số quyết định.',
     'footer.note2': '© 2026 K-Shop Pass · Quy định kiểm tra 23/12/2026',
+    'footer.offline': 'Dùng được khi ngoại tuyến',
+    'footer.install': 'Thêm vào màn hình chính',
     'footer.unofficial': 'Hướng dẫn không chính thức, không liên kết với chính phủ Hàn Quốc, VisitKorea hay các đơn vị hoàn thuế · Nguồn chính thức: <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765" target="_blank" rel="noopener noreferrer">Hướng dẫn hoàn thuế VisitKorea</a> · Quy định cập nhật 23/12/2026'
   },
 

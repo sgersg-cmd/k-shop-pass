@@ -1285,6 +1285,61 @@
   }
 
   /* ================================================================
+     Offline (PWA) — service worker, footer badge, install button
+     ================================================================ */
+  function initPwa() {
+    var area = $('[data-sw-area]');
+    var badge = $('[data-sw-badge]');
+    var installBtns = $$('[data-sw-install]');
+    var installEvt = null;
+
+    function showBadge() {
+      if (!badge) return;
+      if (area) area.hidden = false;
+      badge.hidden = false;
+    }
+
+    /* sw.js sits beside the manifest, one level up from language pages and
+       three levels up from guide articles; scope is that same folder. */
+    function start() {
+      if (!('serviceWorker' in navigator)) return;
+      var link = $('link[rel="manifest"]');
+      if (!link) return;
+      try {
+        var swUrl = new URL('sw.js', link.href).href;
+        var scope = new URL('./', link.href).pathname;
+        var reg = navigator.serviceWorker.register(swUrl, { scope: scope });
+        if (reg && reg.catch) reg.catch(function () {});
+        navigator.serviceWorker.ready.then(showBadge).catch(function () {});
+      } catch (e) { /* older browser — the page keeps working online */ }
+    }
+
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
+
+    /* Android/Chrome only: a small option, never a popup. */
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      installEvt = e;
+      if (area) area.hidden = false;
+      installBtns.forEach(function (btn) { btn.hidden = false; });
+    });
+    window.addEventListener('appinstalled', function () {
+      installEvt = null;
+      installBtns.forEach(function (btn) { btn.hidden = true; });
+    });
+    installBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!installEvt) return;
+        var evt = installEvt;
+        installEvt = null;
+        btn.hidden = true;
+        try { evt.prompt(); } catch (e) { /* prompt unavailable */ }
+      });
+    });
+  }
+
+  /* ================================================================
      Boot
      ================================================================ */
 
@@ -1383,6 +1438,7 @@
     }
 
     initContactForm();
+    initPwa();
     loadFx();
   }
 

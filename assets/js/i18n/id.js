@@ -138,6 +138,8 @@
     'footer.desc': 'Tiga kalkulator untuk belanja di Korea: berapa refund pajaknya, ukuran mana yang dicoba, berapa tagihannya. Tanpa pendaftaran, dan yang Anda ketik tidak dikirim ke mana pun.',
     'footer.note1': 'Hanya perkiraan. Tabel refund, batas, dan kurs berubah; struk yang Anda terima di konter yang menentukan.',
     'footer.note2': '© 2026 K-Shop Pass · Aturan diperiksa 23 Desember 2026',
+    'footer.offline': 'Siap offline',
+    'footer.install': 'Tambah ke layar utama',
     'footer.unofficial': 'Panduan tidak resmi, tidak berafiliasi dengan pemerintah Korea, VisitKorea, atau penyelenggara refund pajak · Sumber resmi: <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765" target="_blank" rel="noopener noreferrer">Panduan Refund Pajak VisitKorea</a> · Aturan dicek 23 Desember 2026'
   },
 
