@@ -185,7 +185,7 @@
       <span class="nm"><b>K-SHOP PASS</b><small data-i18n="brand.sub">KOREA</small></span>
     </a>
     <nav class="nav" aria-label="Main menu">
-      <a href="#refund" data-goto="refund" data-i18n="nav.refund">Refund</a>
+      <a href="#refund" data-goto="refund" data-i18n="nav.refund">Tax refund</a>
       <a href="#sizes" data-goto="sizes" data-i18n="nav.sizes">Sizes</a>
       <a href="#discount" data-goto="discount" data-i18n="nav.discount">Discount &amp; split</a>
       <a href="guides/index.html" data-lang-link="guides/{lang}/index.html" data-i18n="nav.guides">Guides</a>
@@ -266,8 +266,6 @@
                   <label class="ch"><input type="radio" name="r-method" value="instant" checked><b data-i18n="t1.instant">At checkout</b></label>
                   <label class="ch"><input type="radio" name="r-method" value="airport"><b data-i18n="t1.airport">Airport or downtown</b></label>
                 </div>
-                <p class="foot" id="r-method-foot">Under ₩1,000,000 per purchase. Show your passport at checkout.</p>
-                <p class="foot" id="r-cond" data-i18n="t1.cond">Refund conditions: ₩15,000 or more in one purchase at one store · goods out within 3 months of purchase · refund-partner stores only.</p>
               </div>
 
               <div class="fld">
@@ -282,7 +280,6 @@
                   </div>
                   <div class="rate"><input id="r-rate" type="text" inputmode="decimal" value="1353" data-rate aria-label="Exchange rate"><span class="u">KRW</span></div>
                 </div>
-                <p class="foot" id="r-rate-foot" data-i18n="t1.rateFoot">Reference rate as of 17 December 2026. Type today's rate from your bank or card app.</p>
               </div>
 
               <div class="form-foot"><button type="button" class="reset" data-reset="refund" data-i18n="ui.reset">Reset</button></div>
@@ -291,22 +288,36 @@
             <aside class="res" aria-label="Tax refund estimate">
               <div class="res-top"><span class="lb" data-i18n="t1.resLabel">Estimated refund</span><span class="tag" data-i18n="t1.tag">VAT REFUND</span></div>
               <div class="refund" data-result="refund" aria-live="polite"><span class="n" id="r-refund">7,000</span><span class="w">KRW</span></div>
-              <p class="res-sub" id="r-sub"><b>$5.17</b> · 7.0% of what you paid</p>
+              <p class="res-sub" id="r-sub">≈ <b>$5.17</b></p>
 
-              <div class="rows">
-                <div class="rw"><span class="k" data-i18n="t1.rowReceipt">Receipt total</span><span class="v" id="r-row-price">₩100,000</span></div>
-                <div class="rw"><span class="k" data-i18n="t1.rowVat">VAT included in the price</span><span class="v" id="r-row-vat">₩9,091</span></div>
-                <div class="rw"><span class="k" data-i18n="t1.rowFee">Refund company fee</span><span class="v minus" id="r-row-fee">−₩2,091</span></div>
-                <div class="rw sum"><span class="k" data-i18n="t1.rowRefund">You get back</span><span class="v" id="r-row-refund">₩7,000</span></div>
-                <div class="rw"><span class="k" data-i18n="t1.rowBand">Refund bracket</span><span class="v" id="r-band">₩100,000 – ₩124,999</span></div>
+              <div class="net">
+                <span class="net-k" data-i18n="t1.net">You actually pay</span>
+                <span class="net-v" id="r-net">₩93,000</span>
               </div>
 
-              <div class="stat2">
-                <div><div class="k" data-i18n="t1.statRate">Share of the price</div><div class="v" id="r-eff">7.0%</div></div>
-                <div><div class="k" data-i18n="t1.statVat">Share of the VAT</div><div class="v" id="r-share">77%</div></div>
-              </div>
+              <p class="res-status" id="r-status">Instant discount at checkout</p>
 
-              <div class="insight" id="r-insight">Spend ₩25,000 more and the refund rises to ₩8,000 (+₩1,000).</div>
+              <details class="more-details" id="r-details">
+                <summary data-i18n="t1.seeDetails">See breakdown</summary>
+                <div class="rows">
+                  <div class="rw"><span class="k" data-i18n="t1.rowReceipt">Receipt total</span><span class="v" id="r-row-price">₩100,000</span></div>
+                  <div class="rw"><span class="k" data-i18n="t1.rowVat">VAT included in the price</span><span class="v" id="r-row-vat">₩9,091</span></div>
+                  <div class="rw"><span class="k" data-i18n="t1.rowFee">Refund company fee</span><span class="v minus" id="r-row-fee">−₩2,091</span></div>
+                  <div class="rw sum"><span class="k" data-i18n="t1.rowRefund">You get back</span><span class="v" id="r-row-refund">₩7,000</span></div>
+                  <div class="rw"><span class="k" data-i18n="t1.rowBand">Receipt range</span><span class="v" id="r-band">₩100,000 – ₩124,999</span></div>
+                </div>
+
+                <div class="stat2">
+                  <div><div class="k" data-i18n="t1.statRate">Refund rate</div><div class="v" id="r-eff">7.0%</div></div>
+                  <div><div class="k" data-i18n="t1.statVat">VAT recovered</div><div class="v" id="r-share">77%</div></div>
+                </div>
+
+                <div class="insight" id="r-insight">Spend ₩25,000 more and the refund rises to ₩8,000 (+₩1,000).</div>
+                <p class="foot" id="r-method-foot">Under ₩1,000,000 per purchase. Show your passport at checkout.</p>
+                <p class="foot" id="r-cond" data-i18n="t1.cond">Refund conditions: ₩15,000 or more in one purchase at one store · goods out within 3 months of purchase · refund-partner stores only.</p>
+                <p class="foot" id="r-rate-foot" data-i18n="t1.rateFoot">Reference rate as of 17 December 2026. Type today's rate from your bank or card app.</p>
+              </details>
+
               <div class="res-more">
                 <p class="res-more-k" data-i18n="related.k">Read the full guide</p>
                 <a class="rm-main" href="guides/en/tax-refund.html" data-lang-link="guides/{lang}/tax-refund.html" data-i18n="related.refund">Tax refund: instant vs airport, limits and passport rules</a>
@@ -350,8 +361,9 @@
                 </div>
               </div>
 
-              <div class="subbox">
-                <h3 class="subbox-title" id="s-table-title">Full conversion table</h3>
+              <details class="more-details subbox" id="s-table-box">
+                <summary><span id="s-table-title">See full size table</span></summary>
+                <p class="subbox-desc" id="s-table-desc"></p>
                 <div class="table-wrap" id="s-table">
                   <table class="tbl-size">
                     <thead><tr><th scope="col">KR</th><th scope="col" class="num">US W</th><th scope="col" class="num">US M</th><th scope="col" class="num">EU</th><th scope="col" class="num">JP</th></tr></thead>
@@ -367,7 +379,8 @@
                     </tbody>
                   </table>
                 </div>
-              </div>
+
+              </details>
 
               <div class="form-foot"><button type="button" class="reset" data-reset="sizes" data-i18n="ui.reset">Reset</button></div>
             </form>
@@ -383,7 +396,11 @@
               </div>
               <p class="conv-note" id="s-conv-note" hidden></p>
 
-              <div class="insight" id="s-insight">A 250 mm Korean shoe is a 25.0 cm Japanese shoe — both are foot length. The US and EU numbers are estimates — brands can differ by half a size.</div>
+              <details class="more-details" id="s-details">
+                <summary data-i18n="t2.seeDetails">Size notes</summary>
+                <div class="insight" id="s-insight">A 250 mm Korean shoe is a 25.0 cm Japanese shoe — both are foot length. The US and EU numbers are estimates — brands can differ by half a size.</div>
+              </details>
+
               <div class="res-more">
                 <p class="res-more-k" data-i18n="related.k">Read the full guide</p>
                 <a class="rm-main" href="guides/en/sizes.html" data-lang-link="guides/{lang}/sizes.html" data-i18n="related.sizes">Korean sizes at a glance: shoes in mm, 55/66 and 90/95/100</a>
@@ -449,7 +466,6 @@
                   </div>
                   <div class="rate"><input id="d-rate" type="text" inputmode="decimal" value="1353" data-rate aria-label="Exchange rate"><span class="u">KRW</span></div>
                 </div>
-                <p class="foot" id="d-rate-foot" data-i18n="t1.rateFoot">Reference rate as of 17 December 2026. Type today's rate from your bank or card app.</p>
               </div>
 
               <div class="fld">
@@ -472,21 +488,26 @@
             <aside class="res" aria-label="Discounted total">
               <div class="res-top"><span class="lb" data-i18n="t3.resLabel">You pay</span><span class="tag" id="d-res-cap">after 10% off</span></div>
               <div class="refund" data-result="discount" aria-live="polite"><span class="n" id="d-total">27,000</span><span class="w">KRW</span></div>
-              <p class="res-sub" id="d-sub">$19.96 · you save ₩3,000</p>
+              <p class="res-sub" id="d-sub">≈ <b>$19.96</b></p>
+              <p class="res-save" id="d-saved">You save ₩3,000</p>
 
-              <div class="rows">
-                <div class="rw"><span class="k" data-i18n="t3.rowTag">Tag price</span><span class="v" id="d-row-price">₩30,000</span></div>
-                <div class="rw"><span class="k" id="d-row-disc-k">Discount (10%)</span><span class="v minus" id="d-row-disc">−₩3,000</span></div>
-                <div class="rw" id="d-row-vat-row" hidden><span class="k" data-i18n="t3.rowVat">VAT included</span><span class="v minus" id="d-row-vat">−₩2,455</span></div>
-                <div class="rw sum"><span class="k" data-i18n="t3.rowTotal">Total</span><span class="v" id="d-row-total">₩27,000</span></div>
+              <div class="split" id="d-split-box">
+                <div class="split-k" data-i18n="t3.eachPerson">Each person pays</div>
+                <div class="split-v"><span id="d-each">₩13,500</span><span class="split-home" id="d-each-home">$9.98</span></div>
               </div>
 
-              <div class="stat2">
-                <div><div class="k" data-i18n="t3.statEach">Each person pays</div><div class="v" id="d-each">₩13,500</div></div>
-                <div><div class="k" data-i18n="t3.statEachHome">Each in your currency</div><div class="v" id="d-each-home">$9.98</div></div>
-              </div>
+              <details class="more-details" id="d-details">
+                <summary data-i18n="t3.seeDetails">See calculation</summary>
+                <div class="rows">
+                  <div class="rw"><span class="k" data-i18n="t3.rowTag">Tag price</span><span class="v" id="d-row-price">₩30,000</span></div>
+                  <div class="rw"><span class="k" id="d-row-disc-k">Discount (10%)</span><span class="v minus" id="d-row-disc">−₩3,000</span></div>
+                  <div class="rw" id="d-row-vat-row"><span class="k" id="d-row-vat-k" data-i18n="t3.rowVat">VAT included (for reference)</span><span class="v" id="d-row-vat">₩2,455</span></div>
+                  <div class="rw sum"><span class="k" data-i18n="t3.rowTotal">Total</span><span class="v" id="d-row-total">₩27,000</span></div>
+                </div>
+                <div class="insight" id="d-insight">Split 2 ways: ₩13,500 each, about $9.98.</div>
+                <p class="foot" id="d-rate-foot" data-i18n="t1.rateFoot">Reference rate as of 17 December 2026. Type today's rate from your bank or card app.</p>
+              </details>
 
-              <div class="insight" id="d-insight">Split 2 ways: ₩13,500 each, about $9.98.</div>
               <div class="res-more">
                 <p class="res-more-k" data-i18n="related.k">Read the full guide</p>
                 <a class="rm-main" href="guides/en/shopping-tips.html" data-lang-link="guides/{lang}/shopping-tips.html" data-i18n="related.shopping">Olive Young, duty-free and Myeongdong: discount and payment tips</a>
@@ -495,6 +516,7 @@
             </aside>
           </div>
         </div>
+
       </div>
 
       <div class="strip">
@@ -763,18 +785,18 @@
         </details>
       </section>
 
-      <!-- ===== PickScan (sister service) ===== -->
-      <section class="promo" aria-label="PickScan">
+      <!-- ===== LingoQR (sister service) ===== -->
+      <section class="promo" aria-label="LingoQR">
         <a class="promo-card" href="https://pickscanqr.com/about?lang=ko&amp;view=staff" target="_blank" rel="noopener noreferrer">
           <span class="promo-qr" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>
+            <img src="assets/img/lingoqr-mark.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
           </span>
           <span class="promo-body">
-            <strong data-i18n="promo.t">Ask the store for PickScan!</strong>
+            <strong data-i18n="promo.t">Ask the store for LingoQR!</strong>
             <span class="promo-d" data-i18n="promo.d">Read Korean labels &amp; prices in your language with one QR. Show this to the staff.</span>
           </span>
           <span class="promo-side">
-            <span class="ps-logo" aria-hidden="true"><b>Pick</b><i>Scan</i></span>
+            <img class="lq-logo" src="assets/img/lingoqr-wordmark.svg" alt="LingoQR" width="309" height="76" loading="lazy" decoding="async">
             <span class="promo-go" data-i18n="promo.cta">Show to staff →</span>
           </span>
         </a>

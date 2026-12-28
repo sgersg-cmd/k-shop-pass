@@ -111,6 +111,10 @@ h1,h2,h3,h4,p,li,dt,dd,td,th,summary,label,span,b,em,small{
 .lang-menu li[aria-selected="true"] .ck{opacity:1}
 .lang-menu .mh{font-size:9px;letter-spacing:.2em;color:var(--mute2);padding:6px 10px 8px;text-transform:uppercase;cursor:default}
 .lang-menu .mh:hover{background:transparent;color:var(--mute2)}
+/* guide pages: the dropdown option is a link to the same page in that language */
+.lang-menu li.lo{padding:0}
+.lang-menu li.lo > a{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:8px 10px;border-radius:7px;color:inherit;text-decoration:none}
+.lang-menu li.lo > a:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:56px;align-items:center;padding:20px 0 14px}
@@ -280,8 +284,8 @@ caption{caption-side:bottom;text-align:left;font-size:10px;line-height:1.6;color
 .refund .n{font-size:44px;font-weight:800;letter-spacing:-.05em;color:var(--teal);font-variant-numeric:tabular-nums;line-height:1}
 .refund .w{font-size:13px;font-weight:600;color:var(--teal);letter-spacing:.02em}
 .refund.is-empty .n{color:var(--mute2)}
-.res-sub{font-size:11.5px;color:var(--muted);margin:8px 0 0;font-variant-numeric:tabular-nums}
-.res-sub b{color:var(--ink);font-weight:600}
+.res-sub{font-size:13px;color:var(--muted);margin:8px 0 0;font-variant-numeric:tabular-nums}
+.res-sub b{color:var(--ink);font-weight:700;font-size:17px;letter-spacing:-.02em}
 .rows{margin-top:14px;border-top:1px solid var(--line2)}
 .rw{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5.5px 0;border-bottom:1px solid #EDF2F7;font-size:12px}
 .rw .k{color:var(--muted);min-width:0}
@@ -307,8 +311,39 @@ caption{caption-side:bottom;text-align:left;font-size:10px;line-height:1.6;color
 .conv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;margin-top:12px;overflow:hidden}
 .conv > div{background:#fff;padding:11px 12px;min-width:0}
 .conv .k{font-size:9px;letter-spacing:.12em;color:var(--mute2);text-transform:uppercase;font-weight:600}
-.conv .v{font-size:22px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--ink)}
+.conv .v{font-size:26px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.035em;color:var(--ink)}
 .conv-note{font-size:10.5px;color:var(--mute2);margin:8px 0 0;line-height:1.6}
+
+/* ---------- simplified result (2026-12-28): a few big numbers up front ---------- */
+.net{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.net-k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute2);font-weight:700}
+.net-v{font-size:22px;font-weight:800;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.res-status{display:flex;align-items:center;gap:7px;margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink2);font-weight:600}
+.res-status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none}
+.res-save{display:inline-block;margin:9px 0 0;padding:3px 10px;border-radius:999px;background:var(--teal-soft);border:1px solid #CCEEE9;color:var(--teal-d);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.split{margin-top:12px;padding:11px 12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:6px}
+.split-k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute2);font-weight:700}
+.split-v{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:3px;font-variant-numeric:tabular-nums}
+.split-v > span:first-child{font-size:26px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.split-home{font-size:13px;font-weight:600;color:var(--ink2)}
+.more-details{margin-top:14px;border-top:1px solid var(--line2)}
+.more-details > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 0;cursor:pointer;list-style:none;user-select:none;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink2)}
+.more-details > summary::-webkit-details-marker{display:none}
+.more-details > summary:hover{color:var(--teal-d)}
+.more-details > summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.more-details > summary::after{content:"";width:6px;height:6px;flex:none;margin-right:3px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.more-details[open] > summary{padding-bottom:8px}
+.more-details[open] > summary::after{transform:rotate(-135deg) translateY(-1px)}
+.more-details .rows{border-top:0;margin-top:0}
+.more-details .insight{margin-top:10px}
+.more-details .foot{margin-top:8px}
+.more-details.subbox{padding-top:0;margin-top:20px}
+.more-details.subbox .subbox-desc{margin:8px 0 8px}
+@media (max-width:560px){
+  .net-v{font-size:19px}
+  .split-v > span:first-child{font-size:23px}
+  .conv .v{font-size:23px}
+}
 
 /* ---------- strip ---------- */
 .strip{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 2px 40px;font-size:11px;color:var(--mute2);flex-wrap:wrap}
@@ -611,7 +646,7 @@ caption{caption-side:bottom;text-align:left;font-size:10px;line-height:1.6;color
 /* ==========================================================================
    Home 2026-12-22 — original K-Shop Pass look restored (white header and
    footer, stone page, ink / teal / coral). Only the compact structure lives
-   here: short-title hero, slim summary strip, folded guides, PickScan card.
+   here: short-title hero, slim summary strip, folded guides, LingoQR card.
    ========================================================================== */
 
 /* ---------- home: hero (short title, no kicker / slogan) ---------- */
@@ -667,20 +702,18 @@ body.home .guides{padding:22px 0 0}
 .fold > .guide{background:transparent;border:0;border-radius:0;box-shadow:none;padding:8px 44px 28px;margin:0;max-width:none}
 .fold > .guide > h2{display:none}
 
-/* ---------- home: PickScan slim card ---------- */
+/* ---------- home: LingoQR slim card ---------- */
 .promo{margin:24px 0 0}
 .promo-card{display:flex;align-items:center;gap:14px;padding:13px 18px;background:#fff;border:1px solid var(--line);border-left:3px solid #2563EB;border-radius:8px;transition:border-color .14s,box-shadow .14s}
 .promo-card:hover{border-color:#2563EB;box-shadow:0 10px 22px -20px rgba(11,18,32,.5)}
 .promo-card:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
-.promo-qr{flex:none;width:34px;height:34px;border-radius:8px;background:#EFF6FF;color:#2563EB;display:grid;place-items:center}
-.promo-qr svg{width:18px;height:18px}
+.promo-qr{flex:none;width:34px;height:34px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.promo-qr img{width:28px;height:28px;display:block}
 .promo-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .promo-body strong{font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .promo-d{font-size:12px;line-height:1.5;color:var(--muted)}
 .promo-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.ps-logo{font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.ps-logo b{color:var(--ink);font-weight:800}
-.ps-logo i{font-style:normal;color:#2563EB}
+.lq-logo{display:block;height:16px;width:auto}
 .promo-go{font-size:11.5px;font-weight:600;color:#2563EB;white-space:nowrap}
 
 /* ---------- home: responsive ---------- */

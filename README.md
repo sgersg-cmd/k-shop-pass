@@ -4,6 +4,7 @@
 
 - 라이브 주소: `https://sgersg-cmd.github.io/k-shop-pass/` (GitHub `sgersg-cmd/k-shop-pass`, 2026-12-21 첫 배포) — canonical, og:url, hreflang, `robots.txt`, `sitemap.xml`이 이 주소 기준입니다. 도메인을 사면 한 번에 바꿔 주세요.
 - 빌드 도구 없음. 파일을 열면 그대로 동작합니다(서버 불필요). 언어 파일만 `assets/js/i18n/`에서 필요할 때 불러옵니다.
+- 2026-12-28: 하단 자매 서비스 배너를 **LingoQR**(링고QR) 공식 CI로 교체(이동 링크는 라이브 `pickscanqr.com` 유지), 전 페이지 상단 헤더 통일(첫 메뉴 `Tax refund`·언어 드롭다운), 3개 탭 결과는 핵심 숫자만 크게 + 상세는 `<details>` 접기.
 - 브랜드: **K-Shop Pass** — 잉크 `#0B1220`, 틸 `#0D9488`, 코랄 `#F43F5E`. 승인된 시안 `work/design-v2-preview.html`의 편집 디자인(여행 패스 티켓, 2단 계산 카드, 모노 번호)을 3개 계산기·가이드·서브페이지 전체에 적용했습니다.
 
 ## 구조
@@ -15,7 +16,7 @@ korea-travel-calc/
 │                            언어별 정적 진입 페이지 (build_lang_pages.py 생성 · title/description/canonical/hreflang 언어별)
 ├── about.html               소개
 ├── privacy.html             개인정보처리방침
-├── contact.html             문의 (사이트 내 비공개 1:1 폼 · PickScan Worker /api/feedback · 7개 언어)
+├── contact.html             문의 (사이트 내 비공개 1:1 폼 · LingoQR Worker /api/feedback · 7개 언어)
 ├── favicon.svg              KS 마크 (잉크 사각형)
 ├── robots.txt · sitemap.xml
 ├── guides/                  언어별 정보 글 허브 + 7개 언어 35편(기본 3편×7 + 새 글)
@@ -34,6 +35,8 @@ korea-travel-calc/
 │   ├── js/i18n/{ja,zh-cn,zh-tw,vi,id,th}.js   언어 팩 6종
 │   ├── js/i18n/pages.js     서브페이지 3종 번역(6개 언어)
 │   ├── js/app.js            계산 3종, 탭, 언어 전환·지연 로딩
+│   ├── js/lang-menu.js      가이드 페이지용 언어 드롭다운 (홈과 같은 #langBtn/#langMenu)
+│   ├── img/lingoqr-mark.svg · lingoqr-wordmark.svg   LingoQR 공식 CI (하단 배너용 2026-12-28)
 │   ├── fonts/Pretendard-*.woff2
 │   └── og-image.png         1200×630 (work/og-source.html 렌더)
 └── work/
@@ -169,7 +172,7 @@ python3 work/build_og.py           # OG 카드 다시 렌더
 
 1. **도메인 확정** 후 `https://sgersg-cmd.github.io/k-shop-pass` 주소를 실제 도메인으로 교체(canonical·hreflang·og:url·robots·sitemap). 브랜드가 K-Shop Pass로 바뀌었으니 `kshoppass.com` 같은 도메인을 쓰면 canonical·OG·hreflang 주소도 함께 바꿔야 합니다.
 2. **AdSense**: `index.html`의 AdSense 주석 해제 + `ca-pub-` 값 입력. 광고 슬롯은 아직 없음(승인 후 배치).
-3. **문의 창구**: 2026-12-23부터 `contact.html`은 사이트 안에서 바로 보내는 비공개 1:1 문의 폼입니다(`POST https://pickscanqr.com/api/feedback`, `source=kshop-pass`). PickScan Worker가 `Origin https://sgersg-cmd.github.io` CORS를 허용해야 하며, 엔드포인트가 응답하지 않으면 폼은 솔직한 오류 안내와 재시도만 보여 줍니다.
+3. **문의 창구**: 2026-12-23부터 `contact.html`은 사이트 안에서 바로 보내는 비공개 1:1 문의 폼입니다(`POST https://pickscanqr.com/api/feedback`, `source=kshop-pass`). LingoQR Worker가 `Origin https://sgersg-cmd.github.io` CORS를 허용해야 하며, 엔드포인트가 응답하지 않으면 폼은 솔직한 오류 안내와 재시도만 보여 줍니다.
 4. 번역 문안은 사람 검수 전입니다. 특히 태국어·베트남어·인도네시아어는 원어민 확인을 한 번 거치는 편이 좋습니다.
 5. 사업자 정보·책임자 표기, 개인정보처리방침의 광고 쿠키 문구는 실제 운영 형태에 맞춰 보완 필요.
 6. **정보 글 확장**: 2026-12-22~26 대기 5편이 7개 언어로 공개됩니다(위 “예약 공개 대기 글 5편”). 기본 3주제(tax-refund·sizes·shopping-tips)의 vi·id·th 번역을 2026-12-23에 추가해 기본 21편(7언어×3)이 모두 7개 언어가 됐고, `app.js`의 `guideLang` 폴백은 없앴습니다.

@@ -364,12 +364,14 @@
       } else if (!hit) {
         sub.textContent = msg('subNone');
       } else {
-        sub.innerHTML = msg('sub', {
-          home: '<b>' + money(cur, refund, rate) + '</b>',
-          pct: pct1(effPct)
-        });
+        sub.innerHTML = '≈ <b>' + money(cur, refund, rate) + '</b>';
       }
     }
+
+    /* the two numbers kept on the surface: what you actually pay, and how
+       this method pays the refund back */
+    setText('#r-net', krw(price - refund));
+    setText('#r-status', method === 'instant' ? msg('statusInstant') : msg('statusAirport'));
 
     /* rows */
     setText('#r-row-price', krw(price));
@@ -639,6 +641,9 @@
     }
 
     if (insight) insight.classList.toggle('is-warn', warn);
+    /* a warning needs to be seen: open the folded note when something is off */
+    var sDet = $('#s-details');
+    if (sDet && warn) sDet.open = true;
   }
 
   /* ================================================================
@@ -669,10 +674,17 @@
 
     var sub = $('#d-sub');
     if (sub) {
-      sub.innerHTML = price > 0
-        ? msg('t3sub', { home: '<b>' + money(cur, total, rate) + '</b>', saved: krw(saved) })
-        : '—';
+      sub.innerHTML = price > 0 ? '≈ <b>' + money(cur, total, rate) + '</b>' : '—';
     }
+
+    var saveEl = $('#d-saved');
+    if (saveEl) {
+      saveEl.textContent = price > 0 ? msg('save', { saved: krw(saved) }) : '';
+      saveEl.hidden = !(price > 0);
+    }
+
+    var splitBox = $('#d-split-box');
+    if (splitBox) splitBox.hidden = people < 2;
 
     var cap = $('#d-res-cap');
     if (cap) cap.textContent = disc > 0 ? msg('capDisc', { d: sizeLabel(disc) }) : msg('capNone');
@@ -681,9 +693,22 @@
     setText('#d-row-disc-k', msg('discK', { d: sizeLabel(disc) }));
     setText('#d-row-disc', disc > 0 ? krw(-(price - afterDiscount)) : '₩0');
 
+    /* VAT is shown as a plain reference figure while it is still inside the
+       price; only when the duty-free switch really takes it out does it
+       become a deduction with a minus sign. */
     var vatRow = $('#d-row-vat-row');
-    if (vatRow) vatRow.hidden = !removeVat;
-    setText('#d-row-vat', krw(-vatCut));
+    if (vatRow) vatRow.hidden = false;
+    setText('#d-row-vat-k', removeVat ? msg('rowVatRemoved') : msg('rowVatRef'));
+    var vatEl = $('#d-row-vat');
+    if (vatEl) {
+      if (removeVat) {
+        vatEl.textContent = krw(-(afterDiscount - total));
+        vatEl.classList.add('minus');
+      } else {
+        vatEl.textContent = krw(afterDiscount * 10 / 110);
+        vatEl.classList.remove('minus');
+      }
+    }
     setText('#d-row-total', krw(total));
 
     setText('#d-each', krw(total / people));
@@ -1001,7 +1026,7 @@
   }
 
   /* ================================================================
-     Contact form (contact.html) — posts to the PickScan Worker's shared
+     Contact form (contact.html) — posts to the LingoQR Worker's shared
      /api/feedback endpoint. No third-party service, no database of our own.
      ================================================================ */
 
