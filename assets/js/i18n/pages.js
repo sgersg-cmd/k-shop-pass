@@ -39,6 +39,7 @@ window.I18N_PAGES['ja'] = {
     'privacy.li2': 'アカウントやログインはありません。',
     'privacy.li3': '広告。当サイトは今後、運営費のため広告で成り立つ場合があります（現在は無料で提供しています）。広告を表示する場合、Google AdSenseなどの広告サービスが、広告の選択と計測のためにCookieを設定したり端末識別子を読むことがあります。ブラウザの設定と<a href="https://adssettings.google.com" rel="nofollow noopener noreferrer" target="_blank">Googleの広告設定</a>で管理できます。',
     'privacy.li4': 'サーバーログ。どのサイトでも同じですが、ホストはリクエスト（IPアドレス・ページ・時刻・ブラウザの種類）を記録します。これはセキュリティと訪問数の集計に使い、入力内容とは結び付けません。',
+    'privacy.li6': 'アクセス統計。ページビューはCloudflare Web Analyticsで集計します。Cookieは使わず、IPアドレスや個人情報は保存せず、匿名の集計値（ページビュー数）だけを記録します。',
     'privacy.li5': 'お問い合わせフォーム。フォームから送ったメッセージ・送信元のページ・ブラウザの言語・任意で入力したメールアドレスは、サイトの運営者だけが読める形で保存し、返信のためだけに使います。返信のために入力したメールアドレスは一定期間後に削除します。連絡先を入力しなくても送れます。',
     'privacy.h2c': '外部サイトへのリンク',
     'privacy.p2': '韓国税関や還付業者など公式の情報源へリンクすることがあります。リンク先では、そのサイトのプライバシーポリシーが適用されます。',
@@ -46,7 +47,7 @@ window.I18N_PAGES['ja'] = {
     'privacy.p3': 'このサイトは子どもを対象としておらず、子どもから情報を集めることはありません。',
     'privacy.h2e': '変更',
     'privacy.p4': 'この方針を変えたときは、下の日付も合わせて変わります。',
-    'privacy.meta': '最終更新 2026年12月23日 · <a href="contact.html">この方針についての質問</a>'
+    'privacy.meta': '最終更新 2026年12月28日 · <a href="contact.html">この方針についての質問</a>'
   },
   contact: {
     title: 'お問い合わせ — K-Shop Pass',
@@ -123,6 +124,7 @@ window.I18N_PAGES['zh-cn'] = {
     'privacy.li2': '没有账号，也不需要登录。',
     'privacy.li3': '广告。本站今后可能靠广告维持运营，目前免费提供。如果展示广告，Google AdSense 等广告服务可能设置 Cookie 或读取设备标识符，用于选择与衡量广告。你可以在浏览器设置和<a href="https://adssettings.google.com" rel="nofollow noopener noreferrer" target="_blank">Google 广告设置</a>中控制。',
     'privacy.li4': '服务器日志。和任何网站一样，托管方会记录请求：IP 地址、页面、时间、浏览器类型。这些用于安全和统计访问量，不会与你输入的内容关联。',
+    'privacy.li6': '访问统计。页面浏览量使用 Cloudflare Web Analytics 统计。它不使用 Cookie，不保存 IP 地址或个人信息，只记录匿名汇总的浏览量。',
     'privacy.li5': '联系表单。你通过联系表单发送的消息、发送时的页面地址、浏览器语言，以及你选择留下的邮箱地址，会私下保存给网站运营者，仅用于回复你。为回复而留下的邮箱会在一段时期后删除。不留下任何联系方式也可以发送消息。',
     'privacy.h2c': '指向其他网站的链接',
     'privacy.p2': '页面可能链接到韩国关税厅或退税公司等官方来源。一旦点开，适用的是那个网站自己的隐私政策。',
@@ -130,7 +132,7 @@ window.I18N_PAGES['zh-cn'] = {
     'privacy.p3': '本站不面向儿童，也不会故意收集儿童的信息。',
     'privacy.h2e': '变更',
     'privacy.p4': '如果本政策变更，下面的日期也会随之更新。',
-    'privacy.meta': '最后更新 2026年12月23日 · <a href="contact.html">关于本政策的问题</a>'
+    'privacy.meta': '最后更新 2026年12月28日 · <a href="contact.html">关于本政策的问题</a>'
   },
   contact: {
     title: '联系 — K-Shop Pass',
@@ -207,6 +209,7 @@ window.I18N_PAGES['zh-tw'] = {
     'privacy.li2': '沒有帳號，也不需要登入。',
     'privacy.li3': '廣告。本站今後可能靠廣告維持營運，目前免費提供。如果顯示廣告，Google AdSense 等廣告服務可能設定 Cookie 或讀取裝置識別碼，用於選擇與衡量廣告。你可以在瀏覽器設定和<a href="https://adssettings.google.com" rel="nofollow noopener noreferrer" target="_blank">Google 廣告設定</a>中控制。',
     'privacy.li4': '伺服器記錄。和任何網站一樣，主機會記錄請求：IP 位址、頁面、時間、瀏覽器類型。這些用於安全和統計造訪量，不會與你輸入的內容關聯。',
+    'privacy.li6': '造訪統計。頁面瀏覽量使用 Cloudflare Web Analytics 統計。它不使用 Cookie，不儲存 IP 位址或個人資訊，只記錄匿名彙總的瀏覽量。',
     'privacy.li5': '聯絡表單。你透過聯絡表單傳送的訊息、傳送時的頁面網址、瀏覽器語言，以及你選擇留下的電子郵件地址，會私下保存給網站經營者，僅用於回覆你。為回覆而留下的電子郵件會在一段時期後刪除。不留下任何聯絡方式也可以傳送訊息。',
     'privacy.h2c': '指向其他網站的連結',
     'privacy.p2': '頁面可能連結到韓國關稅廳或退稅公司等官方來源。一旦點開，適用的是那個網站自己的隱私政策。',
@@ -214,7 +217,7 @@ window.I18N_PAGES['zh-tw'] = {
     'privacy.p3': '本站不面向兒童，也不會故意收集兒童的資訊。',
     'privacy.h2e': '變更',
     'privacy.p4': '如果本政策變更，下面的日期也會隨之更新。',
-    'privacy.meta': '最後更新 2026年12月23日 · <a href="contact.html">關於本政策的問題</a>'
+    'privacy.meta': '最後更新 2026年12月28日 · <a href="contact.html">關於本政策的問題</a>'
   },
   contact: {
     title: '聯絡 — K-Shop Pass',
@@ -291,6 +294,7 @@ window.I18N_PAGES['vi'] = {
     'privacy.li2': 'Không có tài khoản hay đăng nhập.',
     'privacy.li3': 'Quảng cáo. Trang này có thể được duy trì bằng quảng cáo trong tương lai, hiện tại vẫn miễn phí. Nếu có quảng cáo, các dịch vụ như Google AdSense có thể đặt cookie hoặc đọc mã nhận dạng thiết bị để chọn và đo quảng cáo. Bạn có thể kiểm soát trong cài đặt trình duyệt và trong <a href="https://adssettings.google.com" rel="nofollow noopener noreferrer" target="_blank">cài đặt quảng cáo của Google</a>.',
     'privacy.li4': 'Nhật ký máy chủ. Như mọi website, nhà cung cấp ghi lại các yêu cầu: địa chỉ IP, trang, thời gian, loại trình duyệt. Những dữ liệu này dùng cho an ninh và đếm lượt truy cập, không gắn với những gì bạn nhập.',
+    'privacy.li6': 'Thống kê truy cập. Lượt xem trang được đếm bằng Cloudflare Web Analytics. Công cụ này không dùng cookie, không lưu địa chỉ IP hay thông tin cá nhân, chỉ ghi số lượt xem tổng hợp ẩn danh.',
     'privacy.li5': 'Biểu mẫu liên hệ. Tin nhắn bạn gửi qua biểu mẫu liên hệ, địa chỉ trang, ngôn ngữ trình duyệt và địa chỉ email bạn chọn để lại được lưu riêng cho người vận hành trang và chỉ dùng để trả lời bạn. Email để lại để nhận trả lời sẽ bị xóa sau một thời gian. Bạn có thể gửi tin nhắn mà không để lại thông tin liên hệ nào.',
     'privacy.h2c': 'Liên kết đến trang khác',
     'privacy.p2': 'Các trang có thể liên kết đến nguồn chính thức như Hải quan Hàn Quốc hay một đại lý hoàn thuế. Khi bạn theo một liên kết, chính sách riêng tư của trang đó sẽ áp dụng.',
@@ -298,7 +302,7 @@ window.I18N_PAGES['vi'] = {
     'privacy.p3': 'Trang này không hướng đến trẻ em và không cố ý thu thập thông tin từ trẻ em.',
     'privacy.h2e': 'Thay đổi',
     'privacy.p4': 'Nếu chính sách này thay đổi, ngày bên dưới cũng đổi theo.',
-    'privacy.meta': 'Cập nhật lần cuối 23/12/2026 · <a href="contact.html">Câu hỏi về chính sách này</a>'
+    'privacy.meta': 'Cập nhật lần cuối 28/12/2026 · <a href="contact.html">Câu hỏi về chính sách này</a>'
   },
   contact: {
     title: 'Liên hệ — K-Shop Pass',
@@ -375,6 +379,7 @@ window.I18N_PAGES['id'] = {
     'privacy.li2': 'Tidak ada akun atau masuk.',
     'privacy.li3': 'Iklan. Situs ini mungkin didukung iklan di masa depan dan untuk sekarang gratis digunakan. Jika iklan ditampilkan, layanan seperti Google AdSense dapat memasang cookie atau membaca pengenal perangkat untuk memilih dan mengukur iklan. Anda dapat mengaturnya di pengaturan browser dan di <a href="https://adssettings.google.com" rel="nofollow noopener noreferrer" target="_blank">pengaturan iklan Google</a>.',
     'privacy.li4': 'Log server. Seperti situs lain, penyedia mencatat permintaan: alamat IP, halaman, waktu, jenis browser. Ini dipakai untuk keamanan dan menghitung kunjungan, tidak dikaitkan dengan yang Anda ketik.',
+    'privacy.li6': 'Statistik kunjungan. Jumlah tampilan halaman dihitung dengan Cloudflare Web Analytics. Layanan ini tidak memakai cookie, tidak menyimpan alamat IP atau data pribadi, dan hanya mencatat jumlah kunjungan agregat secara anonim.',
     'privacy.li5': 'Formulir kontak. Pesan yang Anda kirim melalui formulir kontak, alamat halaman, bahasa browser, dan alamat email yang Anda pilih untuk dicantumkan disimpan secara pribadi untuk pengelola situs dan hanya dipakai untuk membalas Anda. Alamat email yang dicantumkan untuk balasan dihapus setelah jangka waktu tertentu. Anda bisa mengirim pesan tanpa mencantumkan kontak apa pun.',
     'privacy.h2c': 'Tautan ke situs lain',
     'privacy.p2': 'Halaman di sini dapat menautkan sumber resmi seperti Korea Customs Service atau operator refund. Setelah Anda mengikuti tautan, kebijakan privasi situs itu yang berlaku.',
@@ -382,7 +387,7 @@ window.I18N_PAGES['id'] = {
     'privacy.p3': 'Situs ini tidak ditujukan untuk anak-anak dan tidak dengan sengaja mengumpulkan informasi dari anak-anak.',
     'privacy.h2e': 'Perubahan',
     'privacy.p4': 'Jika kebijakan ini berubah, tanggal di bawah ikut berubah.',
-    'privacy.meta': 'Terakhir diperbarui 23 Desember 2026 · <a href="contact.html">Pertanyaan tentang kebijakan ini</a>'
+    'privacy.meta': 'Terakhir diperbarui 28 Desember 2026 · <a href="contact.html">Pertanyaan tentang kebijakan ini</a>'
   },
   contact: {
     title: 'Kontak — K-Shop Pass',
@@ -459,6 +464,7 @@ window.I18N_PAGES['th'] = {
     'privacy.li2': 'ไม่มีบัญชีหรือการเข้าสู่ระบบ',
     'privacy.li3': 'โฆษณา เว็บนี้อาจอยู่ได้ด้วยโฆษณาในอนาคต และตอนนี้ให้บริการฟรี หากมีโฆษณา บริการอย่าง Google AdSense อาจตั้งคุกกี้หรืออ่านตัวระบุอุปกรณ์เพื่อเลือกและวัดผลโฆษณา คุณควบคุมได้ในการตั้งค่าเบราว์เซอร์และ<a href="https://adssettings.google.com" rel="nofollow noopener noreferrer" target="_blank">การตั้งค่าโฆษณาของ Google</a>',
     'privacy.li4': 'บันทึกเซิร์ฟเวอร์ เช่นเดียวกับเว็บอื่น โฮสต์บันทึกคำขอ: IP, หน้า, เวลา, ชนิดเบราว์เซอร์ ใช้เพื่อความปลอดภัยและนับการเข้าชม ไม่ผูกกับสิ่งที่คุณพิมพ์',
+    'privacy.li6': 'สถิติการเข้าชม จำนวนการดูหน้าเว็บนับด้วย Cloudflare Web Analytics ซึ่งไม่ใช้คุกกี้ ไม่บันทึกที่อยู่ IP หรือข้อมูลส่วนบุคคล และบันทึกเฉพาะจำนวนการเข้าชมแบบรวมที่ไม่ระบุตัวตน',
     'privacy.li5': 'แบบฟอร์มติดต่อ ข้อความที่คุณส่งผ่านแบบฟอร์มติดต่อ ที่อยู่หน้า ภาษาของเบราว์เซอร์ และอีเมลที่คุณเลือกจะให้ไว้ จะถูกเก็บเป็นความลับสำหรับผู้ดูแลเว็บและใช้เพื่อตอบคุณเท่านั้น อีเมลที่ให้ไว้เพื่อรับคำตอบจะถูกลบภายในระยะเวลาที่กำหนด คุณส่งข้อความโดยไม่ให้ข้อมูลติดต่อใด ๆ ได้',
     'privacy.h2c': 'ลิงก์ไปเว็บอื่น',
     'privacy.p2': 'หน้าต่าง ๆ อาจลิงก์ไปยังแหล่งทางการ เช่น ศุลกากรเกาหลี หรือผู้ให้บริการคืนภาษี เมื่อคุณไปตามลิงก์ นโยบายความเป็นส่วนตัวของเว็บนั้นจะใช้บังคับ',
@@ -466,7 +472,7 @@ window.I18N_PAGES['th'] = {
     'privacy.p3': 'เว็บนี้ไม่ได้มุ่งที่เด็ก และไม่เก็บข้อมูลจากเด็กโดยเจตนา',
     'privacy.h2e': 'การเปลี่ยนแปลง',
     'privacy.p4': 'หากนโยบายนี้เปลี่ยน วันที่ด้านล่างจะเปลี่ยนตาม',
-    'privacy.meta': 'อัปเดตล่าสุด 23 ธันวาคม 2026 · <a href="contact.html">คำถามเกี่ยวกับนโยบายนี้</a>'
+    'privacy.meta': 'อัปเดตล่าสุด 28 ธันวาคม 2026 · <a href="contact.html">คำถามเกี่ยวกับนโยบายนี้</a>'
   },
   contact: {
     title: 'ติดต่อ — K-Shop Pass',

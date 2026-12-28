@@ -6,7 +6,7 @@
 - 빌드 도구 없음. 파일을 열면 그대로 동작합니다(서버 불필요). 언어 파일만 `assets/js/i18n/`에서 필요할 때 불러옵니다.
 - 2026-12-28: 하단 자매 서비스 배너를 **LingoQR**(링고QR) 공식 CI로 교체(이동 링크는 라이브 `pickscanqr.com` 유지), 전 페이지 상단 헤더 통일(첫 메뉴 `Tax refund`·언어 드롭다운), 3개 탭 결과는 핵심 숫자만 크게 + 상세는 `<details>` 접기.
 - 2026-12-28 (v3 추가 개편 5종): ① 환급 큰 숫자 아래 **핵심 조건 1줄 고정**(`₩15,000+ per receipt · Instant refund under ₩1M (₩5M trip total)`) + 실시간 **경고 띠**(15,000 미만 / 결제 시 100만 이상→원클릭 `공항·시내로 전환` / 500만 초과 총한도) ② **매일 자동 환율** — `assets/data/fx.json`(무료·무키 `open.er-api.com`)을 클라이언트가 읽고 실패 시 `app.js`의 `FX_BUILTIN` 폴백, GitHub Actions `.github/workflows/update-fx.yml`이 매일 09:15 KST 자동 갱신(`scripts/update_fx.py`). 환율 기준일이 `fx.json` 날짜로 자동 표시 ③ 환급 탭 **`Show to cashier`** 버튼 → 한국어 큰 글씨 모달(즉시 환급 / 공항·시내 문구 전환, Esc·배경·닫기 지원) ④ `/en/` 중복 주소 정리 — 영어 정본은 `/`, `/en/`은 canonical→`/`인 진입 페이지로 두고 sitemap에서 제외 ⑤ 전 페이지 푸터 **비공식 안내 + VisitKorea 공식 링크 + 기준일**, LingoQR 배너에 `By the same maker` 표기.
-- 방문자 수 측정: 2026-12-28 기준 **미연결**. GitHub Pages 정적 호스팅에는 토큰·계정 없이 동작하는 자체 카운터가 없고, Cloudflare Web Analytics(쿠키 없음, 무료) 사이트 토큰 또는 GA4 측정 ID를 받으면 `index.html` head 한 곳에 스니펫을 넣어 연결합니다(`privacy.html`의 서버 로그·집계 문구와 맞는 쿠키리스 방식 우선).
+- 방문자 수 측정: 2026-12-28 **연결 완료** — Cloudflare Web Analytics(쿠키 없음·개인정보/IP 저장 안 함, 토큰 끝자리 `151d`). 공개 HTML 88개 전부(루트 4쪽 · 7개 언어 진입 페이지 · 가이드 전편·허브)의 `</head>` 앞에 스니펫이 있고, `work/build_guides.py`·`work/build_lang_pages.py` 템플릿에도 들어 있어 앞으로 공개되는 글·페이지에 자동 포함됩니다. 로컬 미리보기(`localhost`·`127.0.0.1`·`::1`)에서는 비콘을 보내지 않는 가드를 두었고, `privacy.html` 7개 언어에 Cloudflare Web Analytics 문구를 반영했습니다.
 - 브랜드: **K-Shop Pass** — 잉크 `#0B1220`, 틸 `#0D9488`, 코랄 `#F43F5E`. 승인된 시안 `work/design-v2-preview.html`의 편집 디자인(여행 패스 티켓, 2단 계산 카드, 모노 번호)을 3개 계산기·가이드·서브페이지 전체에 적용했습니다.
 
 ## 구조
