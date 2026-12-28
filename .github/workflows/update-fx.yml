@@ -1,0 +1,64 @@
+name: Update daily exchange rates
+
+on:
+  schedule:
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-fx
+  cancel-in-progress: false
+
+jobs:
+  update-fx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch today's rates
+        run: python3 scripts/update_fx.py
+
+      - name: Check the files still parse
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          fx = json.loads(pathlib.Path('assets/data/fx.json').read_text(encoding='utf-8'))
+          assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', fx['date']), fx['date']
+          assert all(fx['rates'][c] > 0 for c in ('USD', 'JPY', 'CNY', 'TWD', 'HKD')), fx['rates']
+          app = pathlib.Path('assets/js/app.js').read_text(encoding='utf-8')
+          assert fx['date'] in app and str(fx['rates']['USD']) in app
+          print('fx ok', fx['date'], fx['rates'])
+          PY
+
+      - name: Commit and push when something changed
+        run: |
+          if git diff --quiet -- assets/data/fx.json assets/js/app.js; then
+            echo "Rates unchanged today — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/fx.json assets/js/app.js
+          git commit -m "chore(fx): daily exchange rates $(date -u +%F)"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "pushed"; exit 0
+            fi
+            echo "push rejected, retry $i"; sleep 5
+            git pull --rebase --autostash origin main || true
+          done
+          echo "could not push after 3 tries" >&2
+          exit 1
