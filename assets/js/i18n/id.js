@@ -58,8 +58,10 @@
     't1.airport': 'Bandara atau pusat kota',
     't1.airportSub': 'Antre di konter bandara atau pusat kota.',
     't1.cond': 'Syarat refund: minimal ₩15,000 untuk satu kali pembelian di satu toko · bawa barang keluar negeri dalam 3 bulan setelah pembelian · hanya toko mitra refund.',
+    't1.quickCond': 'Perkiraan · Min. ₩15.000 per struk · Refund instan di bawah ₩1.000.000 (total ₩5.000.000 per perjalanan)',
+    't1.cashierBtn': 'Tunjukkan ke kasir',
     't1.currency': 'Tampilkan dalam mata uang Anda',
-    't1.rateFoot': 'Kurs referensi 17 Des 2026. Ketik kurs yang ditampilkan bank atau aplikasi kartu Anda hari ini.',
+    't1.rateFoot': 'Kurs referensi per {date}. Ketik kurs hari ini dari aplikasi bank atau kartu Anda.',
     't1.resLabel': 'Perkiraan refund',
     't3.eachPerson': 'Bayar per orang',
     't3.seeDetails': 'Lihat perhitungan',
@@ -130,14 +132,18 @@
     'promo.t': 'Tanyakan LingoQR ke staf toko!',
     'promo.d': 'Baca label dan harga berbahasa Korea dalam bahasa Anda dengan satu QR. Tunjukkan halaman ini ke staf.',
     'promo.cta': 'Tunjukkan ke staf →',
-
+    'promo.maker': 'Karya pembuat yang sama · alat gratis kami',
+    'cashier.k': 'Tunjukkan layar ini ke kasir',
+    'cashier.close': 'Tutup',
     'footer.desc': 'Tiga kalkulator untuk belanja di Korea: berapa refund pajaknya, ukuran mana yang dicoba, berapa tagihannya. Tanpa pendaftaran, dan yang Anda ketik tidak dikirim ke mana pun.',
     'footer.note1': 'Hanya perkiraan. Tabel refund, batas, dan kurs berubah; struk yang Anda terima di konter yang menentukan.',
-    'footer.note2': '© 2026 K-Shop Pass · Aturan diperiksa 23 Desember 2026'
+    'footer.note2': '© 2026 K-Shop Pass · Aturan diperiksa 23 Desember 2026',
+    'footer.unofficial': 'Panduan tidak resmi, tidak berafiliasi dengan pemerintah Korea, VisitKorea, atau penyelenggara refund pajak · Sumber resmi: <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765" target="_blank" rel="noopener noreferrer">Panduan Refund Pajak VisitKorea</a> · Aturan dicek 23 Desember 2026'
   },
 
   msg: {
     rateHint: 'KRW per 1 {cur}',
+    rateFoot: 'Kurs referensi per {date}. Ketik kurs hari ini dari aplikasi bank atau kartu Anda.',
     footInstant: 'Di bawah ₩1,000,000 per pembelian. Tunjukkan paspor di kasir.',
     footAirport: 'Bandara tanpa batas atas. Konter pusat kota mengembalikan hingga ₩6,000,000 per struk dan menahan sekitar 110% refund di kartu Anda sampai Anda keluar dari Korea.',
     sub: '{home} · {pct} dari yang Anda bayar',
@@ -149,6 +155,10 @@
     'statusInstant': 'Langsung dipotong saat bayar di kasir',
     bandUp: '₩6,000,000 ke atas',
     typeFirst: 'Ketik angka yang tercetak di struk untuk melihat berapa yang kembali.',
+    'warnMin': 'Struk di bawah ₩15.000, jadi tidak memenuhi syarat refund pajak.',
+    'warnCap': 'Mulai ₩1.000.000 tidak bisa refund instan di kasir · gunakan konter refund di bandara atau pusat kota.',
+    'warnTotal': 'Refund instan dibatasi total ₩5.000.000 selama perjalanan (konter pusat kota hingga ₩6.000.000 per struk; bandara tanpa batas).',
+    'warnSwitch': 'Ganti ke bandara / pusat kota',
     belowMin: 'Struk di bawah ₩15,000 tidak dapat refund. Tambah {gap} untuk mencapai ₩15,000 dan Anda mendapat {refund}.',
     instantOver: 'Mulai ₩1,000,000 kasir tidak bisa merefund — klaim di bandara atau konter pusat kota. Jumlahnya sama.',
     downtownOver: 'Di atas ₩6,000,000 hanya bandara yang menangani; konter pusat kota berhenti di ₩6,000,000 per struk.',

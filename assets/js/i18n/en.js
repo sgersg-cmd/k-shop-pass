@@ -8,6 +8,7 @@
   },
   msg: {
     rateHint: 'KRW per 1 {cur}',
+    rateFoot: 'Reference rate as of {date}. Type today’s rate from your bank or card app.',
     footInstant: 'Under ₩1,000,000 per purchase. Show your passport at checkout.',
     footAirport: 'No cap at the airport. A downtown counter refunds up to ₩6,000,000 per receipt and holds about 110% of the refund on your card until you leave.',
     sub: '{home} · {pct} of what you paid',
@@ -20,6 +21,10 @@
     bandUp: '₩6,000,000 and up',
     typeFirst: 'Type the number printed on your receipt to see what comes back.',
     belowMin: 'A receipt under ₩15,000 gets no refund. Add {gap} to reach ₩15,000 and you get {refund} back.',
+    warnMin: 'This receipt is under ₩15,000, so it isn’t eligible for a tax refund.',
+    warnCap: '₩1,000,000 or more can’t be refunded instantly at checkout · use the airport or a downtown refund counter.',
+    warnTotal: 'Instant refunds are capped at ₩5,000,000 total during your stay (downtown counter up to ₩6,000,000 per receipt; no limit at the airport).',
+    warnSwitch: 'Switch to airport / downtown',
     instantOver: 'At ₩1,000,000 or more, checkout can’t refund it — claim at the airport or a downtown counter instead. The amount is the same.',
     downtownOver: 'Above ₩6,000,000 only the airport handles it; a downtown counter stops at ₩6,000,000 per receipt.',
     nextStep: 'Spend {gap} more and the refund rises to {refund} (+{diff}).',

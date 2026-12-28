@@ -58,8 +58,10 @@
     't1.airport': 'Sân bay hoặc trung tâm',
     't1.airportSub': 'Xếp hàng tại quầy hoàn thuế ở sân bay hoặc trung tâm.',
     't1.cond': 'Điều kiện hoàn thuế: từ ₩15,000 trở lên cho một lần mua tại một cửa hàng · mang hàng ra nước ngoài trong vòng 3 tháng sau khi mua · chỉ cửa hàng có tham gia hoàn thuế.',
+    't1.quickCond': 'Ước tính · Từ 15.000₩ mỗi hóa đơn · Hoàn ngay dưới 1.000.000₩ (tổng 5.000.000₩ cả chuyến)',
+    't1.cashierBtn': 'Đưa nhân viên xem',
     't1.currency': 'Xem bằng tiền của bạn',
-    't1.rateFoot': 'Tỷ giá tham khảo ngày 17/12/2026. Hãy nhập tỷ giá mà ngân hàng hoặc ứng dụng thẻ của bạn hiển thị hôm nay.',
+    't1.rateFoot': 'Tỷ giá tham khảo ngày {date}. Có thể nhập tỷ giá hôm nay từ ứng dụng ngân hàng hoặc thẻ.',
     't1.resLabel': 'Tiền hoàn ước tính',
     't3.eachPerson': 'Mỗi người trả',
     't3.seeDetails': 'Xem cách tính',
@@ -132,14 +134,18 @@
     'promo.t': 'Hỏi nhân viên về LingoQR!',
     'promo.d': 'Quét một mã QR là đọc được nhãn và giá tiếng Hàn bằng ngôn ngữ của bạn. Hãy cho nhân viên xem trang này.',
     'promo.cta': 'Cho nhân viên xem →',
-
+    'promo.maker': 'Cùng nhà phát triển · công cụ miễn phí của chúng tôi',
+    'cashier.k': 'Đưa màn hình này cho nhân viên xem',
+    'cashier.close': 'Đóng',
     'footer.desc': 'Ba máy tính cho việc mua sắm ở Hàn Quốc: hoàn thuế bao nhiêu, thử size nào, hóa đơn còn bao nhiêu. Không cần đăng ký, và không có gì bạn nhập được gửi đi.',
     'footer.note1': 'Chỉ là ước tính. Bảng hoàn thuế, hạn mức và tỷ giá đều thay đổi; hóa đơn bạn nhận ở quầy mới là con số quyết định.',
-    'footer.note2': '© 2026 K-Shop Pass · Quy định kiểm tra 23/12/2026'
+    'footer.note2': '© 2026 K-Shop Pass · Quy định kiểm tra 23/12/2026',
+    'footer.unofficial': 'Hướng dẫn không chính thức, không liên kết với chính phủ Hàn Quốc, VisitKorea hay các đơn vị hoàn thuế · Nguồn chính thức: <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765" target="_blank" rel="noopener noreferrer">Hướng dẫn hoàn thuế VisitKorea</a> · Quy định cập nhật 23/12/2026'
   },
 
   msg: {
     rateHint: 'KRW cho 1 {cur}',
+    rateFoot: 'Tỷ giá tham khảo ngày {date}. Có thể nhập tỷ giá hôm nay từ ứng dụng ngân hàng hoặc thẻ.',
     footInstant: 'Dưới ₩1,000,000 mỗi lần mua. Xuất trình hộ chiếu tại quầy.',
     footAirport: 'Sân bay không có hạn mức. Quầy trung tâm hoàn tối đa ₩6,000,000 mỗi hóa đơn và giữ khoảng 110% tiền hoàn trên thẻ của bạn cho đến khi bạn rời đi.',
     sub: '{home} · {pct} trên số bạn đã trả',
@@ -151,6 +157,10 @@
     'statusInstant': 'Được giảm ngay khi thanh toán',
     bandUp: '₩6,000,000 trở lên',
     typeFirst: 'Nhập con số in trên hóa đơn để xem bạn được trả lại bao nhiêu.',
+    'warnMin': 'Hóa đơn dưới 15.000₩ nên không thuộc diện hoàn thuế.',
+    'warnCap': 'Từ 1.000.000₩ trở lên không thể hoàn ngay tại quầy · hãy dùng quầy hoàn thuế ở sân bay hoặc trong thành phố.',
+    'warnTotal': 'Hoàn thuế tức thì có hạn mức tổng 5.000.000₩ trong cả chuyến đi (quầy trong thành phố tối đa 6.000.000₩ mỗi hóa đơn; sân bay không giới hạn).',
+    'warnSwitch': 'Chuyển sang sân bay / trong thành phố',
     belowMin: 'Hóa đơn dưới ₩15,000 không được hoàn. Thêm {gap} để đủ ₩15,000 và bạn được hoàn {refund}.',
     instantOver: 'Từ ₩1,000,000 trở lên quầy không hoàn được — hãy nhận ở sân bay hoặc quầy trung tâm. Số tiền vẫn như vậy.',
     downtownOver: 'Trên ₩6,000,000 chỉ sân bay xử lý; quầy trung tâm dừng ở ₩6,000,000 mỗi hóa đơn.',

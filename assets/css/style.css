@@ -753,3 +753,83 @@ body.home .guides{padding:22px 0 0}
   .fold > .guide{padding:4px 14px 16px}
   .fold-t{font-size:12.5px}
 }
+
+/* ==========================================================================
+   v3 (2026-12-28): quick limit line, live warning band, show-to-cashier card,
+   "By the same maker" note in the LingoQR banner, unofficial footer line.
+   ========================================================================== */
+
+/* one always-visible line of core rules right under the refund number */
+.res-quick{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--muted);font-weight:500;letter-spacing:-.005em}
+
+/* live warning band (below ₩15,000 · ₩1M instant cap · ₩5M trip total) */
+.warn-band{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin:10px 0 0;padding:9px 12px;border:1px solid #FDE68A;border-radius:6px;background:#FFFBEB;
+  color:#92400E;font-size:11.5px;line-height:1.55;
+}
+.warn-band[data-kind="cap"],.warn-band[data-kind="total"]{border-color:#FECDD3;background:var(--coral-soft);color:#9F1239}
+.warn-text{margin:0;flex:1 1 180px;min-width:0;font-weight:600}
+.warn-btn{
+  flex:none;border:1px solid #9F1239;background:#fff;color:#9F1239;border-radius:999px;
+  padding:5px 11px;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap;transition:.14s;
+}
+.warn-btn:hover{background:#9F1239;color:#fff}
+.warn-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* show-to-cashier button inside the refund result */
+.cashier-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 0;
+  padding:11px 16px;border:1px solid var(--teal);border-radius:999px;background:var(--teal);color:#fff;
+  font-size:12.5px;font-weight:700;letter-spacing:-.01em;transition:.14s;text-align:center;
+}
+.cashier-btn:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.cashier-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cb-ko{
+  font-family:var(--cjk);font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;
+  background:rgba(255,255,255,.2);white-space:nowrap;flex:none;
+}
+.cb-arrow{flex:none}
+
+/* full-screen modal for the cashier (Korean sentences) */
+html.modal-open,html.modal-open body{overflow:hidden}
+.cashier-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+.cashier-backdrop{position:absolute;inset:0;background:rgba(11,18,32,.64)}
+.cashier-card{
+  position:relative;width:100%;max-width:440px;max-height:calc(100vh - 36px);overflow:auto;
+  background:#fff;border-radius:18px;padding:26px 24px 22px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  box-shadow:0 30px 60px -24px rgba(11,18,32,.55),0 2px 8px rgba(11,18,32,.12);
+}
+.cashier-card:focus{outline:none}
+.cashier-k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0}
+.cashier-main{
+  font-family:var(--cjk);font-size:clamp(24px,6.2vw,33px);font-weight:800;letter-spacing:-.03em;
+  line-height:1.38;color:var(--ink);margin:8px 0 0;word-break:keep-all;overflow-wrap:normal;
+}
+.cashier-main span{word-break:keep-all;overflow-wrap:normal}
+.cashier-sub{font-family:var(--cjk);font-size:17px;font-weight:700;color:var(--ink2);line-height:1.5;margin:8px 0 0;word-break:keep-all}
+.cashier-amt{font-size:30px;font-weight:800;letter-spacing:-.035em;color:var(--teal);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.cashier-close{
+  margin-top:14px;width:100%;padding:12px 16px;border:1px solid var(--ink);border-radius:999px;
+  background:var(--ink);color:#fff;font-size:13px;font-weight:700;transition:.14s;
+}
+.cashier-close:hover{background:var(--teal);border-color:var(--teal)}
+.cashier-close:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* small maker credit inside the LingoQR banner */
+.promo-maker{font-size:10px;line-height:1.4;color:var(--mute2);letter-spacing:.005em;margin-top:2px}
+
+/* unofficial notice + official source in the footer */
+.footer-unofficial{flex-basis:100%;max-width:none!important}
+.footer-unofficial a{color:var(--teal-d);border-bottom:1px solid var(--line2);padding-bottom:1px;font-weight:600}
+.footer-unofficial a:hover{border-color:var(--teal)}
+
+@media (max-width:560px){
+  .warn-band{flex-direction:column;align-items:stretch}
+  .warn-btn{white-space:normal;text-align:center}
+  .res-quick{font-size:10.5px}
+  .cashier-card{padding:22px 18px 18px;border-radius:16px}
+  .cashier-sub{font-size:15.5px}
+  .cashier-amt{font-size:26px}
+}

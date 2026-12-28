@@ -39,12 +39,22 @@
     return Number.isInteger(n) ? String(n) : n.toFixed(1);
   }
 
+  /* Daily reference rates (KRW per 1 unit of currency). assets/data/fx.json
+     is refreshed once a day by .github/workflows/update-fx.yml; the block
+     below is the built-in fallback used offline or when the fetch fails,
+     and the same workflow rewrites it together with fx.json. */
+  /* FX-BUILTIN-START */
+  var FX_BUILTIN = { date: '2026-12-28', source: 'https://open.er-api.com/v6/latest/KRW', rates: { USD: 1333.33, JPY: 8.24, CNY: 199.56, TWD: 40.36, HKD: 170.33 } };
+  /* FX-BUILTIN-END */
+  var FX = { date: FX_BUILTIN.date, rates: FX_BUILTIN.rates };
+  var FX_URL = 'assets/data/fx.json';
+
   var CURINFO = {
-    USD: { prefix: '$', dec: 2, ref: 1353 },
-    JPY: { prefix: '¥', dec: 0, ref: 8.35 },
-    CNY: { prefix: 'CN¥', dec: 2, ref: 200.56 },
-    TWD: { prefix: 'NT$', dec: 0, ref: 40.51 },
-    HKD: { prefix: 'HK$', dec: 0, ref: 171.28 }
+    USD: { prefix: '$', dec: 2, ref: FX.rates.USD },
+    JPY: { prefix: '¥', dec: 0, ref: FX.rates.JPY },
+    CNY: { prefix: 'CN¥', dec: 2, ref: FX.rates.CNY },
+    TWD: { prefix: 'NT$', dec: 0, ref: FX.rates.TWD },
+    HKD: { prefix: 'HK$', dec: 0, ref: FX.rates.HKD }
   };
 
   function money(cur, amountKRW, rate) {
@@ -88,6 +98,67 @@
 
   function packOf(lang) {
     return (window.I18N && window.I18N[lang]) || null;
+  }
+
+  /* Text of a static UI key in the language on screen (English is the HTML). */
+  function uiText(key) {
+    var pack = packOf(LANG);
+    var enPack = packOf('en');
+    if (pack && pack.ui && pack.ui[key] != null) return pack.ui[key];
+    if (enPack && enPack.ui && enPack.ui[key] != null) return enPack.ui[key];
+    return (EN.ui && EN.ui[key]) || '';
+  }
+
+  /* "Reference rate as of YYYY-MM-DD" — the date comes from fx.json (or the
+     built-in fallback), never from a hard-coded sentence. */
+  function updateRateFoot() {
+    var text = msg('rateFoot', { date: FX.date });
+    if (!text) return;
+    ['#r-rate-foot', '#d-rate-foot'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) el.innerHTML = text;
+    });
+  }
+
+  function validFx(d) {
+    if (!d || typeof d !== 'object' || !d.rates) return false;
+    if (typeof d.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return false;
+    return ['USD', 'JPY', 'CNY', 'TWD', 'HKD'].every(function (k) {
+      var v = Number(d.rates[k]);
+      return isFinite(v) && v > 0;
+    });
+  }
+
+  function applyFx(d) {
+    var prev = {};
+    Object.keys(CURINFO).forEach(function (k) { prev[k] = CURINFO[k].ref; });
+    FX = { date: d.date, rates: d.rates };
+    Object.keys(CURINFO).forEach(function (k) {
+      CURINFO[k].ref = Math.round(Number(d.rates[k]) * 100) / 100;
+    });
+    /* keep a rate the visitor typed by hand; replace only an untouched box */
+    ['r', 'd'].forEach(function (p) {
+      var el = $('#' + p + '-rate');
+      if (!el) return;
+      var curEl = $('input[name="' + p + '-cur"]:checked');
+      var cur = curEl ? curEl.value : 'USD';
+      if (!CURINFO[cur]) return;
+      var shown = String(el.value || '').replace(/,/g, '').trim();
+      if (shown === '' || Number(shown) === Number(prev[cur])) el.value = String(CURINFO[cur].ref);
+    });
+    updateRateFoot();
+    renderAll();
+    document.documentElement.setAttribute('data-fx-loaded', d.date);
+  }
+
+  function loadFx() {
+    if (typeof fetch !== 'function') return;
+    try {
+      fetch(ASSET_BASE + FX_URL, { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (validFx(d)) applyFx(d); })
+        .catch(function () { /* offline or file:// — built-in rates stay */ });
+    } catch (e) { /* fetch blocked — built-in rates stay */ }
   }
 
   function loadPack(lang) {
@@ -142,6 +213,7 @@
     $$('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
       if (key === 'lang.menu') return;  /* the listbox header follows the menu, not the page */
+      if (key === 't1.rateFoot') return;  /* filled with the live fx date in updateRateFoot() */
       var value;
       if (pack.ui && pack.ui[key] != null) value = pack.ui[key];
       else if (pagePack && pagePack[key] != null) value = pagePack[key];
@@ -180,6 +252,7 @@
     }
 
     setLangButton();
+    updateRateFoot();
 
     $$('#langMenu li[role="option"]').forEach(function (li) {
       li.setAttribute('aria-selected', li.getAttribute('data-lang') === LANG ? 'true' : 'false');
@@ -307,6 +380,7 @@
 
   var MIN_PURCHASE = 15000;
   var INSTANT_CAP = 1000000;
+  var TOTAL_CAP = 5000000;
   var DOWNTOWN_CAP = 6000000;
   var FLAT_FROM = 6000000;
 
@@ -390,6 +464,10 @@
     var hint = $('#r-rate-hint');
     if (hint) hint.textContent = msg('rateHint', { cur: cur });
 
+    /* live limit warning band + cashier screen follow the inputs */
+    updateRefundWarn(price, method);
+    updateCashier(price, method);
+
     /* insight */
     var box = $('#r-insight');
     if (box) {
@@ -433,6 +511,71 @@
       box.classList.toggle('is-warn', warn);
       box.hidden = !text;
     }
+  }
+
+  /* Dynamic warning band under the refund headline:
+       receipt < ₩15,000            → not eligible
+       receipt > ₩5,000,000         → trip total cap for instant refunds
+       instant and >= ₩1,000,000    → cannot be refunded at checkout (+ switch button) */
+  function updateRefundWarn(price, method) {
+    var band = $('#r-warn');
+    if (!band) return;
+    var textEl = $('#r-warn-text');
+    var btn = $('#r-warn-switch');
+    var text = '';
+    var kind = 'none';
+    var showBtn = false;
+
+    if (price > 0 && price < MIN_PURCHASE) {
+      kind = 'min';
+      text = msg('warnMin');
+    } else if (price > TOTAL_CAP) {
+      kind = 'total';
+      text = msg('warnTotal');
+    } else if (method === 'instant' && price >= INSTANT_CAP) {
+      kind = 'cap';
+      text = msg('warnCap');
+      showBtn = true;
+    }
+
+    band.hidden = !text;
+    band.className = 'warn-band' + (text ? ' is-warn' : '');
+    band.setAttribute('data-kind', kind);
+    if (textEl) textEl.textContent = text;
+    if (btn) {
+      btn.hidden = !showBtn;
+      btn.textContent = msg('warnSwitch');
+    }
+  }
+
+  /* Full-screen "Show to cashier" card — Korean sentences the staff reads. */
+  function updateCashier(price, method) {
+    var inst = $('#cashier-say-instant');
+    var doc = $('#cashier-say-doc');
+    var isInstant = method === 'instant';
+    if (inst) inst.hidden = !isInstant;
+    if (doc) doc.hidden = isInstant;
+    var amt = $('#cashier-amt');
+    if (amt) amt.textContent = price > 0 ? krw(price) : '';
+  }
+
+  var cashierModal = null;
+  var cashierLastFocus = null;
+
+  function openCashier() {
+    if (!cashierModal) return;
+    cashierLastFocus = document.activeElement;
+    cashierModal.hidden = false;
+    document.documentElement.classList.add('modal-open');
+    var closeBtn = $('#cashier-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeCashier() {
+    if (!cashierModal || cashierModal.hidden) return;
+    cashierModal.hidden = true;
+    document.documentElement.classList.remove('modal-open');
+    if (cashierLastFocus && cashierLastFocus.focus) cashierLastFocus.focus();
   }
 
   /* ================================================================
@@ -892,9 +1035,9 @@
      ================================================================ */
 
   var DEFAULTS = {
-    refund: { 'r-price': '100,000', 'r-rate': '1353', method: 'instant', cur: 'USD' },
+    refund: { 'r-price': '100,000', method: 'instant', cur: 'USD' },
     sizes: { 's-size': '250', cat: 'shoes' },
-    discount: { 'd-price': '30,000', 'd-disc': '10', 'd-rate': '1353', 'd-split': '2', vat: false, cur: 'USD' }
+    discount: { 'd-price': '30,000', 'd-disc': '10', 'd-split': '2', vat: false, cur: 'USD' }
   };
 
   function setInput(id, value) {
@@ -915,6 +1058,7 @@
       if (m) m.checked = true;
       var c = $('input[name="r-cur"][value="' + d.cur + '"]');
       if (c) c.checked = true;
+      setInput('r-rate', String(CURINFO[d.cur].ref));
     }
     if (name === 'sizes') {
       var cat = $('input[name="s-cat"][value="' + d.cat + '"]');
@@ -925,6 +1069,7 @@
       if (v) v.checked = !!d.vat;
       var dc = $('input[name="d-cur"][value="' + d.cur + '"]');
       if (dc) dc.checked = true;
+      setInput('d-rate', String(CURINFO[d.cur].ref));
     }
     renderAll();
   }
@@ -1152,6 +1297,31 @@
   function boot() {
     captureEnglish();
 
+    /* Show-to-cashier card: open from the refund panel, close with the
+       button, the backdrop or Esc. Pure client side, nothing leaves the page. */
+    cashierModal = $('#cashierModal');
+    var cashierBtn = $('#r-cashier');
+    if (cashierBtn && cashierModal) {
+      cashierBtn.addEventListener('click', openCashier);
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('[data-cashier-close]')) closeCashier();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !cashierModal.hidden) closeCashier();
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var sw = e.target && e.target.closest ? e.target.closest('#r-warn-switch') : null;
+      if (sw) {
+        var air = $('input[name="r-method"][value="airport"]');
+        if (air) {
+          air.checked = true;
+          renderAll();
+          air.focus();
+        }
+      }
+    });
+
     $$('input[data-money]').forEach(attachMoneyFormat);
     $$('input[data-percent]').forEach(attachPercentFilter);
     $$('input[data-rate]').forEach(attachRateFilter);
@@ -1213,6 +1383,7 @@
     }
 
     initContactForm();
+    loadFx();
   }
 
   if (document.readyState === 'loading') {

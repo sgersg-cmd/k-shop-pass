@@ -278,7 +278,7 @@
                     <label><input type="radio" name="r-cur" value="TWD"><span>TWD</span></label>
                     <label><input type="radio" name="r-cur" value="HKD"><span>HKD</span></label>
                   </div>
-                  <div class="rate"><input id="r-rate" type="text" inputmode="decimal" value="1353" data-rate aria-label="Exchange rate"><span class="u">KRW</span></div>
+                  <div class="rate"><input id="r-rate" type="text" inputmode="decimal" value="1333.33" data-rate aria-label="Exchange rate"><span class="u">KRW</span></div>
                 </div>
               </div>
 
@@ -288,7 +288,13 @@
             <aside class="res" aria-label="Tax refund estimate">
               <div class="res-top"><span class="lb" data-i18n="t1.resLabel">Estimated refund</span><span class="tag" data-i18n="t1.tag">VAT REFUND</span></div>
               <div class="refund" data-result="refund" aria-live="polite"><span class="n" id="r-refund">7,000</span><span class="w">KRW</span></div>
-              <p class="res-sub" id="r-sub">≈ <b>$5.17</b></p>
+              <p class="res-quick" id="r-quick" data-i18n="t1.quickCond">Est. · ₩15,000+ per receipt · Instant refund under ₩1M (₩5M trip total)</p>
+              <p class="res-sub" id="r-sub">≈ <b>$5.25</b></p>
+
+              <div class="warn-band" id="r-warn" role="status" aria-live="polite" hidden>
+                <p class="warn-text" id="r-warn-text"></p>
+                <button type="button" class="warn-btn" id="r-warn-switch" hidden>Switch to airport / downtown</button>
+              </div>
 
               <div class="net">
                 <span class="net-k" data-i18n="t1.net">You actually pay</span>
@@ -296,6 +302,12 @@
               </div>
 
               <p class="res-status" id="r-status">Instant discount at checkout</p>
+
+              <button type="button" class="cashier-btn" id="r-cashier">
+                <span class="cb-ko" lang="ko" aria-hidden="true">텍스 리펀드</span>
+                <span data-i18n="t1.cashierBtn">Show to cashier</span>
+                <span class="cb-arrow" aria-hidden="true">→</span>
+              </button>
 
               <details class="more-details" id="r-details">
                 <summary data-i18n="t1.seeDetails">See breakdown</summary>
@@ -315,7 +327,7 @@
                 <div class="insight" id="r-insight">Spend ₩25,000 more and the refund rises to ₩8,000 (+₩1,000).</div>
                 <p class="foot" id="r-method-foot">Under ₩1,000,000 per purchase. Show your passport at checkout.</p>
                 <p class="foot" id="r-cond" data-i18n="t1.cond">Refund conditions: ₩15,000 or more in one purchase at one store · goods out within 3 months of purchase · refund-partner stores only.</p>
-                <p class="foot" id="r-rate-foot" data-i18n="t1.rateFoot">Reference rate as of 17 December 2026. Type today's rate from your bank or card app.</p>
+                <p class="foot" id="r-rate-foot" data-i18n="t1.rateFoot">Reference rate as of 2026-12-28. Type today's rate from your bank or card app.</p>
               </details>
 
               <div class="res-more">
@@ -464,7 +476,7 @@
                     <label><input type="radio" name="d-cur" value="TWD"><span>TWD</span></label>
                     <label><input type="radio" name="d-cur" value="HKD"><span>HKD</span></label>
                   </div>
-                  <div class="rate"><input id="d-rate" type="text" inputmode="decimal" value="1353" data-rate aria-label="Exchange rate"><span class="u">KRW</span></div>
+                  <div class="rate"><input id="d-rate" type="text" inputmode="decimal" value="1333.33" data-rate aria-label="Exchange rate"><span class="u">KRW</span></div>
                 </div>
               </div>
 
@@ -488,12 +500,12 @@
             <aside class="res" aria-label="Discounted total">
               <div class="res-top"><span class="lb" data-i18n="t3.resLabel">You pay</span><span class="tag" id="d-res-cap">after 10% off</span></div>
               <div class="refund" data-result="discount" aria-live="polite"><span class="n" id="d-total">27,000</span><span class="w">KRW</span></div>
-              <p class="res-sub" id="d-sub">≈ <b>$19.96</b></p>
+              <p class="res-sub" id="d-sub">≈ <b>$20.25</b></p>
               <p class="res-save" id="d-saved">You save ₩3,000</p>
 
               <div class="split" id="d-split-box">
                 <div class="split-k" data-i18n="t3.eachPerson">Each person pays</div>
-                <div class="split-v"><span id="d-each">₩13,500</span><span class="split-home" id="d-each-home">$9.98</span></div>
+                <div class="split-v"><span id="d-each">₩13,500</span><span class="split-home" id="d-each-home">$10.12</span></div>
               </div>
 
               <details class="more-details" id="d-details">
@@ -505,7 +517,7 @@
                   <div class="rw sum"><span class="k" data-i18n="t3.rowTotal">Total</span><span class="v" id="d-row-total">₩27,000</span></div>
                 </div>
                 <div class="insight" id="d-insight">Split 2 ways: ₩13,500 each, about $9.98.</div>
-                <p class="foot" id="d-rate-foot" data-i18n="t1.rateFoot">Reference rate as of 17 December 2026. Type today's rate from your bank or card app.</p>
+                <p class="foot" id="d-rate-foot" data-i18n="t1.rateFoot">Reference rate as of 2026-12-28. Type today's rate from your bank or card app.</p>
               </details>
 
               <div class="res-more">
@@ -794,6 +806,7 @@
           <span class="promo-body">
             <strong data-i18n="promo.t">Ask the store for LingoQR!</strong>
             <span class="promo-d" data-i18n="promo.d">Read Korean labels &amp; prices in your language with one QR. Show this to the staff.</span>
+            <span class="promo-maker" data-i18n="promo.maker">By the same maker · our own free tool</span>
           </span>
           <span class="promo-side">
             <img class="lq-logo" src="assets/img/lingoqr-wordmark.svg" alt="LingoQR" width="309" height="76" loading="lazy" decoding="async">
@@ -823,10 +836,22 @@
     </div>
     <div class="footer-note">
       <p data-i18n="footer.note1">Estimates only. The refund table, limits and exchange rates change; the receipt you are given at the counter is the one that counts.</p>
+      <p class="footer-unofficial" data-i18n="footer.unofficial">Unofficial guide, not affiliated with the Korean government, VisitKorea or tax-refund operators · Official source: <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765" target="_blank" rel="noopener noreferrer">VisitKorea Tax Refund Guide</a> · Rules checked 23 December 2026</p>
       <p data-i18n="footer.note2">© 2026 K-Shop Pass · Rules checked 23 December 2026</p>
     </div>
   </div>
 </footer>
+
+<div class="cashier-modal" id="cashierModal" hidden>
+  <div class="cashier-backdrop" data-cashier-close></div>
+  <div class="cashier-card" role="dialog" aria-modal="true" aria-labelledby="cashier-main" tabindex="-1">
+    <p class="cashier-k" data-i18n="cashier.k">Show this screen to the cashier</p>
+    <p class="cashier-main" id="cashier-main" lang="ko"><span id="cashier-say-instant">텍스 리펀드(즉시 환급) 부탁드립니다.</span><span id="cashier-say-doc" hidden>텍스 리펀드 영수증(서류) 발급 부탁드립니다.</span></p>
+    <p class="cashier-sub" lang="ko">여권(실물) 제시합니다.</p>
+    <p class="cashier-amt" id="cashier-amt">₩100,000</p>
+    <button type="button" class="cashier-close" id="cashier-close" data-cashier-close data-i18n="cashier.close">Close</button>
+  </div>
+</div>
 
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/i18n/en.js"></script>

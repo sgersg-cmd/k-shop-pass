@@ -31,7 +31,7 @@
     "t1.instant": "店里即时退",
     "t1.airport": "机场 / 市区",
     "t1.currency": "换算成你的货币",
-    "t1.rateFoot": "2026年12月17日的参考汇率。请改成你银行或信用卡 App 上今天的汇率。",
+    "t1.rateFoot": "参考汇率日期：{date}。可改成你银行或信用卡 App 上今天的汇率。",
     "t1.resLabel": "预计退税额",
     "t3.eachPerson": "每人支付",
     "t3.seeDetails": "查看计算明细",
@@ -80,6 +80,7 @@
     "footer.desc": "在韩国购物用的三个计算器：税能退多少、该试哪个码、账单是多少。不用注册，输入的东西不会发到任何地方。",
     "footer.note1": "仅供参考。退税表、限额和汇率都会变，最终以柜台给你的收据为准。",
     "footer.note2": "© 2026 K-Shop Pass · 规则核对于 2026年12月23日",
+    "footer.unofficial": "本页为非官方指南，与韩国政府、VisitKorea 及退税代办机构无关 · 官方来源：<a href=\"https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765\" target=\"_blank\" rel=\"noopener noreferrer\">VisitKorea 退税指南</a> · 规则截至2026年12月23日",
     "ui.skip": "跳到正文",
     "nav.refund": "退税",
     "nav.sizes": "尺码",
@@ -116,6 +117,8 @@
     "t1.instantSub": "每笔不满 100 万韩元，结账时出示护照。",
     "t1.airportSub": "到机场或市区柜台排队办理。",
     "t1.cond": "退税条件：同一门店单次满 15,000 韩元 · 购买后 3 个月内携带出境 · 仅限退税加盟店。",
+    "t1.quickCond": "估算 · 每张小票满15,000韩元 · 现场即时退税单笔不满100万韩元（停留期间累计500万韩元）",
+    "t1.cashierBtn": "给店员看",
     "strip.text": "<b>退税最低额</b> 每张收据 15,000 韩元 · <b>即时退税上限</b> 每笔 100 万韩元",
     "strip.l1": "退税怎么算",
     "strip.l2": "尺码表",
@@ -127,10 +130,14 @@
     "promo.k": "给在韩国旅行的你",
     "promo.t": "向店员问问 LingoQR！",
     "promo.d": "扫一个二维码，就能用自己的语言看懂韩文标签和价格。把这一页给店员看。",
-    "promo.cta": "给店员看 →"
+    "promo.cta": "给店员看 →",
+    "promo.maker": "同一开发者的免费工具",
+    "cashier.k": "请把此画面给店员看",
+    "cashier.close": "关闭"
   },
   "msg": {
     "rateHint": "1 {cur} 合多少韩元",
+    "rateFoot": "参考汇率日期：{date}。可改成你银行或信用卡 App 上今天的汇率。",
     "footInstant": "每笔不满 100 万韩元。结账时出示护照。",
     "footAirport": "机场没有上限。市区柜台每张收据 600 万韩元以内，并在你离境前按退税额约 110% 冻结信用卡额度。",
     "sub": "{home} · 占付款金额的 {pct}",
@@ -192,7 +199,11 @@
     "t3split": "{n} 人分摊：每人 {each}，约 {eachHome}。",
     "t3one": "一个人付 {total}，约 {home}。",
     "t3vat": "去掉增值税会减掉 {vat}，也就是价里含的那 10%。",
-    "typeFirst": "输入收据上的金额，就能看到能退回多少。"
+    "typeFirst": "输入收据上的金额，就能看到能退回多少。",
+    "warnMin": "未满15,000韩元，不在退税范围内。",
+    "warnCap": "满1,000,000韩元无法在结账时即时退税 · 请到机场或市区的退税柜台办理。",
+    "warnTotal": "即时退税在停留期间累计上限为5,000,000韩元（市区柜台每张小票上限6,000,000韩元，机场无上限）。",
+    "warnSwitch": "改为机场/市区退税"
   },
   "guides": [
     "<h2>韩国的退税到底怎么算</h2><p>韩国货架上的价格已经包含 10% 增值税，不是在收银台另加。税是你付款额的十一分之一，约 9.09%。110,000 韩元的大衣里有 10,000 韩元税，100,000 韩元的收据里有 9,091 韩元税。这笔钱不是店家直接退给你：由退税代理公司办手续、收一笔手续费，而手续费按金额分档，所以退回来的钱是一档一档跳，不是一个百分比。这就是在 Olive Young 花 100,000 韩元只退回约 7,000 韩元、而不是 10,000 韩元的原因。</p><h3>一张收据能退多少</h3><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">收据合计</th><th scope=\"col\" class=\"num\">含的税</th><th scope=\"col\" class=\"num\">退税额</th><th scope=\"col\" class=\"num\">占付款</th></tr></thead><tbody><tr><td>15,000</td><td class=\"num\">1,364</td><td class=\"num\">1,000</td><td class=\"num\">6.7%</td></tr><tr><td>30,000</td><td class=\"num\">2,727</td><td class=\"num\">2,000</td><td class=\"num\">6.7%</td></tr><tr><td>50,000</td><td class=\"num\">4,545</td><td class=\"num\">3,000</td><td class=\"num\">6.0%</td></tr><tr><td>75,000</td><td class=\"num\">6,818</td><td class=\"num\">5,000</td><td class=\"num\">6.7%</td></tr><tr><td>100,000</td><td class=\"num\">9,091</td><td class=\"num\">7,000</td><td class=\"num\">7.0%</td></tr><tr><td>200,000</td><td class=\"num\">18,182</td><td class=\"num\">12,000</td><td class=\"num\">6.0%</td></tr><tr><td>300,000</td><td class=\"num\">27,273</td><td class=\"num\">19,000</td><td class=\"num\">6.3%</td></tr><tr><td>500,000</td><td class=\"num\">45,455</td><td class=\"num\">35,000</td><td class=\"num\">7.0%</td></tr><tr><td>1,000,000</td><td class=\"num\">90,909</td><td class=\"num\">75,000</td><td class=\"num\">7.5%</td></tr><tr><td>3,000,000</td><td class=\"num\">272,727</td><td class=\"num\">225,000</td><td class=\"num\">7.5%</td></tr><tr><td>600 万以上</td><td class=\"num\">—</td><td class=\"num\">税的 90%</td><td class=\"num\">8.2%</td></tr></tbody><caption>Global Tax Free 公布的 80 档税率表（2026年12月核对）。Global Blue、NICE、Easy Tax Refund、CubeRefund 各有自己的表，同一张收据在机场柜台可能差几千韩元。</caption></table></div><h3>值得记住的几个台阶</h3><p>每一档是固定金额，所以最亏的是刚好卡在台阶下面。74,999 韩元退 3,000，多 1 韩元到 75,000 就退 5,000。真正有用的台阶在 30,000、50,000、75,000、100,000。如果只差几千韩元、本来也要买东西，跨过去就赚回来了。</p><p>两件不要做的事：不要为了不超限额让店员把一个商品拆成两张收据（店铺可能因此被取消免税资格）；也不要以为同一家店的两张小票能合并。一张收据一次申请。</p><p>不管走哪种方式，条件都一样：<strong>同一门店单次满 15,000 韩元</strong>、<strong>购买后 3 个月内携带出境</strong>，并且只在<strong>退税加盟店</strong>（有 Tax Free 标志的店）。</p><h3>三种拿钱的方式</h3><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">方式</th><th scope=\"col\">什么时候拿到</th><th scope=\"col\">限额</th></tr></thead><tbody><tr><td>店里即时退</td><td>当场，直接付不含税价</td><td>同一门店单次 15,000 韩元以上、每笔不满 100 万韩元；仅限退税加盟店</td></tr><tr><td>市区退税柜台</td><td>离境前在首尔或釜山当天办理</td><td>每张收据 600 万韩元以内，退税额用信用卡担保</td></tr><tr><td>机场自助机 / 柜台</td><td>离境时，海关验货之后</td><td>没有上限</td></tr></tbody></table></div><p>最省事的是店里。结账前说一句「tax refund」，把护照递过去：店家核对护照、扣掉税款、把记录电子传送，机场通常什么都不用做。单笔 100 万韩元以上，店里就办不了，改到机场或市区柜台，金额一样。</p><p>市区柜台当场给现金或退回卡里，但会按退税额约 110% 冻结你的信用卡额度，直到海关确认货已带出境。通常要在 25 天内到机场出示商品和护照，否则冻结会被扣走。</p><h3>哪些店可以退</h3><p>门口或收银台有「Tax Free」标志，或贴着 Global Blue、Global Tax Free、Easy Tax Refund 的贴纸就可以，也可以直接问店员。Olive Young、Daiso、Musinsa 和大百货（乐天、新世界、现代）都是按门店参加，同一条连锁在明洞能退、在小区小店就不能。护照要带原件，多数收银台不接受照片。</p><h3>不能退的东西</h3><ul><li>单张收据不满 15,000 韩元 —— 最低额按每张收据算，不是按天。</li><li>免税店的购物，价里本来就没税。</li><li>服务：餐费、住宿、水疗、门票、交通。</li><li>烟草、枪械弹药、文物、成瘾性药品。</li><li>离境前拆封、使用或吃掉的东西。</li><li>以公司名义或通过代理购买，以及停留六个月以上的人。</li></ul><h3>仁川机场的顺序</h3><ol><li>过安检之前，商品放在随身行李里不要拆封，海关可能要求查看。</li><li>金额很大的退税要在值机前验货，退税柜台会告诉你去哪个窗口，排队时间要留够。</li><li>出发大厅的自助机扫描收据或退税单、打印申请单，钱在人工柜台拿或退回卡里。</li><li>可以拿韩元，也可以按退税公司定的汇率拿本国货币，通常比银行差几个百分点。</li></ol><div class=\"faq\"><h4>常见问题</h4><details><summary>同一家店的小票能合并吗</summary><p>不能。15,000 韩元的最低额和税率表都按每张收据算。两张 10,000 韩元的小票退 0，一张 20,000 韩元退 1,000。</p></details><details><summary>回国以后还能申请吗</summary><p>一般不行。要在购买后三个月内、离境时把商品给韩国海关看。少数公司接受邮寄申请，但海关确认必须在离境前办好。</p></details><details><summary>免税店和退税是一回事吗</summary><p>不是。免税店（乐天、新罗、新世界）价里没有税，没什么可申请的。退税（텍스리펀）是普通店铺的制度。</p></details><details><summary>为什么机场退的比这里算的少</summary><p>换了一家退税公司的表、用本国货币支付、或柜台手工处理，都会差一点。表是上限，不是承诺，收银台给你的退税单上写着实际金额。</p></details></div><div class=\"assume\"><h4>这个计算的假设</h4><ul><li>退税表是 Global Tax Free 公布的 80 档（2026年12月核对），其他公司略有不同。</li><li>增值税 10% 含在价里：税 = 合计 × 10 ÷ 110。</li><li>每次只算一张收据，不跟踪本次行程的累计。</li><li>适用规则：同一门店单次 15,000 韩元以上、即时退税每笔不满 100 万韩元、购买后 3 个月内携带出境、仅限退税加盟店。</li></ul></div>",
