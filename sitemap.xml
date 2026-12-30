@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -543,6 +543,48 @@
   <url>
     <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/korea-winter-sales-seollal-guide.html</loc>
     <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/en/daiso-artbox-korea-shopping-guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/ja/daiso-artbox-korea-shopping-guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-cn/daiso-artbox-korea-shopping-guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-tw/daiso-artbox-korea-shopping-guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/vi/daiso-artbox-korea-shopping-guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/id/daiso-artbox-korea-shopping-guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/daiso-artbox-korea-shopping-guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
