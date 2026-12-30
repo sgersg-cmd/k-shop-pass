@@ -2,7 +2,8 @@ name: Update daily exchange rates
 
 on:
   schedule:
-    - cron: '15 0 * * *'
+    # 10:43 KST (off-peak minute to avoid GitHub cron congestion)
+    - cron: '43 1 * * *'
   workflow_dispatch:
 
 permissions:
