@@ -1,15 +1,15 @@
 {
   "base": "KRW",
-  "date": "2026-12-31",
-  "updated_utc": "Thu, 31 Dec 2026 00:02:31 +0000",
+  "date": "2027-01-01",
+  "updated_utc": "Fri, 01 Jan 2027 00:02:31 +0000",
   "source": "https://open.er-api.com/v6/latest/KRW",
   "provider": "ExchangeRate-API open access",
   "unit": "KRW per 1 unit of currency",
   "rates": {
-    "USD": 1333.33,
-    "JPY": 8.21,
-    "CNY": 199.36,
-    "TWD": 40.27,
-    "HKD": 170.04
+    "USD": 1329.79,
+    "JPY": 8.17,
+    "CNY": 199.88,
+    "TWD": 40.08,
+    "HKD": 169.49
   }
 }

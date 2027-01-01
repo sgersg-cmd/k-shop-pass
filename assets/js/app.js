@@ -44,7 +44,7 @@
      below is the built-in fallback used offline or when the fetch fails,
      and the same workflow rewrites it together with fx.json. */
   /* FX-BUILTIN-START */
-  var FX_BUILTIN = { date: '2026-12-31', source: 'https://open.er-api.com/v6/latest/KRW', rates: { USD: 1333.33, JPY: 8.21, CNY: 199.36, TWD: 40.27, HKD: 170.04 } };
+  var FX_BUILTIN = { date: '2027-01-01', source: 'https://open.er-api.com/v6/latest/KRW', rates: { USD: 1329.79, JPY: 8.17, CNY: 199.88, TWD: 40.08, HKD: 169.49 } };
   /* FX-BUILTIN-END */
   var FX = { date: FX_BUILTIN.date, rates: FX_BUILTIN.rates };
   var FX_URL = 'assets/data/fx.json';
