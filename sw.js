@@ -5,7 +5,7 @@
 'use strict';
 
 var SCOPE = new URL(self.registration.scope).pathname; /* '/k-shop-pass/' or '/' */
-var CACHE = 'k-shop-pass-v1-2026-12-28';
+var CACHE = 'k-shop-pass-v1-2027-01-02';
 var CACHE_PREFIX = 'k-shop-pass-';
 var HOME = SCOPE;
 
