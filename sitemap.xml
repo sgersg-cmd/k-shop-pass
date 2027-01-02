@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -669,6 +669,48 @@
   <url>
     <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/seoul-transit-transfer-lockers-delivery-guide.html</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/en/seoul-duty-free-vs-olive-young-route.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/ja/seoul-duty-free-vs-olive-young-route.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-cn/seoul-duty-free-vs-olive-young-route.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/zh-tw/seoul-duty-free-vs-olive-young-route.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/vi/seoul-duty-free-vs-olive-young-route.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/id/seoul-duty-free-vs-olive-young-route.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgersg-cmd.github.io/k-shop-pass/guides/th/seoul-duty-free-vs-olive-young-route.html</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
