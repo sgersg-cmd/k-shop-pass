@@ -48,6 +48,10 @@
   /* FX-BUILTIN-END */
   var FX = { date: FX_BUILTIN.date, rates: FX_BUILTIN.rates };
   var FX_URL = 'assets/data/fx.json';
+  /* Rate boxes shipped in the HTML carry a static value that is not rewritten
+     by the daily rate workflow. Track hand edits so those can be told apart
+     from the static default and refreshed like an untouched box. */
+  var rateUserEdited = { r: false, d: false };
 
   var CURINFO = {
     USD: { prefix: '$', dec: 2, ref: FX.rates.USD },
@@ -136,7 +140,8 @@
     Object.keys(CURINFO).forEach(function (k) {
       CURINFO[k].ref = Math.round(Number(d.rates[k]) * 100) / 100;
     });
-    /* keep a rate the visitor typed by hand; replace only an untouched box */
+    /* keep a rate the visitor typed by hand; replace only an untouched box
+       (still at the built-in rate, or still at the HTML's static default) */
     ['r', 'd'].forEach(function (p) {
       var el = $('#' + p + '-rate');
       if (!el) return;
@@ -144,11 +149,32 @@
       var cur = curEl ? curEl.value : 'USD';
       if (!CURINFO[cur]) return;
       var shown = String(el.value || '').replace(/,/g, '').trim();
-      if (shown === '' || Number(shown) === Number(prev[cur])) el.value = String(CURINFO[cur].ref);
+      var htmlDefault = String(el.defaultValue || '').replace(/,/g, '').trim();
+      var untouched = shown === '' || Number(shown) === Number(prev[cur]) ||
+        (!rateUserEdited[p] && htmlDefault !== '' && Number(shown) === Number(htmlDefault));
+      if (untouched) {
+        el.value = String(CURINFO[cur].ref);
+        rateUserEdited[p] = false;
+      }
     });
     updateRateFoot();
     renderAll();
     document.documentElement.setAttribute('data-fx-loaded', d.date);
+  }
+
+  /* Bring a box still showing the HTML's static default to the built-in rate
+     at boot, so the fallback (offline or failed fetch) never shows it stale. */
+  function syncUntouchedRates() {
+    ['r', 'd'].forEach(function (p) {
+      var el = $('#' + p + '-rate');
+      if (!el || rateUserEdited[p]) return;
+      var shown = String(el.value || '').replace(/,/g, '').trim();
+      var htmlDefault = String(el.defaultValue || '').replace(/,/g, '').trim();
+      if (htmlDefault === '' || Number(shown) !== Number(htmlDefault)) return;
+      var curEl = $('input[name="' + p + '-cur"]:checked');
+      var cur = curEl ? curEl.value : 'USD';
+      if (CURINFO[cur]) el.value = String(CURINFO[cur].ref);
+    });
   }
 
   function loadFx() {
@@ -1044,6 +1070,8 @@
     var el = $('#' + id);
     if (!el) return;
     el.value = value;
+    if (id === 'r-rate') rateUserEdited.r = false;
+    if (id === 'd-rate') rateUserEdited.d = false;
   }
 
   function resetTab(name) {
@@ -1379,7 +1407,10 @@
 
     $$('input[data-money]').forEach(attachMoneyFormat);
     $$('input[data-percent]').forEach(attachPercentFilter);
-    $$('input[data-rate]').forEach(attachRateFilter);
+    $$('input[data-rate]').forEach(function (el) {
+      attachRateFilter(el);
+      el.addEventListener('input', function () { rateUserEdited[el.id === 'd-rate' ? 'd' : 'r'] = true; });
+    });
     $$('input[data-count]').forEach(attachCountFilter);
 
     $$('input[data-money], input[data-percent], input[data-rate], input[data-count], input[type="radio"], input[type="checkbox"]')
@@ -1439,6 +1470,7 @@
 
     initContactForm();
     initPwa();
+    syncUntouchedRates();
     loadFx();
   }
 
